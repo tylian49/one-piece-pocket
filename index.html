@@ -15,7 +15,7 @@ nav button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cu
 nav button.active{background:var(--gold);color:#182b42}
 main{max-width:1100px;margin:0 auto;padding:0 16px 40px}.hero{background:linear-gradient(120deg,#153f6a,#2373a6);color:white;border:1px solid #ffffff30;border-radius:22px;padding:22px;margin:0 0 18px;box-shadow:0 12px 30px #00152b25}
 .hero h1{margin:0 0 6px;font-size:clamp(23px,5vw,36px)}.hero p{margin:0;color:#d9eaff}.panel{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 25px #0b2c4c12}
-h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.pack{border-radius:16px;padding:16px;color:white;min-height:155px;background:linear-gradient(145deg,#173b63,#2478a9);display:flex;flex-direction:column;justify-content:space-between;border:1px solid #ffffff20}.pack:nth-child(2){background:linear-gradient(145deg,#53366f,#a15b8d)}.pack:nth-child(3){background:linear-gradient(145deg,#72502a,#c08b3d)}.pack b{font-size:18px}.pack button,.primary{background:var(--gold);color:#172b43;border:0;border-radius:10px;padding:10px 12px;font-weight:900;cursor:pointer}
+h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.pack-picker{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at center,#1e5484 0,#0a2341 68%,#071a32 100%);padding:16px 8px 18px;color:white;touch-action:pan-y;user-select:none}.pack-stage{height:310px;position:relative;perspective:1000px;overflow:hidden}.pack-card{position:absolute;left:50%;top:12px;width:190px;height:275px;margin-left:-95px;border:0;padding:0;background:transparent;color:white;cursor:pointer;transform-style:preserve-3d;transition:transform .35s ease,opacity .35s ease,filter .35s ease}.pack-foil{position:absolute;inset:0;border-radius:13px;overflow:hidden;border:2px solid #f5d477;box-shadow:0 15px 32px #0009,inset 0 0 25px #ffffff38;background:linear-gradient(145deg,#0d2f57,#1c78a8 52%,#091d38);display:flex;flex-direction:column;align-items:center;padding:12px 10px 14px}.pack-foil:before{content:'';position:absolute;inset:5px;border:1px solid #ffffff70;border-radius:8px;pointer-events:none}.pack-logo{font-size:12px;font-weight:1000;letter-spacing:2px;color:#ffe7a0;text-shadow:0 2px 4px #000}.pack-number{font-size:11px;font-weight:900;letter-spacing:1px;color:#fff;margin-top:3px}.pack-art{width:100%;height:174px;object-fit:contain;filter:drop-shadow(0 5px 7px #0009);margin:5px 0}.pack-name{font-size:13px;line-height:1.15;text-align:center;font-weight:950;text-shadow:0 2px 4px #000;max-height:34px;overflow:hidden}.pack-selected{font-size:11px;color:#ffe7a0;text-align:center;margin-top:4px}.pack-card.selected .pack-foil{box-shadow:0 18px 42px #000b,0 0 22px #f4d27788,inset 0 0 25px #ffffff38}.pack-card:not(.selected){filter:saturate(.7)}.pack-actions{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}.pack-arrow{width:42px;height:42px;border-radius:50%;border:1px solid #f5d477;background:#ffffff18;color:#ffe7a0;font-size:25px;cursor:pointer}.pack-open{background:var(--gold);color:#172b43;border:0;border-radius:12px;padding:12px 22px;font-weight:950;cursor:pointer}.pack-help{text-align:center;color:#c9def3;font-size:12px;margin:9px 0 0}.pack-count{text-align:center;color:#ffe7a0;font-size:12px;font-weight:800;margin-top:4px}.primary{background:var(--gold);color:#172b43;border:0;border-radius:10px;padding:10px 12px;font-weight:900;cursor:pointer}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:14px}input,select{width:100%;padding:11px 12px;border:1px solid #d5deea;border-radius:10px;background:white;font:inherit;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}.card{border:1px solid #dce4ee;border-radius:13px;padding:8px;background:#f9fbfd;cursor:pointer;min-width:0}.card img{width:100%;aspect-ratio:0.72;object-fit:contain;background:linear-gradient(135deg,#e9eff6,#fff);border-radius:8px}.card .name{font-size:12px;font-weight:850;margin:7px 0 2px;line-height:1.25}.card small{color:#64748b;font-size:10px}.tag{display:inline-block;font-size:10px;font-weight:850;border-radius:20px;padding:3px 7px;background:#e6edf6;color:#274766;margin-top:4px}.empty{padding:25px;text-align:center;color:#718096;background:#f5f8fc;border-radius:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.hidden{display:none!important}.status{font-size:13px;color:#51657c;margin:8px 0}.modal{position:fixed;inset:0;background:#061426d9;display:grid;place-items:center;padding:18px;z-index:5}.modalbox{background:white;border-radius:18px;max-width:430px;width:100%;padding:18px;text-align:center}.modalbox img{max-height:58vh;max-width:100%;object-fit:contain}.modalbox button{margin-top:12px}.footer{text-align:center;color:#6b7b8f;font-size:12px;padding:10px 16px 25px}
 @media(min-width:700px){.hero{padding:28px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
@@ -29,7 +29,7 @@ h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.packs{display:grid;
 <main>
 <section id="home" class="page">
 <div class="hero"><h1>Bienvenue sur Grand Line !</h1><p>Ouvre des boosters, complète ta collection et prépare ton équipage.</p></div>
-<div class="panel"><div class="row"><h2>Les boosters</h2><span class="tag">5 cartes · 100 pièces</span></div><div class="packs" id="packsGrid"><div class="empty">Chargement des extensions…</div></div><p class="status" id="packStatus">Les tirages utilisent les cartes disponibles dans le catalogue chargé.</p></div>
+<div class="panel"><div class="row"><h2>Les boosters</h2><span class="tag">5 cartes · 100 pièces</span></div><div class="pack-picker" id="packPicker"><div class="pack-stage" id="packStage"><div class="empty">Chargement des extensions…</div></div><div class="pack-actions"><button class="pack-arrow" id="packPrev" aria-label="Booster précédent">‹</button><button class="pack-open" id="packOpen">Ouvrir le booster · 100 🪙</button><button class="pack-arrow" id="packNext" aria-label="Booster suivant">›</button></div><div class="pack-count" id="packCount"></div><p class="pack-help">Fais glisser les boosters avec ton doigt ou ta souris pour choisir.</p></div><p class="status" id="packStatus">Choisis une extension puis ouvre ton booster.</p></div>
 <div class="panel"><div class="row"><h2>Ta progression</h2><button class="primary" onclick="dailyBonus()">Bonus quotidien +5 000 🪙</button></div><p id="progress" class="muted">0 cartes différentes collectionnées</p></div>
 </section>
 <section id="collection" class="page hidden"><div class="panel"><div class="row"><h2>Ma collection</h2><span id="collectionCount" class="tag">0 carte</span></div><div id="collectionGrid" class="grid"><div class="empty">Ouvre ton premier booster pour commencer !</div></div></div></section>
@@ -61,19 +61,40 @@ async function loadData(){
   buildFilters();renderCatalogue();renderPacks();
  }catch(e){$('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';$('catalogueCount').textContent='Données indisponibles';}
 }
-function renderPacks(){
- const grid=$('packsGrid');grid.replaceChildren();
- const available=packs.filter(p=>p&&p.id&&p.raw_title&&/BOOSTER/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title))
-  .sort((a,b)=>Number(b.id)-Number(a.id));
- if(!available.length){grid.innerHTML='<div class="empty">Aucun booster disponible pour le moment.</div>';return}
- available.forEach((p,i)=>{
-  const box=document.createElement('div');box.className='pack';
-  const icon=document.createElement('div');icon.textContent=['🏴‍☠️','🔥','⚓'][i%3];
-  const name=document.createElement('b');name.textContent=(p.title_parts?.label||'BOOSTER')+' · '+(p.title_parts?.title||p.raw_title.replace(/^.*? - /,'').replace(/ \[.*$/,''));
-  const btn=document.createElement('button');btn.textContent='Ouvrir · 100 🪙';btn.onclick=()=>openPack(String(p.id));
-  box.append(icon,name,btn);grid.append(box);
- });
+let packChoices=[],selectedPackIndex=0,packDragStart=null;
+function selectPack(index){
+ if(!packChoices.length)return;
+ selectedPackIndex=(index+packChoices.length)%packChoices.length;
+ const stage=$('packStage');stage.replaceChildren();
+ for(let offset=-2;offset<=2;offset++){
+  const idx=(selectedPackIndex+offset+packChoices.length)%packChoices.length;
+  const p=packChoices[idx],box=document.createElement('button');box.type='button';box.className='pack-card'+(offset===0?' selected':'');
+  const distance=Math.abs(offset),x=offset*118,scale=offset===0?1:offset===1||offset===-1?.78:.58;
+  box.style.transform='translateX('+x+'px) scale('+scale+') rotateY('+(offset*-24)+'deg)';
+  box.style.opacity=distance>1?'.38':distance===1?'.72':'1';box.style.zIndex=String(10-distance);
+  box.setAttribute('aria-label',(p.title_parts?.label||'Booster')+' '+(p.title_parts?.title||''));
+  const foil=document.createElement('div');foil.className='pack-foil';
+  const logo=document.createElement('div');logo.className='pack-logo';logo.textContent='ONE PIECE CARD GAME';
+  const num=document.createElement('div');num.className='pack-number';num.textContent=p.title_parts?.label||'BOOSTER';
+  const art=document.createElement('img');art.className='pack-art';art.alt='Illustration du booster';
+  const sample=cards.find(card=>String(card.pack_id)===String(p.id));
+  if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
+  const name=document.createElement('div');name.className='pack-name';name.textContent=p.title_parts?.title||p.raw_title;
+  const caption=document.createElement('div');caption.className='pack-selected';caption.textContent=offset===0?'BOOSTER SÉLECTIONNÉ':'';
+  foil.append(logo,num,art,name,caption);box.append(foil);
+  box.onclick=()=>{if(offset!==0)selectPack(idx)};
+  stage.append(box);
+ }
+ $('packCount').textContent=(selectedPackIndex+1)+' / '+packChoices.length+' extensions';
+ $('packOpen').textContent='Ouvrir le booster · 100 🪙';
 }
+function renderPacks(){
+ packChoices=packs.filter(p=>p&&p.id&&p.raw_title&&/BOOSTER/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title))
+  .sort((a,b)=>Number(b.id)-Number(a.id));
+ if(!packChoices.length){$('packStage').innerHTML='<div class="empty">Aucun booster disponible pour le moment.</div>';return}
+ selectPack(0);
+}
+function movePack(delta){selectPack(selectedPackIndex+delta)}
 function buildFilters(){
  const sets=[...new Set(cards.map(c=>c.pack_id).filter(Boolean))].sort().reverse();
  sets.forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;$('setFilter').append(o)});
@@ -170,6 +191,13 @@ function openPack(packId){
 function dailyBonus(){const today=new Date().toISOString().slice(0,10);if(bonus===today){alert('Le bonus du jour a déjà été récupéré.');return}bonus=today;localStorage.setItem('opi-bonus',bonus);coins+=5000;save();alert('5 000 pièces ajoutées !')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));if(b.dataset.page==='collection')renderCollection()});
 ['search','setFilter','rarityFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderCatalogue));
+$('packPrev').onclick=()=>movePack(-1);
+$('packNext').onclick=()=>movePack(1);
+$('packOpen').onclick=()=>{if(packChoices[selectedPackIndex])openPack(String(packChoices[selectedPackIndex].id))};
+const packPicker=$('packPicker');
+packPicker.addEventListener('pointerdown',e=>{packDragStart=e.clientX;});
+packPicker.addEventListener('pointerup',e=>{if(packDragStart===null)return;const delta=e.clientX-packDragStart;packDragStart=null;if(Math.abs(delta)>35)movePack(delta<0?1:-1);});
+packPicker.addEventListener('pointercancel',()=>{packDragStart=null});
 save();loadData();
 </script>
 </body>
