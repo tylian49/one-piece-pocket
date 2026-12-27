@@ -16,6 +16,15 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .page-title{text-align:center;font-size:25px;font-weight:950;margin:16px 0 22px}.collection-tools{background:#fff;border:1px solid #e0eaf1;border-radius:20px;padding:14px;margin-bottom:15px}.collection-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}.shortcut{border:0;border-radius:15px;background:#f1f7fb;padding:11px 3px;color:#60768a;font-size:10px;font-weight:800}.shortcut b{display:block;font-size:22px;margin-bottom:4px}.collection-total{display:flex;align-items:center;justify-content:space-between;color:#3d566d;font-weight:850}.collection-total strong{font-size:19px;color:#183d5c}
 .battle-banner{background:linear-gradient(130deg,#0877c1,#11b6d5 58%,#5b7df0);color:white;border-radius:22px;min-height:270px;padding:25px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.battle-banner:after{content:'⚡';position:absolute;right:10px;top:24px;font-size:120px;color:#ffffff33}.battle-banner h1{font-size:clamp(34px,9vw,58px);margin:0;position:relative}.battle-banner p{position:relative;color:#e8faff}.battle-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.battle-option{border:1px solid #e2edf4;border-radius:20px;background:#fff;padding:22px 10px;text-align:center;color:#1688c8;font-size:15px;font-weight:900}.battle-option span{display:block;font-size:38px;margin-bottom:7px}.battle-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.battle-extra button{border:1px solid #e2edf4;background:#fff;border-radius:16px;padding:14px;font-weight:850;color:#536c82}
 .modal{position:fixed;inset:0;background:#061426d9;display:grid;place-items:center;padding:18px;z-index:20}.modalbox{background:white;border-radius:18px;max-width:430px;width:100%;padding:18px;text-align:center;max-height:90vh;overflow:auto}.modalbox img{max-height:58vh;max-width:100%;object-fit:contain}.modalbox button{margin-top:12px}.footer{text-align:center;color:#6b7b8f;font-size:12px;padding:10px 16px 25px}@media(min-width:650px){main{padding-top:24px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+</style><style>
+.home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
+.home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
+.miracle-tile{background:linear-gradient(145deg,#fff1dc,#fff 60%,#e6f4fb)}
+.shop-tile{background:linear-gradient(145deg,#f3eaff,#fff 60%,#e6f5ff)}
+.tile-symbol{font-size:42px;line-height:1;color:#d4a91f;text-shadow:0 2px 6px #d5b54b55}
+.shop-tile .tile-symbol{color:#8198b2}
+.home-tile strong{font-size:16px}.home-tile small{font-size:11px;color:#8190a0;text-align:center}.tile-dots{color:#e7a63b;letter-spacing:3px;font-size:15px}
+@media(min-width:650px){.home-tile{min-height:190px}.home-shortcuts{gap:16px}}
 </style>
 </head>
 <body>
@@ -25,6 +34,10 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 <section id="home" class="page">
 <div class="panel"><div class="row"><h2>Choisis ton booster</h2><span class="tag">5 cartes · 100 pièces</span></div><div class="pack-picker" id="packPicker"><div class="pack-stage" id="packStage"><div class="empty">Chargement des extensions…</div></div><div class="pack-actions"><button class="pack-arrow" id="packPrev" aria-label="Booster précédent">‹</button><button class="pack-open" id="packOpen">Ouvrir le booster · 100 🪙</button><button class="pack-arrow" id="packNext" aria-label="Booster suivant">›</button></div><div class="pack-count" id="packCount"></div><p class="pack-help">Fais glisser les boosters avec ton doigt ou ta souris pour choisir.</p></div><p class="status" id="packStatus">Choisis une extension puis ouvre ton booster.</p></div>
 <div class="panel"><div class="row"><h2>Ta progression</h2><button class="primary" onclick="dailyBonus()">Bonus quotidien +5 000 🪙</button></div><p id="progress" class="muted">0 cartes différentes collectionnées</p></div>
+<div class="home-shortcuts">
+<button class="home-tile miracle-tile" onclick="homeFeature('Pioche miracle')"><span class="tile-symbol">✧</span><strong>Pioche miracle</strong><small>Découvre une carte spéciale</small><span class="tile-dots">✦ ✦ ✦ ✦ ✦</span></button>
+<button class="home-tile shop-tile" onclick="homeFeature('Boutique')"><span class="tile-symbol">♧</span><strong>Boutique</strong><small>Objets et nouveautés</small></button>
+</div>
 </section>
 <section id="collection" class="page hidden"><div class="page-title">Collection</div><div class="collection-tools"><div class="collection-shortcuts"><button class="shortcut"><b>▣</b>Portfolios</button><button class="shortcut"><b>▧</b>Cadres expo</button><button class="shortcut"><b>♧</b>Decks</button><button class="shortcut"><b>✧</b>Effets déco</button></div><div class="collection-total"><span>▢ Ma collection</span><strong id="collectionCount">0 cartes</strong></div><div style="margin-top:12px"><input id="collectionSearch" placeholder="Rechercher une carte…"></div></div><div id="collectionGrid" class="grid"><div class="empty">Ouvre ton premier booster pour commencer !</div></div></section>
 <section id="catalogue" class="page hidden"><div class="panel"><div class="row"><h2>Catalogue français</h2><span id="catalogueCount" class="tag">Chargement…</span></div><div class="controls"><input id="search" placeholder="Rechercher un personnage ou un ID…"><select id="setFilter"><option value="">Toutes les extensions</option></select><select id="rarityFilter"><option value="">Toutes les raretés</option></select></div><p id="loadStatus" class="status">Chargement des données françaises…</p><div id="catalogueGrid" class="grid"></div></div></section>
@@ -235,6 +248,7 @@ function showPackRevealCard(){
 
 function dailyBonus(){const today=new Date().toISOString().slice(0,10);if(bonus===today){alert('Le bonus du jour a déjà été récupéré.');return}bonus=today;localStorage.setItem('opi-bonus',bonus);coins+=5000;save();alert('5 000 pièces ajoutées !')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));if(b.dataset.page==='collection')renderCollection()});
+function homeFeature(name){alert(name+' sera disponible dans une prochaine mise à jour.');}
 function battleComing(){alert('Les combats arrivent bientôt ! Tes cartes et ta collection sont conservées.');}
 $('collectionSearch')?.addEventListener('input',renderCollection);
 ['search','setFilter','rarityFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderCatalogue));
