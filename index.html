@@ -77,9 +77,17 @@ function selectPack(index){
   const logo=document.createElement('div');logo.className='pack-logo';logo.textContent='ONE PIECE CARD GAME';
   const num=document.createElement('div');num.className='pack-number';num.textContent=p.title_parts?.label||'BOOSTER';
   const art=document.createElement('img');art.className='pack-art';art.alt='Illustration du booster';
-  const cover=packCoverUrl(p);
+  const covers=packCoverUrls(p);
   const sample=cards.find(card=>String(card.pack_id)===String(p.id));
-  if(cover){art.referrerPolicy='no-referrer';art.src=cover;art.onerror=()=>{if(sample)setCardImage(art,sample);else art.style.visibility='hidden';};}
+  art.referrerPolicy='no-referrer';
+  let coverIndex=0;
+  const tryPackCover=()=>{
+   if(coverIndex<covers.length){art.src=covers[coverIndex++];}
+   else if(sample){setCardImage(art,sample);}
+   else{art.style.visibility='hidden';}
+  };
+  art.onerror=tryPackCover;
+  if(covers.length)tryPackCover();
   else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
   const name=document.createElement('div');name.className='pack-name';name.textContent=p.title_parts?.title||p.raw_title;
   const caption=document.createElement('div');caption.className='pack-selected';caption.textContent=offset===0?'BOOSTER SÉLECTIONNÉ':'';
@@ -91,21 +99,23 @@ function selectPack(index){
  $('packOpen').textContent='Ouvrir le booster · 100 🪙';
 }
 const OFFICIAL_PACK_COVERS={
- 'OP-18':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/18/rGCJ1ZUyi5qrA7zL/img_item01.webp',
- 'OP-17':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/07/10/UZto2ePj0hiv3KkV/img_item01.webp',
- 'OP-16':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/03/26/olc1E9Gg9WXeLP6V/img_item01.webp',
- 'OP15-EB04':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/03/13/pHM37mp7tOcGG81w/img_item04.webp',
- 'OP14-EB04':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/op14-eb04/img_item01.webp',
- 'OP-13':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/op13/img_item01.webp',
- 'OP-12':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/op12/img_item01.webp',
- 'OP-11':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/op11/img_item01.webp',
- 'OP-10':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/op10/img_item01.webp',
- 'EB-02':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/eb02/img_item01.webp',
- 'EB-03':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/eb03/img_item01.webp',
- 'EB-05':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/28/MoM8mqZvZfoZYePF/img_item01.webp',
- 'PRB-01':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb01/img_item01.webp'
+ 'OP-09':['https://en.onepiece-cardgame.com/products/boosters/op09/images/mv_don_lf.webp','https://en.onepiece-cardgame.com/products/boosters/op09/images/serif/tc/don.webp'],
+ 'OP-10':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op10/img_item01.webp'],
+ 'OP-11':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op11/img_item01.webp'],
+ 'OP-12':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op12/img_item01.webp'],
+ 'OP-13':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op13/img_item01.webp'],
+ 'OP14-EB04':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op14-eb04/img_item01.webp'],
+ 'OP15-EB04':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/03/13/pHM37mp7tOcGG81w/img_item04.webp'],
+ 'OP-16':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/03/26/olc1E9Gg9WXeLP6V/img_item01.webp'],
+ 'OP-17':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/07/10/UZto2ePj0hiv3KkV/img_item01.webp'],
+ 'OP-18':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/18/rGCJ1ZUyi5qrA7zL/img_item01.webp'],
+ 'EB-02':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/eb02/img_item01.webp'],
+ 'EB-03':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/eb03/img_item01.webp'],
+ 'EB-05':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/28/MoM8mqZvZfoZYePF/img_item01.webp'],
+ 'PRB-01':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb01/img_item01.webp'],
+ 'PRB-02':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb02/img_item01.webp','https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb02/don_sp.webp']
 };
-function packCoverUrl(pack){const label=pack.title_parts?.label||'';return OFFICIAL_PACK_COVERS[label]||''}
+function packCoverUrls(pack){const label=pack.title_parts?.label||'';return OFFICIAL_PACK_COVERS[label]||[]}
 function renderPacks(){
  packChoices=packs.filter(p=>p&&p.id&&p.raw_title&&/(BOOSTER|EXTRA BOOSTER|PREMIUM BOOSTER)/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title))
   .sort((a,b)=>Number(b.id)-Number(a.id));
