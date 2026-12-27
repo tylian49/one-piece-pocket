@@ -77,7 +77,7 @@ function imageCandidates(c){
  const candidates=[];
  const full=String(c.img_full_url||'').trim();
  if(full){
-  const cleanFull=full.replace(/^https?:\\/\\//i,'');
+  const cleanFull=full.replace(/^https?:\/\//i,'');
   candidates.push('https://images.weserv.nl/?url='+encodeURIComponent(cleanFull));
   candidates.push(full);
  }
