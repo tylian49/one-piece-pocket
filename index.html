@@ -22,7 +22,7 @@ h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.pack-picker{positio
 </style>
 </head>
 <body>
-<header><div class="brand">ONE PIECE <span>CARD ISLAND</span></div><div class="wallet">🪙 <span id="coins">500</span></div></header>
+<header><div class="brand">ONE PIECE <span>CARD ISLAND</span></div><div class="wallet">🪙 <span id="coins">100000</span></div></header>
 <nav id="tabs">
 <button class="active" data-page="home">Accueil</button><button data-page="collection">Collection</button><button data-page="catalogue">Catalogue</button><button data-page="battle">Combats</button>
 </nav>
@@ -48,18 +48,35 @@ function save(){localStorage.setItem('opi-collection',JSON.stringify(collection)
 function rarityName(r){return ({Common:'Commune',Uncommon:'Peu commune',Rare:'Rare',SuperRare:'Super rare',SecretRare:'Secrète',Leader:'Leader',Special:'Spéciale',TreasureRare:'Trésor',Promo:'Promo'})[r]||r||'—'}
 async function loadData(){
  try{
-  const p=await fetch(DATA_BASE+'/packs.json'); if(!p.ok)throw Error('packs '+p.status);
-  const pd=await p.json(); packs=Array.isArray(pd)?pd:Object.values(pd);
+  $('loadStatus').textContent='Chargement des extensions…';
+  const p=await fetch(DATA_BASE+'/packs.json');
+  if(!p.ok)throw Error('packs '+p.status);
+  const pd=await p.json();
+  packs=Array.isArray(pd)?pd:Object.values(pd);
+  // Affiche les boosters dès que la liste des extensions est disponible.
+  renderPacks();
+  $('packStatus').textContent='Extensions chargées. Préparation des cartes…';
+  $('loadStatus').textContent='Extensions chargées. Chargement des cartes…';
   const list=await Promise.all(packs.map(async pack=>{
-    try{const r=await fetch(DATA_BASE+'/data/'+encodeURIComponent(pack.id)+'.json');if(!r.ok)return[];const d=await r.json();return Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));}catch(e){return[]}
+    try{
+      const r=await fetch(DATA_BASE+'/data/'+encodeURIComponent(pack.id)+'.json');
+      if(!r.ok)return[];
+      const d=await r.json();
+      return Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));
+    }catch(e){return[]}
   }));
   cards=list.flat().filter(c=>c&&c.id);
   cards=[...new Map(cards.map(c=>[c.id,c])).values()];
   if(!cards.length)throw Error('aucune carte reçue');
   $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
   $('catalogueCount').textContent=cards.length+' cartes';
-  buildFilters();renderCatalogue();renderPacks();
- }catch(e){$('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';$('catalogueCount').textContent='Données indisponibles';}
+  buildFilters();renderCatalogue();
+  $('packStatus').textContent='Les boosters sont prêts !';
+ }catch(e){
+  $('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';
+  $('catalogueCount').textContent='Données indisponibles';
+  if(!packChoices.length)$('packStage').innerHTML='<div class="empty">Impossible de charger les extensions. Actualise la page.</div>';
+ }
 }
 let packChoices=[],selectedPackIndex=0,packDragStart=null;
 function selectPack(index){
