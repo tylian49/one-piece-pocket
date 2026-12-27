@@ -74,20 +74,48 @@ let coins=Math.max(Number(localStorage.getItem('opi-coins')||500),100000), bonus
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem('opi-collection',JSON.stringify(collection));localStorage.setItem('opi-coins',coins);$('coins').textContent=coins;$('progress').textContent=Object.keys(collection).length+' cartes différentes collectionnées';$('collectionCount').textContent=Object.keys(collection).length+' cartes';}
 function rarityName(r){return ({Common:'Commune',Uncommon:'Peu commune',Rare:'Rare',SuperRare:'Super rare',SecretRare:'Secrète',Leader:'Leader',Special:'Spéciale',TreasureRare:'Trésor',Promo:'Promo'})[r]||r||'—'}
+const cardsByPack={};
+async function fetchTimed(url,ms=10000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
+ try{return await fetch(url,{signal:controller.signal,cache:'no-store'});}
+ finally{clearTimeout(timer);}
+}
 async function loadData(){
+ $('loadStatus').textContent='Connexion au catalogue…';
  try{
-  const p=await fetch(DATA_BASE+'/packs.json'); if(!p.ok)throw Error('packs '+p.status);
-  const pd=await p.json(); packs=Array.isArray(pd)?pd:Object.values(pd);
-  const list=await Promise.all(packs.map(async pack=>{
-    try{const r=await fetch(DATA_BASE+'/data/'+encodeURIComponent(pack.id)+'.json');if(!r.ok)return[];const d=await r.json();return Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));}catch(e){return[]}
-  }));
-  cards=list.flat().filter(c=>c&&c.id);
-  cards=[...new Map(cards.map(c=>[c.id,c])).values()];
-  if(!cards.length)throw Error('aucune carte reçue');
-  $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
-  $('catalogueCount').textContent=cards.length+' cartes';
-  buildFilters();renderCatalogue();renderPacks();
- }catch(e){$('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';$('catalogueCount').textContent='Données indisponibles';}
+  let p;
+  try{p=await fetchTimed(DATA_BASE+'/packs.json',10000);if(!p.ok)throw Error('CDN '+p.status);}
+  catch(first){p=await fetchTimed('https://raw.githubusercontent.com/buhbbl/punk-records/main/french/packs.json',10000);if(!p.ok)throw Error('Source secondaire '+p.status);}
+  const pd=await p.json();packs=Array.isArray(pd)?pd:Object.values(pd);
+  if(!packs.length)throw Error('liste vide');
+  renderPacks();
+  $('loadStatus').textContent='Boosters chargés. Récupération des cartes…';
+  $('catalogueCount').textContent='Chargement des cartes…';
+  const jobs=packs.map(async pack=>{
+   try{
+    let response;
+    try{response=await fetchTimed(DATA_BASE+'/data/'+encodeURIComponent(pack.id)+'.json',12000);if(!response.ok)throw Error('CDN '+response.status);}
+    catch(first){response=await fetchTimed('https://raw.githubusercontent.com/buhbbl/punk-records/main/french/data/'+encodeURIComponent(pack.id)+'.json',12000);if(!response.ok)throw Error('source secondaire '+response.status);}
+    const d=await response.json(),arr=Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));
+    cardsByPack[String(pack.id)]=arr.filter(x=>x&&x.id);
+    return cardsByPack[String(pack.id)];
+   }catch(e){cardsByPack[String(pack.id)]=[];return[];}
+  });
+  const list=await Promise.all(jobs);
+  cards=[...new Map(list.flat().map(card=>[card.id,card])).values()];
+  if(cards.length){
+   $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
+   $('catalogueCount').textContent=cards.length+' cartes';
+   buildFilters();renderCatalogue();
+  }else{
+   $('loadStatus').textContent='Les boosters sont affichés, mais les cartes du catalogue ne répondent pas. Réessaie dans un instant.';
+   $('catalogueCount').textContent='Cartes indisponibles';
+  }
+ }catch(e){
+  $('loadStatus').textContent='Impossible de joindre le catalogue pour le moment. Actualise la page dans quelques instants.';
+  $('catalogueCount').textContent='Données indisponibles';
+  $('packStage').innerHTML='<div class="empty">Connexion au catalogue impossible.<br>Actualise la page pour réessayer.</div>';
+ }
 }
 let packChoices=[],selectedPackIndex=0,packDragStart=null;
 function selectPack(index){
@@ -233,16 +261,25 @@ function showCard(c){
 function closeModal(){$('modal').classList.add('hidden');$('modal').classList.remove('pack-opening');const action=$('modal').querySelector('.modalbox>.primary');action.onclick=null;action.disabled=false;action.textContent='Continuer';}
 let packRevealCards=[],packRevealIndex=0,packRevealName='';
 let packRevealCards=[],packRevealIndex=0,packRevealName='',packRevealCover='';
-function openPack(packId){
+async function openPack(packId){
  if(coins<100){$('packStatus').textContent='Pas assez de pièces. Récupère le bonus quotidien !';return}
- if(!cards.length){$('packStatus').textContent='Le catalogue doit être chargé avant de tirer un booster.';return}
- const pool=cards.filter(c=>String(c.pack_id)===String(packId));
- if(!pool.length){$('packStatus').textContent='Les cartes de cette extension ne sont pas disponibles.';return}
+ let pool=cardsByPack[String(packId)]||cards.filter(c=>String(c.pack_id)===String(packId));
+ if(!pool.length){
+  $('packStatus').textContent='Chargement des cartes de cette extension…';
+  try{
+   let response;
+   try{response=await fetchTimed(DATA_BASE+'/data/'+encodeURIComponent(packId)+'.json',12000);if(!response.ok)throw Error('CDN');}
+   catch(first){response=await fetchTimed('https://raw.githubusercontent.com/buhbbl/punk-records/main/french/data/'+encodeURIComponent(packId)+'.json',12000);if(!response.ok)throw Error('source secondaire');}
+   const d=await response.json();pool=Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));
+   pool=pool.filter(x=>x&&x.id);cardsByPack[String(packId)]=pool;
+   cards=[...new Map([...cards,...pool].map(card=>[card.id,card])).values()];
+  }catch(e){$('packStatus').textContent='Les cartes de ce booster ne sont pas disponibles. Réessaie plus tard.';return;}
+ }
+ if(!pool.length){$('packStatus').textContent='Aucune carte trouvée pour cette extension.';return}
  const pack=packs.find(p=>String(p.id)===String(packId));
  packRevealName=pack?(pack.title_parts?.label||'Booster')+' · '+(pack.title_parts?.title||''):'Booster';
  const cover=pack?packCoverUrls(pack)[0]:'';
- const sample=pool[0];
- packRevealCover=cover||'';
+ const sample=pool[0];packRevealCover=cover||'';
  coins-=100;packRevealCards=[];
  for(let i=0;i<5;i++){const card=pool[Math.floor(Math.random()*pool.length)];packRevealCards.push(card);collection[card.id]=(collection[card.id]||0)+1;}
  const rarityOrder={Common:1,Uncommon:2,Rare:3,Leader:4,SuperRare:5,Special:6,SecretRare:7,TreasureRare:8,Promo:9};
