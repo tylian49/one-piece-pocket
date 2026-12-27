@@ -77,10 +77,12 @@ function selectPack(index){
   const logo=document.createElement('div');logo.className='pack-logo';logo.textContent='ONE PIECE CARD GAME';
   const num=document.createElement('div');num.className='pack-number';num.textContent=p.title_parts?.label||'BOOSTER';
   const art=document.createElement('img');art.className='pack-art';art.alt='Illustration du booster';
-  const cover=packCoverUrl(p);
+  const covers=packCoverCandidates(p);
   const sample=cards.find(card=>String(card.pack_id)===String(p.id));
-  if(cover){art.referrerPolicy='no-referrer';art.src=cover;art.onerror=()=>{if(sample)setCardImage(art,sample);else art.style.visibility='hidden';};}
-  else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
+  let coverIndex=0;
+  const useSample=()=>{if(sample)setCardImage(art,sample);else art.style.visibility='hidden';};
+  if(covers.length){art.referrerPolicy='no-referrer';art.onerror=()=>{coverIndex++;if(coverIndex<covers.length)art.src=covers[coverIndex];else useSample();};art.src=covers[0];}
+  else useSample();
   const name=document.createElement('div');name.className='pack-name';name.textContent=p.title_parts?.title||p.raw_title;
   const caption=document.createElement('div');caption.className='pack-selected';caption.textContent=offset===0?'BOOSTER SÉLECTIONNÉ':'';
   foil.append(logo,num,art,name,caption);box.append(foil);
@@ -91,6 +93,7 @@ function selectPack(index){
  $('packOpen').textContent='Ouvrir le booster · 100 🪙';
 }
 const OFFICIAL_PACK_COVERS={
+ 'OP-09':'https://www.fantasysphere.net/assets/uploads/products/one-piece-booster-the-four-emperors-op-09-japonais-66d84d5d3aafb.jpg',
  'OP-18':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/18/rGCJ1ZUyi5qrA7zL/img_item01.webp',
  'OP-17':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/07/10/UZto2ePj0hiv3KkV/img_item01.webp',
  'OP-16':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/03/26/olc1E9Gg9WXeLP6V/img_item01.webp',
@@ -103,9 +106,10 @@ const OFFICIAL_PACK_COVERS={
  'EB-02':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/eb02/img_item01.webp',
  'EB-03':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/eb03/img_item01.webp',
  'EB-05':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/28/MoM8mqZvZfoZYePF/img_item01.webp',
- 'PRB-01':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb01/img_item01.webp'
+ 'PRB-01':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb01/img_item01.webp',
+ 'PRB-02':'https://cdn11.bigcommerce.com/s-gwt413yhqi/images/stencil/1280x1280/products/30731/50671/prb02_pillow_dummy__23611.1758163035.jpg?c=1'
 };
-function packCoverUrl(pack){const label=pack.title_parts?.label||'';return OFFICIAL_PACK_COVERS[label]||''}
+function packCoverCandidates(pack){const url=OFFICIAL_PACK_COVERS[pack.title_parts?.label||''];if(!url)return[];const clean=url.replace(/^https?:\\/\\//i,'');return ['https://images.weserv.nl/?url='+encodeURIComponent(clean),url]}
 function renderPacks(){
  packChoices=packs.filter(p=>p&&p.id&&p.raw_title&&/(BOOSTER|EXTRA BOOSTER|PREMIUM BOOSTER)/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title))
   .sort((a,b)=>Number(b.id)-Number(a.id));
