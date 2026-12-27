@@ -77,8 +77,10 @@ function selectPack(index){
   const logo=document.createElement('div');logo.className='pack-logo';logo.textContent='ONE PIECE CARD GAME';
   const num=document.createElement('div');num.className='pack-number';num.textContent=p.title_parts?.label||'BOOSTER';
   const art=document.createElement('img');art.className='pack-art';art.alt='Illustration du booster';
+  const cover=packCoverUrl(p);
   const sample=cards.find(card=>String(card.pack_id)===String(p.id));
-  if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
+  if(cover){art.referrerPolicy='no-referrer';art.src=cover;art.onerror=()=>{if(sample)setCardImage(art,sample);else art.style.visibility='hidden';};}
+  else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
   const name=document.createElement('div');name.className='pack-name';name.textContent=p.title_parts?.title||p.raw_title;
   const caption=document.createElement('div');caption.className='pack-selected';caption.textContent=offset===0?'BOOSTER SÉLECTIONNÉ':'';
   foil.append(logo,num,art,name,caption);box.append(foil);
@@ -88,8 +90,17 @@ function selectPack(index){
  $('packCount').textContent=(selectedPackIndex+1)+' / '+packChoices.length+' extensions';
  $('packOpen').textContent='Ouvrir le booster · 100 🪙';
 }
+const OFFICIAL_PACK_COVERS={
+ 'OP-18':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/18/rGCJ1ZUyi5qrA7zL/img_item01.webp',
+ 'OP-17':'https://en.onepiece-cardgame.com/products/boosters/op17/images/others/product_pack.webp',
+ 'OP-16':'https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/03/26/olc1E9Gg9WXeLP6V/img_item01.webp',
+ 'OP15-EB04':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/op15-eb04/img_item01.webp',
+ 'OP14-EB04':'https://en.onepiece-cardgame.com/renewal/images/products/boosters/op14/img_item01.webp',
+ 'OP-13':'https://en.onepiece-cardgame.com/products/boosters/op13/images/img_item01.webp'
+};
+function packCoverUrl(pack){const label=pack.title_parts?.label||'';return OFFICIAL_PACK_COVERS[label]||''}
 function renderPacks(){
- packChoices=packs.filter(p=>p&&p.id&&p.raw_title&&/BOOSTER/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title))
+ packChoices=packs.filter(p=>p&&p.id&&p.raw_title&&/(BOOSTER|EXTRA BOOSTER|PREMIUM BOOSTER)/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title))
   .sort((a,b)=>Number(b.id)-Number(a.id));
  if(!packChoices.length){$('packStage').innerHTML='<div class="empty">Aucun booster disponible pour le moment.</div>';return}
  selectPack(0);
