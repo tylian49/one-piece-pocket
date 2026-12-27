@@ -29,11 +29,7 @@ h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.packs{display:grid;
 <main>
 <section id="home" class="page">
 <div class="hero"><h1>Bienvenue sur Grand Line !</h1><p>Ouvre des boosters, complète ta collection et prépare ton équipage.</p></div>
-<div class="panel"><div class="row"><h2>Les boosters</h2><span class="tag">5 cartes · 100 pièces</span></div><div class="packs">
-<div class="pack"><div>🏴‍☠️</div><b>Dernières extensions</b><button onclick="openPack()">Ouvrir · 100 🪙</button></div>
-<div class="pack"><div>🔥</div><b>Trésors du Nouveau Monde</b><button onclick="openPack()">Ouvrir · 100 🪙</button></div>
-<div class="pack"><div>⚓</div><b>Équipage légendaire</b><button onclick="openPack()">Ouvrir · 100 🪙</button></div>
-</div><p class="status" id="packStatus">Les tirages utilisent les cartes disponibles dans le catalogue chargé.</p></div>
+<div class="panel"><div class="row"><h2>Les boosters</h2><span class="tag">5 cartes · 100 pièces</span></div><div class="packs" id="packsGrid"><div class="empty">Chargement des extensions…</div></div><p class="status" id="packStatus">Les tirages utilisent les cartes disponibles dans le catalogue chargé.</p></div>
 <div class="panel"><div class="row"><h2>Ta progression</h2><button class="primary" onclick="dailyBonus()">Bonus quotidien +5 000 🪙</button></div><p id="progress" class="muted">0 cartes différentes collectionnées</p></div>
 </section>
 <section id="collection" class="page hidden"><div class="panel"><div class="row"><h2>Ma collection</h2><span id="collectionCount" class="tag">0 carte</span></div><div id="collectionGrid" class="grid"><div class="empty">Ouvre ton premier booster pour commencer !</div></div></div></section>
@@ -62,8 +58,21 @@ async function loadData(){
   if(!cards.length)throw Error('aucune carte reçue');
   $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
   $('catalogueCount').textContent=cards.length+' cartes';
-  buildFilters();renderCatalogue();
+  buildFilters();renderCatalogue();renderPacks();
  }catch(e){$('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';$('catalogueCount').textContent='Données indisponibles';}
+}
+function renderPacks(){
+ const grid=$('packsGrid');grid.replaceChildren();
+ const available=packs.filter(p=>p&&p.id&&p.raw_title&&/BOOSTER/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title))
+  .sort((a,b)=>Number(b.id)-Number(a.id));
+ if(!available.length){grid.innerHTML='<div class="empty">Aucun booster disponible pour le moment.</div>';return}
+ available.forEach((p,i)=>{
+  const box=document.createElement('div');box.className='pack';
+  const icon=document.createElement('div');icon.textContent=['🏴‍☠️','🔥','⚓'][i%3];
+  const name=document.createElement('b');name.textContent=(p.title_parts?.label||'BOOSTER')+' · '+(p.title_parts?.title||p.raw_title.replace(/^.*? - /,'').replace(/ \[.*$/,''));
+  const btn=document.createElement('button');btn.textContent='Ouvrir · 100 🪙';btn.onclick=()=>openPack(String(p.id));
+  box.append(icon,name,btn);grid.append(box);
+ });
 }
 function buildFilters(){
  const sets=[...new Set(cards.map(c=>c.pack_id).filter(Boolean))].sort().reverse();
@@ -143,16 +152,20 @@ function showCard(c){
  $('modalContent').append(img,title,p,effect);$('modal').classList.remove('hidden');
 }
 function closeModal(){$('modal').classList.add('hidden')}
-function openPack(){
- if(coins<100){$('packStatus').textContent='Pas assez de pièces. Reviens avec le bonus quotidien !';return}
+function openPack(packId){
+ if(coins<100){$('packStatus').textContent='Pas assez de pièces. Récupère le bonus quotidien !';return}
  if(!cards.length){$('packStatus').textContent='Le catalogue doit être chargé avant de tirer un booster.';return}
+ const pool=cards.filter(c=>String(c.pack_id)===String(packId));
+ if(!pool.length){$('packStatus').textContent='Les cartes de cette extension ne sont pas disponibles.';return}
+ const pack=packs.find(p=>String(p.id)===String(packId));
+ const packName=pack?(pack.title_parts?.label||'Booster')+' · '+(pack.title_parts?.title||''):'Booster';
  coins-=100;let pulled=[];
- for(let i=0;i<5;i++){const c=cards[Math.floor(Math.random()*cards.length)];pulled.push(c);collection[c.id]=(collection[c.id]||0)+1;}
+ for(let i=0;i<5;i++){const c=pool[Math.floor(Math.random()*pool.length)];pulled.push(c);collection[c.id]=(collection[c.id]||0)+1;}
  save();renderCollection();
- $('modalContent').innerHTML='<h2>Booster ouvert !</h2><p class="muted">Voici tes 5 cartes :</p>';
+ $('modalContent').innerHTML='<h2>Booster ouvert !</h2><p class="muted">'+packName.replace(/</g,'&lt;')+' · Voici tes 5 cartes :</p>';
  const grid=document.createElement('div');grid.className='grid';grid.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
  pulled.forEach(c=>grid.append(cardNode(c)));$('modalContent').append(grid);$('modal').classList.remove('hidden');
- $('packStatus').textContent='Nouveau tirage effectué : 5 cartes ajoutées à ta collection.';
+ $('packStatus').textContent='5 cartes de '+packName+' ajoutées à ta collection.';
 }
 function dailyBonus(){const today=new Date().toISOString().slice(0,10);if(bonus===today){alert('Le bonus du jour a déjà été récupéré.');return}bonus=today;localStorage.setItem('opi-bonus',bonus);coins+=5000;save();alert('5 000 pièces ajoutées !')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));if(b.dataset.page==='collection')renderCollection()});
