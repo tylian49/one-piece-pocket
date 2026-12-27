@@ -17,27 +17,6 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .battle-banner{background:linear-gradient(130deg,#0877c1,#11b6d5 58%,#5b7df0);color:white;border-radius:22px;min-height:270px;padding:25px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.battle-banner:after{content:'⚡';position:absolute;right:10px;top:24px;font-size:120px;color:#ffffff33}.battle-banner h1{font-size:clamp(34px,9vw,58px);margin:0;position:relative}.battle-banner p{position:relative;color:#e8faff}.battle-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.battle-option{border:1px solid #e2edf4;border-radius:20px;background:#fff;padding:22px 10px;text-align:center;color:#1688c8;font-size:15px;font-weight:900}.battle-option span{display:block;font-size:38px;margin-bottom:7px}.battle-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.battle-extra button{border:1px solid #e2edf4;background:#fff;border-radius:16px;padding:14px;font-weight:850;color:#536c82}
 .modal{position:fixed;inset:0;background:#061426d9;display:grid;place-items:center;padding:18px;z-index:20}.modalbox{background:white;border-radius:18px;max-width:430px;width:100%;padding:18px;text-align:center;max-height:90vh;overflow:auto}.modalbox img{max-height:58vh;max-width:100%;object-fit:contain}.modalbox button{margin-top:12px}.footer{text-align:center;color:#6b7b8f;font-size:12px;padding:10px 16px 25px}@media(min-width:650px){main{padding-top:24px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
 </style><style>
-#modal.pack-opening{padding:0;background:radial-gradient(ellipse at 50% 35%,#dcecff 0,#b8d2f3 60%,#91b6e4 100%);z-index:30}
-#modal.pack-opening .modalbox{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;background:transparent;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;position:relative}
-#modal.pack-opening #modalContent{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
-#modal.pack-opening .primary{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));right:22px;border-radius:50px;padding:13px 18px;z-index:5}
-.reveal-title{font-size:13px;font-weight:1000;letter-spacing:1px;color:#ed4b91;background:#fff;border-radius:30px;padding:7px 14px;box-shadow:0 4px 14px #304c7825;margin-bottom:14px}
-.reveal-pack{width:min(78vw,360px);height:min(68vh,590px);object-fit:contain;filter:drop-shadow(0 16px 24px #29466a45);animation:packFloat 2.4s ease-in-out infinite}
-.reveal-pack.crack{animation:packCrack .7s ease-in forwards}
-@keyframes packFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
-@keyframes packCrack{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.08) rotate(-5deg)}65%{transform:scale(1.08) rotate(5deg);filter:brightness(1.8)}100%{transform:scale(.25) rotate(18deg);opacity:0}}
-.reveal-card-wrap{position:relative;width:min(78vw,390px);height:min(65vh,560px);display:flex;align-items:center;justify-content:center;animation:cardPop .55s cubic-bezier(.2,.8,.2,1) both}
-.reveal-card-img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 20px #29466a40)}
-@keyframes cardPop{0%{transform:translateY(65px) scale(.7);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
-.reveal-new{position:absolute;top:-18px;left:-4px;background:linear-gradient(90deg,#ff647d,#d839a8);color:white;padding:7px 16px;border-radius:25px;font-weight:1000;letter-spacing:1px;box-shadow:0 5px 12px #9b367044}
-.reveal-arrows{position:absolute;top:48%;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none}
-.reveal-arrows button{pointer-events:auto;border:0;background:#ffffff55;color:white;font-size:34px;width:42px;height:55px;border-radius:30px}
-.reveal-rarity{align-self:flex-start;margin:12px 0 0 max(8%,calc((100% - 390px)/2));font-size:30px;color:#e8f4ff;text-shadow:0 2px 4px #25425e}
-.reveal-caption{color:#24415d;text-align:center;font-weight:850;margin:10px 0 0}
-.reveal-sub{font-size:12px;color:#55718f;margin-top:4px}
-.reveal-progress{position:absolute;top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#456381;font-weight:850;font-size:12px}
-#modal.pack-opening .modalbox>.primary{font-size:13px}
-</style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
 .miracle-tile{background:linear-gradient(145deg,#fff1dc,#fff 60%,#e6f4fb)}
@@ -74,48 +53,20 @@ let coins=Math.max(Number(localStorage.getItem('opi-coins')||500),100000), bonus
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem('opi-collection',JSON.stringify(collection));localStorage.setItem('opi-coins',coins);$('coins').textContent=coins;$('progress').textContent=Object.keys(collection).length+' cartes différentes collectionnées';$('collectionCount').textContent=Object.keys(collection).length+' cartes';}
 function rarityName(r){return ({Common:'Commune',Uncommon:'Peu commune',Rare:'Rare',SuperRare:'Super rare',SecretRare:'Secrète',Leader:'Leader',Special:'Spéciale',TreasureRare:'Trésor',Promo:'Promo'})[r]||r||'—'}
-const cardsByPack={};
-async function fetchTimed(url,ms=10000){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
- try{return await fetch(url,{signal:controller.signal,cache:'no-store'});}
- finally{clearTimeout(timer);}
-}
 async function loadData(){
- $('loadStatus').textContent='Connexion au catalogue…';
  try{
-  let p;
-  try{p=await fetchTimed(DATA_BASE+'/packs.json',10000);if(!p.ok)throw Error('CDN '+p.status);}
-  catch(first){p=await fetchTimed('https://raw.githubusercontent.com/buhbbl/punk-records/main/french/packs.json',10000);if(!p.ok)throw Error('Source secondaire '+p.status);}
-  const pd=await p.json();packs=Array.isArray(pd)?pd:Object.values(pd);
-  if(!packs.length)throw Error('liste vide');
-  renderPacks();
-  $('loadStatus').textContent='Boosters chargés. Récupération des cartes…';
-  $('catalogueCount').textContent='Chargement des cartes…';
-  const jobs=packs.map(async pack=>{
-   try{
-    let response;
-    try{response=await fetchTimed(DATA_BASE+'/data/'+encodeURIComponent(pack.id)+'.json',12000);if(!response.ok)throw Error('CDN '+response.status);}
-    catch(first){response=await fetchTimed('https://raw.githubusercontent.com/buhbbl/punk-records/main/french/data/'+encodeURIComponent(pack.id)+'.json',12000);if(!response.ok)throw Error('source secondaire '+response.status);}
-    const d=await response.json(),arr=Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));
-    cardsByPack[String(pack.id)]=arr.filter(x=>x&&x.id);
-    return cardsByPack[String(pack.id)];
-   }catch(e){cardsByPack[String(pack.id)]=[];return[];}
-  });
-  const list=await Promise.all(jobs);
-  cards=[...new Map(list.flat().map(card=>[card.id,card])).values()];
-  if(cards.length){
-   $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
-   $('catalogueCount').textContent=cards.length+' cartes';
-   buildFilters();renderCatalogue();
-  }else{
-   $('loadStatus').textContent='Les boosters sont affichés, mais les cartes du catalogue ne répondent pas. Réessaie dans un instant.';
-   $('catalogueCount').textContent='Cartes indisponibles';
-  }
- }catch(e){
-  $('loadStatus').textContent='Impossible de joindre le catalogue pour le moment. Actualise la page dans quelques instants.';
-  $('catalogueCount').textContent='Données indisponibles';
-  $('packStage').innerHTML='<div class="empty">Connexion au catalogue impossible.<br>Actualise la page pour réessayer.</div>';
- }
+  const p=await fetch(DATA_BASE+'/packs.json'); if(!p.ok)throw Error('packs '+p.status);
+  const pd=await p.json(); packs=Array.isArray(pd)?pd:Object.values(pd);
+  const list=await Promise.all(packs.map(async pack=>{
+    try{const r=await fetch(DATA_BASE+'/data/'+encodeURIComponent(pack.id)+'.json');if(!r.ok)return[];const d=await r.json();return Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));}catch(e){return[]}
+  }));
+  cards=list.flat().filter(c=>c&&c.id);
+  cards=[...new Map(cards.map(c=>[c.id,c])).values()];
+  if(!cards.length)throw Error('aucune carte reçue');
+  $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
+  $('catalogueCount').textContent=cards.length+' cartes';
+  buildFilters();renderCatalogue();renderPacks();
+ }catch(e){$('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';$('catalogueCount').textContent='Données indisponibles';}
 }
 let packChoices=[],selectedPackIndex=0,packDragStart=null;
 function selectPack(index){
@@ -258,66 +209,41 @@ function showCard(c){
  const effect=document.createElement('p');effect.textContent=c.effect||'';
  $('modalContent').append(img,title,p,effect);$('modal').classList.remove('hidden');
 }
-function closeModal(){$('modal').classList.add('hidden');$('modal').classList.remove('pack-opening');const action=$('modal').querySelector('.modalbox>.primary');action.onclick=null;action.disabled=false;action.textContent='Continuer';}
+function closeModal(){$('modal').classList.add('hidden')}
 let packRevealCards=[],packRevealIndex=0,packRevealName='';
-let packRevealCards=[],packRevealIndex=0,packRevealName='',packRevealCover='';
-async function openPack(packId){
+function openPack(packId){
  if(coins<100){$('packStatus').textContent='Pas assez de pièces. Récupère le bonus quotidien !';return}
- let pool=cardsByPack[String(packId)]||cards.filter(c=>String(c.pack_id)===String(packId));
- if(!pool.length){
-  $('packStatus').textContent='Chargement des cartes de cette extension…';
-  try{
-   let response;
-   try{response=await fetchTimed(DATA_BASE+'/data/'+encodeURIComponent(packId)+'.json',12000);if(!response.ok)throw Error('CDN');}
-   catch(first){response=await fetchTimed('https://raw.githubusercontent.com/buhbbl/punk-records/main/french/data/'+encodeURIComponent(packId)+'.json',12000);if(!response.ok)throw Error('source secondaire');}
-   const d=await response.json();pool=Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));
-   pool=pool.filter(x=>x&&x.id);cardsByPack[String(packId)]=pool;
-   cards=[...new Map([...cards,...pool].map(card=>[card.id,card])).values()];
-  }catch(e){$('packStatus').textContent='Les cartes de ce booster ne sont pas disponibles. Réessaie plus tard.';return;}
- }
- if(!pool.length){$('packStatus').textContent='Aucune carte trouvée pour cette extension.';return}
+ if(!cards.length){$('packStatus').textContent='Le catalogue doit être chargé avant de tirer un booster.';return}
+ const pool=cards.filter(c=>String(c.pack_id)===String(packId));
+ if(!pool.length){$('packStatus').textContent='Les cartes de cette extension ne sont pas disponibles.';return}
  const pack=packs.find(p=>String(p.id)===String(packId));
  packRevealName=pack?(pack.title_parts?.label||'Booster')+' · '+(pack.title_parts?.title||''):'Booster';
- const cover=pack?packCoverUrls(pack)[0]:'';
- const sample=pool[0];packRevealCover=cover||'';
- coins-=100;packRevealCards=[];
+ coins-=100;
+ packRevealCards=[];
  for(let i=0;i<5;i++){const card=pool[Math.floor(Math.random()*pool.length)];packRevealCards.push(card);collection[card.id]=(collection[card.id]||0)+1;}
  const rarityOrder={Common:1,Uncommon:2,Rare:3,Leader:4,SuperRare:5,Special:6,SecretRare:7,TreasureRare:8,Promo:9};
  packRevealCards.sort((a,b)=>(rarityOrder[a.rarity]||4)-(rarityOrder[b.rarity]||4));
- packRevealIndex=0;save();renderCollection();
- $('modalContent').innerHTML='<div class="reveal-progress">'+packRevealName+'</div><img id="revealPack" class="reveal-pack" alt="Booster"><div class="reveal-caption">Appuie pour ouvrir ton booster</div><div class="reveal-sub">5 cartes à découvrir</div>';
- const im=$('revealPack');
- if(packRevealCover){im.src=packRevealCover;im.onerror=()=>{setCardImage(im,sample);};}else setCardImage(im,sample);
- $('modal').classList.add('pack-opening');$('modal').classList.remove('hidden');
- $('modal').querySelector('.modalbox>.primary').textContent='Ouvrir le booster';
- $('modal').querySelector('.modalbox>.primary').onclick=animatePackOpen;
- $('packStatus').textContent='Ton booster est prêt à être ouvert !';
-}
-function animatePackOpen(){
- const im=$('revealPack');if(!im)return;
- im.classList.add('crack');
- $('modal').querySelector('.modalbox>.primary').disabled=true;
- setTimeout(()=>{showPackRevealCard();$('modal').querySelector('.modalbox>.primary').disabled=false;},650);
+ packRevealIndex=0;
+ save();renderCollection();
+ $('modalContent').replaceChildren();
+ $('modalContent').innerHTML='<h2>Ouverture du booster</h2><p class="muted">'+packRevealName.replace(/</g,'&lt;')+' · Carte 1 sur 5</p><div id="packRevealCard"></div><button class="primary" id="nextReveal">Carte suivante</button>';
+ showPackRevealCard();
+ $('modal').classList.remove('hidden');
+ $('packStatus').textContent='Booster ouvert : révèle tes cartes une par une !';
 }
 function showPackRevealCard(){
- const target=$('modalContent');if(!target)return;
+ const target=$('packRevealCard');if(!target)return;
+ target.replaceChildren();
  const card=packRevealCards[packRevealIndex];
- target.innerHTML='<div class="reveal-progress">'+packRevealName+' · '+(packRevealIndex+1)+' / 5</div><div class="reveal-title">NOUVEAU</div><div class="reveal-card-wrap"><img id="revealCardImg" class="reveal-card-img" alt=""></div><div class="reveal-arrows"><button id="prevReveal" aria-label="Carte précédente">‹</button><button id="nextRevealArrow" aria-label="Carte suivante">›</button></div><div class="reveal-rarity">◇</div><div class="reveal-caption" id="revealCardName"></div><div class="reveal-sub" id="revealCardMeta"></div>';
- const img=$('revealCardImg');img.alt=card.name||card.id;setCardImage(img,card);
- $('revealCardName').textContent=card.name||card.id;
- $('revealCardMeta').textContent=card.id+' · '+rarityName(card.rarity);
- $('prevReveal').style.visibility=packRevealIndex===0?'hidden':'visible';
- $('prevReveal').onclick=()=>{if(packRevealIndex>0){packRevealIndex--;showPackRevealCard();}};
- $('nextRevealArrow').onclick=nextReveal;
- const action=$('modal').querySelector('.modalbox>.primary');
- action.textContent=packRevealIndex===4?'Terminer':'Maintenir';
- action.onpointerdown=()=>{if(packRevealIndex<4){action.textContent='Maintiens pour passer…';}};
- action.onpointerup=()=>{action.textContent=packRevealIndex===4?'Terminer':'Maintenir';};
- action.onclick=nextReveal;
-}
-function nextReveal(){
- if(packRevealIndex<packRevealCards.length-1){packRevealIndex++;showPackRevealCard();}
- else{closeModal();$('packStatus').textContent='Les 5 cartes de '+packRevealName+' ont été ajoutées à ta collection.';renderCollection();}
+ const img=document.createElement('img');img.alt=card.name||card.id;img.style.width='min(100%,300px)';img.style.maxHeight='55vh';img.style.objectFit='contain';img.style.display='block';img.style.margin='0 auto';setCardImage(img,card);
+ const name=document.createElement('h2');name.textContent=card.name||card.id;
+ const meta=document.createElement('p');meta.className='muted';meta.textContent=card.id+' · '+rarityName(card.rarity);
+ target.append(img,name,meta);
+ const button=$('nextReveal');
+ if(button){
+  if(packRevealIndex===packRevealCards.length-1){button.textContent='Terminer';button.onclick=()=>{closeModal();$('packStatus').textContent='Les 5 cartes de '+packRevealName+' ont été ajoutées à ta collection.';renderCollection();};}
+  else{button.textContent='Carte suivante';button.onclick=()=>{packRevealIndex++;showPackRevealCard();const p=$('modalContent').querySelector('p.muted');if(p)p.textContent=packRevealName+' · Carte '+(packRevealIndex+1)+' sur 5';};}
+ }
 }
 
 function dailyBonus(){const today=new Date().toISOString().slice(0,10);if(bonus===today){alert('Le bonus du jour a déjà été récupéré.');return}bonus=today;localStorage.setItem('opi-bonus',bonus);coins+=5000;save();alert('5 000 pièces ajoutées !')}
