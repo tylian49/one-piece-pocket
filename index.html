@@ -39,7 +39,7 @@ h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.pack-picker{positio
 <div class="footer">Projet fan non officiel. ONE PIECE et les illustrations appartiennent à leurs ayants droit. Données de cartes : Punk Records, issues des informations publiques du jeu.</div>
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div id="modalContent"></div><button class="primary" onclick="closeModal()">Continuer</button></div></div>
 <script>
-const DATA_BASE='https://cdn.jsdelivr.net/gh/buhbbl/punk-records@main/french';
+const DATA_BASE='https://raw.githubusercontent.com/buhbbl/punk-records/main/french';
 const OFFICIAL_IMAGE_BASE='https://fr.onepiece-cardgame.com/images/cardlist/card/';
 let cards=[], packs=[], collection=JSON.parse(localStorage.getItem('opi-collection')||'{}');
 let coins=Math.max(Number(localStorage.getItem('opi-coins')||500),100000), bonus=localStorage.getItem('opi-bonus')||'';
