@@ -40,6 +40,23 @@ h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.pack-picker{positio
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div id="modalContent"></div><button class="primary" onclick="closeModal()">Continuer</button></div></div>
 <script>
 const DATA_BASE='https://raw.githubusercontent.com/buhbbl/punk-records/main/french';
+const FALLBACK_PACKS=[
+{ id:'622109',raw_title:'BOOSTER OP-09',title_parts:{label:'OP-09',title:'LES NOUVEAUX EMPEREURS'}},
+{ id:'622110',raw_title:'BOOSTER OP-10',title_parts:{label:'OP-10',title:'SANG ROYAL'}},
+{ id:'622111',raw_title:'BOOSTER OP-11',title_parts:{label:'OP-11',title:'DES POINGS VIFS COMME L’ÉCLAIR'}},
+{ id:'622112',raw_title:'BOOSTER OP-12',title_parts:{label:'OP-12',title:'L’HÉRITAGE DU MAÎTRE'}},
+{ id:'622113',raw_title:'BOOSTER OP-13',title_parts:{label:'OP-13',title:'SUCCESSEURS'}},
+{ id:'622114',raw_title:'BOOSTER OP14-EB04',title_parts:{label:'OP14-EB04',title:'LES SEPT DE LA MER D’AZUR'}},
+{ id:'622115',raw_title:'BOOSTER OP15-EB04',title_parts:{label:'OP15-EB04',title:'AVENTURE SUR L’ÎLE DE DIEU'}},
+{ id:'622116',raw_title:'BOOSTER OP-16',title_parts:{label:'OP-16',title:'L’HEURE DE LA BATAILLE DÉCISIVE'}},
+{ id:'622117',raw_title:'BOOSTER OP-17',title_parts:{label:'OP-17',title:'LES GUERRIERS LES PLUS PUISSANTS AU MONDE'}},
+{ id:'622118',raw_title:'BOOSTER OP-18',title_parts:{label:'OP-18',title:'LA DOMINATION DE DIEU'}},
+{ id:'622202',raw_title:'EXTRA BOOSTER EB-02',title_parts:{label:'EB-02',title:'ANIME 25TH COLLECTION'}},
+{ id:'622203',raw_title:'EXTRA BOOSTER EB-03',title_parts:{label:'EB-03',title:'ONE PIECE HEROINES EDITION'}},
+{ id:'622205',raw_title:'EXTRA BOOSTER EB-05',title_parts:{label:'EB-05',title:'ONE PIECE HEROINES EDITION VOL.2'}},
+{ id:'622301',raw_title:'PREMIUM BOOSTER PRB-01',title_parts:{label:'PRB-01',title:'ONE PIECE CARD THE BEST'}},
+{ id:'622302',raw_title:'PREMIUM BOOSTER PRB-02',title_parts:{label:'PRB-02',title:'ONE PIECE CARD THE BEST VOL.2'}}
+];
 const OFFICIAL_IMAGE_BASE='https://fr.onepiece-cardgame.com/images/cardlist/card/';
 let cards=[], packs=[], collection=JSON.parse(localStorage.getItem('opi-collection')||'{}');
 let coins=Math.max(Number(localStorage.getItem('opi-coins')||500),100000), bonus=localStorage.getItem('opi-bonus')||'';
@@ -47,35 +64,31 @@ const $=id=>document.getElementById(id);
 function save(){localStorage.setItem('opi-collection',JSON.stringify(collection));localStorage.setItem('opi-coins',coins);$('coins').textContent=coins;$('progress').textContent=Object.keys(collection).length+' cartes différentes collectionnées';$('collectionCount').textContent=Object.keys(collection).length+' cartes';}
 function rarityName(r){return ({Common:'Commune',Uncommon:'Peu commune',Rare:'Rare',SuperRare:'Super rare',SecretRare:'Secrète',Leader:'Leader',Special:'Spéciale',TreasureRare:'Trésor',Promo:'Promo'})[r]||r||'—'}
 async function loadData(){
- try{
-  $('loadStatus').textContent='Chargement des extensions…';
-  const p=await fetch(DATA_BASE+'/packs.json');
-  if(!p.ok)throw Error('packs '+p.status);
-  const pd=await p.json();
-  packs=Array.isArray(pd)?pd:Object.values(pd);
-  // Affiche les boosters dès que la liste des extensions est disponible.
-  renderPacks();
-  $('packStatus').textContent='Extensions chargées. Préparation des cartes…';
-  $('loadStatus').textContent='Extensions chargées. Chargement des cartes…';
-  const list=await Promise.all(packs.map(async pack=>{
-    try{
-      const r=await fetch(DATA_BASE+'/data/'+encodeURIComponent(pack.id)+'.json');
-      if(!r.ok)return[];
-      const d=await r.json();
-      return Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));
-    }catch(e){return[]}
-  }));
-  cards=list.flat().filter(c=>c&&c.id);
-  cards=[...new Map(cards.map(c=>[c.id,c])).values()];
-  if(!cards.length)throw Error('aucune carte reçue');
-  $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
+ packs=FALLBACK_PACKS;
+ renderPacks();
+ $('packStatus').textContent='Boosters affichés. Chargement des cartes…';
+ $('loadStatus').textContent='Chargement du catalogue de cartes…';
+ const results=await Promise.all(packs.map(async pack=>{
+  try{
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),12000);
+   const response=await fetch(DATA_BASE+'/data/'+pack.id+'.json',{signal:controller.signal,cache:'no-store'});
+   clearTimeout(timeout);
+   if(!response.ok)return[];
+   const data=await response.json();
+   return Array.isArray(data)?data:(Array.isArray(data.cards)?data.cards:Object.values(data));
+  }catch(error){return[]}
+ }));
+ cards=[...new Map(results.flat().filter(c=>c&&c.id).map(c=>[c.id,c])).values()];
+ if(cards.length){
+  $('loadStatus').textContent=cards.length+' cartes chargées.';
   $('catalogueCount').textContent=cards.length+' cartes';
-  buildFilters();renderCatalogue();
+  buildFilters();renderCatalogue();renderPacks();
   $('packStatus').textContent='Les boosters sont prêts !';
- }catch(e){
-  $('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';
-  $('catalogueCount').textContent='Données indisponibles';
-  if(!packChoices.length)$('packStage').innerHTML='<div class="empty">Impossible de charger les extensions. Actualise la page.</div>';
+ }else{
+  $('loadStatus').textContent='Les boosters sont visibles, mais les cartes ne répondent pas. Réessaie dans un instant.';
+  $('catalogueCount').textContent='Cartes indisponibles';
+  $('packStatus').textContent='Les boosters sont affichés ; ouverture disponible dès que les cartes seront chargées.';
  }
 }
 let packChoices=[],selectedPackIndex=0,packDragStart=null;
