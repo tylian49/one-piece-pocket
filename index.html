@@ -93,6 +93,10 @@ function imageCandidates(c){
  return [...new Set(candidates.filter(Boolean))];
 }
 function setCardImage(img,c){
+ /* Le site officiel peut bloquer les images intégrées si le navigateur transmet
+    l'adresse de notre site en tant que référent. */
+ img.referrerPolicy='no-referrer';
+ img.decoding='async';
  const urls=imageCandidates(c);
  let index=0;
  img.onerror=()=>{
