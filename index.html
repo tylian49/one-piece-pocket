@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081b36">
 <title>ONE PIECE CARD ISLAND</title>
 <style>
-:root{--navy:#071a32;--blue:#123c68;--blue2:#1d6094;--gold:#f3cf72;--paper:#f4f7fb;--ink:#12243a;--muted:#718096}
+:root{--navy:#071a32;--blue:#123c68;--gold:#f3cf72;--ink:#12243a;--muted:#718096}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#071a32,#0d3156 380px,#eef3f8 380px);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
 header{color:white;padding:22px max(16px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-weight:950;letter-spacing:1.5px;font-size:clamp(18px,4vw,27px)}.brand span{color:var(--gold)}.wallet{background:#ffffff18;border:1px solid #ffffff35;border-radius:999px;padding:9px 13px;font-weight:800;white-space:nowrap}
@@ -44,6 +44,7 @@ h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.packs{display:grid;
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div id="modalContent"></div><button class="primary" onclick="closeModal()">Continuer</button></div></div>
 <script>
 const DATA_BASE='https://cdn.jsdelivr.net/gh/buhbbl/punk-records@main/french';
+const OFFICIAL_IMAGE_BASE='https://fr.onepiece-cardgame.com/images/cardlist/card/';
 let cards=[], packs=[], collection=JSON.parse(localStorage.getItem('opi-collection')||'{}');
 let coins=Number(localStorage.getItem('opi-coins')||500), bonus=localStorage.getItem('opi-bonus')||'';
 const $=id=>document.getElementById(id);
@@ -57,13 +58,12 @@ async function loadData(){
     try{const r=await fetch(DATA_BASE+'/data/'+encodeURIComponent(pack.id)+'.json');if(!r.ok)return[];const d=await r.json();return Array.isArray(d)?d:(Array.isArray(d.cards)?d.cards:Object.values(d));}catch(e){return[]}
   }));
   cards=list.flat().filter(c=>c&&c.id);
-  // Remove exact duplicate records while preserving alternate-art IDs.
   cards=[...new Map(cards.map(c=>[c.id,c])).values()];
   if(!cards.length)throw Error('aucune carte reçue');
   $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
   $('catalogueCount').textContent=cards.length+' cartes';
   buildFilters();renderCatalogue();
- }catch(e){$('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page. Si le problème continue, envoie-moi cette capture.';$('catalogueCount').textContent='Données indisponibles';}
+ }catch(e){$('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';$('catalogueCount').textContent='Données indisponibles';}
 }
 function buildFilters(){
  const sets=[...new Set(cards.map(c=>c.pack_id).filter(Boolean))].sort().reverse();
@@ -71,10 +71,37 @@ function buildFilters(){
  const rs=[...new Set(cards.map(c=>c.rarity).filter(Boolean))];
  rs.forEach(r=>{let o=document.createElement('option');o.value=r;o.textContent=rarityName(r);$('rarityFilter').append(o)});
 }
-function imgFor(c){return c.img_full_url||c.img_url||''}
+
+/* Les images officielles sont essayées en premier, à partir de l'identifiant de carte. */
+function imageCandidates(c){
+ const id=String(c.id||'').trim();
+ const candidates=[];
+ if(id){
+  candidates.push(OFFICIAL_IMAGE_BASE+encodeURIComponent(id)+'.webp');
+  candidates.push(OFFICIAL_IMAGE_BASE+encodeURIComponent(id)+'.png');
+ }
+ if(c.img_full_url)candidates.push(c.img_full_url);
+ if(c.img_url)candidates.push(c.img_url);
+ return [...new Set(candidates.filter(Boolean))];
+}
+function setCardImage(img,c){
+ const urls=imageCandidates(c);
+ let index=0;
+ img.onerror=()=>{
+  index++;
+  if(index<urls.length){img.src=urls[index];}
+  else{
+   img.removeAttribute('src');
+   img.alt='Illustration indisponible';
+   img.classList.add('image-missing');
+  }
+ };
+ if(urls.length)img.src=urls[0];
+ else{img.alt='Illustration indisponible';img.classList.add('image-missing');}
+}
 function cardNode(c,owned=false){
  const el=document.createElement('article');el.className='card';
- const img=document.createElement('img');img.loading='lazy';img.alt=c.name||c.id;img.src=imgFor(c);img.onerror=()=>{img.removeAttribute('src');img.alt='Illustration indisponible';img.style.background='linear-gradient(145deg,#dce8f4,#fff)';};
+ const img=document.createElement('img');img.loading='lazy';img.alt=c.name||c.id;setCardImage(img,c);
  const name=document.createElement('div');name.className='name';name.textContent=c.name||c.id;
  const meta=document.createElement('small');meta.textContent=c.id+' · '+(c.pack_id||'');
  const tag=document.createElement('div');tag.className='tag';tag.textContent=rarityName(c.rarity)+(owned?' · ×'+collection[c.id]:'');
@@ -93,7 +120,7 @@ function renderCollection(){
 }
 function showCard(c){
  $('modalContent').replaceChildren();
- const img=document.createElement('img');img.src=imgFor(c);img.alt=c.name||c.id;
+ const img=document.createElement('img');img.alt=c.name||c.id;setCardImage(img,c);
  const title=document.createElement('h2');title.textContent=c.name||c.id;
  const p=document.createElement('p');p.className='muted';p.textContent=c.id+' · '+rarityName(c.rarity)+' · '+(c.pack_id||'');
  const effect=document.createElement('p');effect.textContent=c.effect||'';
@@ -116,4 +143,5 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 ['search','setFilter','rarityFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderCatalogue));
 save();loadData();
 </script>
-</body></html>
+</body>
+</html>
