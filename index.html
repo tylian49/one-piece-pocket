@@ -34,7 +34,7 @@ h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.packs{display:grid;
 <div class="pack"><div>🔥</div><b>Trésors du Nouveau Monde</b><button onclick="openPack()">Ouvrir · 100 🪙</button></div>
 <div class="pack"><div>⚓</div><b>Équipage légendaire</b><button onclick="openPack()">Ouvrir · 100 🪙</button></div>
 </div><p class="status" id="packStatus">Les tirages utilisent les cartes disponibles dans le catalogue chargé.</p></div>
-<div class="panel"><div class="row"><h2>Ta progression</h2><button class="primary" onclick="dailyBonus()">Bonus quotidien +50 🪙</button></div><p id="progress" class="muted">0 cartes différentes collectionnées</p></div>
+<div class="panel"><div class="row"><h2>Ta progression</h2><button class="primary" onclick="dailyBonus()">Bonus quotidien +5 000 🪙</button></div><p id="progress" class="muted">0 cartes différentes collectionnées</p></div>
 </section>
 <section id="collection" class="page hidden"><div class="panel"><div class="row"><h2>Ma collection</h2><span id="collectionCount" class="tag">0 carte</span></div><div id="collectionGrid" class="grid"><div class="empty">Ouvre ton premier booster pour commencer !</div></div></div></section>
 <section id="catalogue" class="page hidden"><div class="panel"><div class="row"><h2>Catalogue français</h2><span id="catalogueCount" class="tag">Chargement…</span></div><div class="controls"><input id="search" placeholder="Rechercher un personnage ou un ID…"><select id="setFilter"><option value="">Toutes les extensions</option></select><select id="rarityFilter"><option value="">Toutes les raretés</option></select></div><p id="loadStatus" class="status">Chargement des données françaises…</p><div id="catalogueGrid" class="grid"></div></div></section>
@@ -46,7 +46,7 @@ h2{margin:0 0 13px;font-size:21px}.muted{color:var(--muted)}.packs{display:grid;
 const DATA_BASE='https://cdn.jsdelivr.net/gh/buhbbl/punk-records@main/french';
 const OFFICIAL_IMAGE_BASE='https://fr.onepiece-cardgame.com/images/cardlist/card/';
 let cards=[], packs=[], collection=JSON.parse(localStorage.getItem('opi-collection')||'{}');
-let coins=Number(localStorage.getItem('opi-coins')||500), bonus=localStorage.getItem('opi-bonus')||'';
+let coins=Math.max(Number(localStorage.getItem('opi-coins')||500),100000), bonus=localStorage.getItem('opi-bonus')||'';
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem('opi-collection',JSON.stringify(collection));localStorage.setItem('opi-coins',coins);$('coins').textContent=coins;$('progress').textContent=Object.keys(collection).length+' cartes différentes collectionnées';$('collectionCount').textContent=Object.keys(collection).length+' cartes';}
 function rarityName(r){return ({Common:'Commune',Uncommon:'Peu commune',Rare:'Rare',SuperRare:'Super rare',SecretRare:'Secrète',Leader:'Leader',Special:'Spéciale',TreasureRare:'Trésor',Promo:'Promo'})[r]||r||'—'}
@@ -76,10 +76,14 @@ function buildFilters(){
 function imageCandidates(c){
  const candidates=[];
  const full=String(c.img_full_url||'').trim();
- if(full)candidates.push(full);
+ if(full){
+  const cleanFull=full.replace(/^https?:\\/\\//i,'');
+  candidates.push('https://images.weserv.nl/?url='+encodeURIComponent(cleanFull));
+  candidates.push(full);
+ }
  const raw=String(c.img_url||'').trim();
  if(raw){
-  if(/^https?:\/\//i.test(raw))candidates.push(raw);
+  if(/^https?:\/\//i.test(raw)){const cleanRaw=raw.replace(/^https?:\/\//i,'');candidates.push('https://images.weserv.nl/?url='+encodeURIComponent(cleanRaw));candidates.push(raw);}
   else{
    const clean=raw.replace(/^(\.\.\/)+/,'').replace(/^\/+/,'');
    candidates.push('https://fr.onepiece-cardgame.com/'+clean);
@@ -150,7 +154,7 @@ function openPack(){
  pulled.forEach(c=>grid.append(cardNode(c)));$('modalContent').append(grid);$('modal').classList.remove('hidden');
  $('packStatus').textContent='Nouveau tirage effectué : 5 cartes ajoutées à ta collection.';
 }
-function dailyBonus(){const today=new Date().toISOString().slice(0,10);if(bonus===today){alert('Le bonus du jour a déjà été récupéré.');return}bonus=today;localStorage.setItem('opi-bonus',bonus);coins+=50;save();alert('50 pièces ajoutées !')}
+function dailyBonus(){const today=new Date().toISOString().slice(0,10);if(bonus===today){alert('Le bonus du jour a déjà été récupéré.');return}bonus=today;localStorage.setItem('opi-bonus',bonus);coins+=5000;save();alert('5 000 pièces ajoutées !')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));if(b.dataset.page==='collection')renderCollection()});
 ['search','setFilter','rarityFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderCatalogue));
 save();loadData();
