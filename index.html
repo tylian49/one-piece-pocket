@@ -527,6 +527,7 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .home-screen #packStage .pack-card::before,.home-screen #packStage .pack-card::after{display:none!important;content:none!important}
 /* Le fond blanc du visuel OP-18 se fond dans le décor du carrousel. */
 .home-screen #packStage .pack-card.op18-pack .pack-art{mix-blend-mode:multiply;background:transparent}
+body.solo-battle{margin:0;background:#071a2c}body.solo-battle header,body.solo-battle nav,body.solo-battle .footer{display:none!important}body.solo-battle main{padding:0!important;margin:0!important}body.solo-battle #battle{display:block!important;min-height:100vh;background:#071a2c}body.solo-battle .battle-setup,body.solo-battle .battle-arena{max-width:none;min-height:100vh;margin:0;padding:clamp(10px,2vw,24px)}
 /* Mode combat - première version jouable */
 .battle-hub,.battle-setup,.battle-arena{max-width:1100px;margin:18px auto;padding:18px}
 .battle-banner{background:linear-gradient(125deg,#092b4d,#17618a 60%,#d1a34b);color:white;border-radius:22px;padding:25px;box-shadow:0 12px 30px #10263a22}
@@ -574,7 +575,7 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 <section id="battle" class="page hidden">
 <div class="battle-hub" id="battleHub">
  <div class="battle-banner"><h1>⚔ Arène des pirates</h1><p>Prépare ton équipage et affronte un adversaire en solo.</p></div>
- <div class="battle-options"><button class="battle-option" onclick="startBattleSetup()"><span>☠</span>Combat solo<small>Jouer contre l'IA</small></button><button class="battle-option" onclick="openDeckBuilder()"><span>▣</span>Construire un deck<small>Choisir ton Leader et tes 50 cartes</small></button></div>
+ <div class="battle-options"><button class="battle-option" onclick="window.location.href='battle.html'"><span>☠</span>Combat solo<small>Jouer contre l'IA</small></button><button class="battle-option" onclick="openDeckBuilder()"><span>▣</span>Construire un deck<small>Choisir ton Leader et tes 50 cartes</small></button></div>
  <div class="battle-panel"><h3>Première version jouable</h3><p class="muted">Leader, deck de 50 cartes, main, DON!!, personnages, attaques et points de Vie. Les effets avancés seront ajoutés progressivement.</p></div>
 </div>
 <div class="battle-setup hidden" id="battleSetup"></div><div class="battle-arena hidden" id="battleArena"></div>
@@ -603,6 +604,7 @@ async function loadData(){
   $('loadStatus').textContent=cards.length+' cartes chargées depuis le catalogue français.';
   $('catalogueCount').textContent=cards.length+' cartes';
   buildFilters();renderCatalogue();renderPacks();
+  if(new URLSearchParams(location.search).get('battle')==='solo'){document.body.classList.add('solo-battle');document.querySelectorAll('main>.page').forEach(p=>p.classList.toggle('hidden',p.id!=='battle'));startBattleSetup();}
  }catch(e){$('loadStatus').textContent='Le catalogue n’a pas pu être chargé. Vérifie ta connexion et actualise la page.';$('catalogueCount').textContent='Données indisponibles';}
 }
 let packChoices=[],selectedPackIndex=0,packDragStart=null;
@@ -875,7 +877,7 @@ function startBattleSetup(){
  const sel=$('battleLeaderSelect'),preview=()=>{const c=choices[Number(sel.value)]||choices[0];$('battleLeaderPreview').replaceChildren(cardNode(c));};sel.onchange=preview;preview();
  window._battleLeaderChoices=choices;
 }
-function exitBattle(){$('battleHub').classList.remove('hidden');$('battleSetup').classList.add('hidden');$('battleArena').classList.add('hidden')}
+function exitBattle(){if(new URLSearchParams(location.search).get('battle')==='solo'){location.href='index.html';return}$('battleHub').classList.remove('hidden');$('battleSetup').classList.add('hidden');$('battleArena').classList.add('hidden')}
 function launchSoloBattle(){
  const choices=window._battleLeaderChoices||[];battleLeader=choices[Number($('battleLeaderSelect').value)]||choices[0];
  const pool=cards.filter(c=>c.id!==battleLeader.id&&String(c.rarity).toLowerCase()!=='leader'&&!String(c.type||'').toLowerCase().includes('leader'));
