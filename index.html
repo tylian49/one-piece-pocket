@@ -675,7 +675,7 @@ function selectPack(index){
  $('packOpen').textContent='Ouvrir le booster · 100 🪙';
 }
 function renderPacks(){
- const hiddenPackLabels=new Set(['OP-09','OP-10','OP-11','OP-12','OP-13','OP14-EB04','EB-02','EB-03','PRB-01','PRB-02']);
+ const hiddenPackLabels=new Set(['OP-09','OP-10','OP-12','OP-13','OP14-EB04','EB-02','EB-03','EB-05','PRB-01','PRB-02']);
  packChoices=packs.filter(p=>p&&p.id&&p.raw_title&&/(BOOSTER|EXTRA BOOSTER|PREMIUM BOOSTER)/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title)&&!hiddenPackLabels.has(p.title_parts?.label))
   .sort((a,b)=>Number(b.id)-Number(a.id));
  if(!packChoices.length){$('packStage').innerHTML='<div class="empty">Aucun booster disponible pour le moment.</div>';return}
