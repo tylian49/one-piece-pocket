@@ -72,21 +72,24 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 #packStatus{font-size:11px;text-align:right;}
 @media(max-width:390px){.home-icon{width:40px;height:40px}.home-level{width:50px;height:50px}.home-tile{min-height:155px}.home-booster-area{margin-top:12px}}
 
-/* Ouverture au bouton : le visuel original reste unique, sans languette superposée. */
+/* Ouverture au bouton : un seul rabat correspondant à la soudure supérieure réelle. */
 .modal.booster-screen .modalbox{justify-content:center;padding:4vh 10px 20px;overflow:hidden;}
 .modal.booster-screen .booster-preview.clean-opening{width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;}
-.modal.booster-screen .tear-wrap{width:min(88vw,440px,calc(64dvh * .613));height:auto;aspect-ratio:982 / 1602;margin:0 auto 10px;position:relative;overflow:visible;}
-.modal.booster-screen .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;pointer-events:none;filter:drop-shadow(0 22px 26px #0009);transform-origin:50% 14%;}
+.modal.booster-screen .tear-wrap{width:min(88vw,440px,calc(64dvh * .613));height:auto;aspect-ratio:982 / 1602;margin:0 auto 10px;position:relative;overflow:visible;perspective:900px;}
+.modal.booster-screen .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;pointer-events:none;filter:drop-shadow(0 22px 26px #0009);}
+.tear-top-flap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;z-index:3;clip-path:polygon(0 0,100% 0,100% 14%,86% 14.3%,73% 13.9%,59% 14.5%,44% 14.1%,29% 14.6%,14% 14.1%,0 14.4%);transform-origin:50% 14%;filter:drop-shadow(0 2px 2px #0006);}
 .tear-caption{text-align:center;font-weight:800;margin:8px 0;color:#e5f5ff!important;letter-spacing:.2px;}
 .modal.booster-screen .tear-hint{max-width:290px;margin:10px auto 0;text-align:center;color:#e5f5ff!important;font-size:13px;font-weight:750;}
 .tear-action{display:block;width:min(88vw,310px);margin:18px auto 0!important;padding:16px 22px!important;border:1px solid #ffe7a0;border-radius:16px;background:linear-gradient(180deg,#ffeaa9,#e7ae3e);color:#263b50;font-size:15px;font-weight:1000;letter-spacing:.8px;box-shadow:0 5px 0 #9c6c20,0 10px 20px #0004;cursor:pointer;transition:transform .12s,box-shadow .12s;}
 .tear-action:active{transform:translateY(3px);box-shadow:0 2px 0 #9c6c20,0 5px 12px #0004;}
 .tear-action:disabled{opacity:.7;cursor:default;}
 .clean-opening.ripped .tear-action{display:none;}
-.clean-opening.ripped .tear-image{animation:singlePackOpening .82s cubic-bezier(.25,.55,.3,1) both;}
-.clean-opening.ripped .tear-wrap:after{content:'';position:absolute;left:2%;right:2%;top:14.1%;height:2px;background:linear-gradient(90deg,transparent,#e8d7b4 12%,#fff 48%,#d9bd87 88%,transparent);opacity:0;transform-origin:center;animation:foilSeamSplit .72s ease-out forwards;pointer-events:none;}
-@keyframes singlePackOpening{0%{transform:perspective(900px) rotateX(0) scale(1);filter:drop-shadow(0 22px 26px #0009)}12%{transform:perspective(900px) rotateX(-1.5deg) scale(1.002);filter:brightness(1.05) drop-shadow(0 22px 26px #0009)}28%{transform:perspective(900px) rotateX(1deg) rotateZ(-.35deg) scale(1.001)}48%{transform:perspective(900px) rotateX(-2deg) rotateZ(.25deg) scale(1.003)}70%{transform:perspective(900px) rotateX(1deg) scale(1.001)}100%{transform:perspective(900px) rotateX(0) scale(1);filter:drop-shadow(0 22px 26px #0009)}}
-@keyframes foilSeamSplit{0%{opacity:0;transform:scaleX(.05)}25%{opacity:.9;transform:scaleX(.55)}55%{opacity:.65;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+.clean-opening.ripped .tear-top-flap{animation:realTopSealPeel 1.28s cubic-bezier(.2,.68,.24,1) forwards;}
+.clean-opening.ripped .tear-image{animation:packRelease 1.15s ease-out both;}
+.clean-opening.ripped .tear-wrap:after{content:'';position:absolute;left:1%;right:1%;top:14.15%;height:2px;background:linear-gradient(90deg,transparent,#ead9b7,#fff,#ddc18d,transparent);opacity:0;animation:tearLineFlash .7s ease-out forwards;pointer-events:none;}
+@keyframes realTopSealPeel{0%{opacity:0;transform:rotateX(0) rotateZ(0) translateY(0);filter:brightness(1) drop-shadow(0 2px 2px #0006)}8%{opacity:1;transform:rotateX(-4deg) rotateZ(-.4deg) translateY(-1px);filter:brightness(1.05) drop-shadow(0 3px 3px #0008)}22%{opacity:1;transform:rotateX(-18deg) rotateZ(.5deg) translateY(-4px);filter:brightness(1.08) drop-shadow(0 5px 5px #0009)}43%{opacity:1;transform:rotateX(-48deg) rotateZ(-1deg) translateY(-12px);filter:brightness(1.1) drop-shadow(0 8px 7px #0009)}68%{opacity:1;transform:rotateX(-88deg) rotateZ(1.4deg) translateY(-25px);filter:brightness(1.12) drop-shadow(0 12px 10px #0008)}86%{opacity:.75;transform:rotateX(-125deg) rotateZ(-1deg) translateY(-38px)}100%{opacity:0;transform:rotateX(-155deg) rotateZ(0) translateY(-48px)}}
+@keyframes packRelease{0%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(1px) rotate(.25deg)}34%{transform:translateY(-2px) rotate(-.2deg)}58%{transform:translateY(1px) rotate(.12deg)}}
+@keyframes tearLineFlash{0%{opacity:0;transform:scaleX(.05)}30%{opacity:.85;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
 .modal.booster-screen #packRevealCard{max-width:100%;}
 .modal.booster-screen #packRevealCard img{max-height:62dvh!important;}
 @media(min-width:700px){.modal.booster-screen .tear-wrap{height:min(62dvh,570px);width:auto;}}
@@ -790,7 +793,10 @@ function openBoosterPreview(packId){
  image.referrerPolicy='no-referrer';
  image.onerror=()=>{index++;if(index<urls.length)image.src=urls[index];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';};
  if(urls.length)image.src=urls[0];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';
- wrap.append(image);
+ const topFlap=document.createElement('img');topFlap.className='tear-top-flap';topFlap.alt='';topFlap.draggable=false;
+ const syncFlap=()=>{topFlap.src=image.currentSrc||image.src;};
+ image.addEventListener('load',syncFlap);if(image.complete)syncFlap();
+ wrap.append(image,topFlap);
  const hint=document.createElement('p');hint.className='tear-hint';hint.textContent='Appuie sur le bouton pour déchirer le haut du sachet.';
  const tearButton=document.createElement('button');tearButton.type='button';tearButton.className='tear-action';tearButton.textContent='✂  DÉCHIRER LE SACHET';
  let done=false;
@@ -798,7 +804,7 @@ function openBoosterPreview(packId){
   if(done)return;done=true;tearButton.disabled=true;tearButton.textContent='OUVERTURE…';
   preview.classList.add('ripped');
   const caption=document.createElement('p');caption.className='tear-caption';caption.textContent='Le sachet se déchire…';preview.append(caption);
-  await new Promise(resolve=>setTimeout(resolve,760));
+  await new Promise(resolve=>setTimeout(resolve,1280));
   await Promise.race([preloadPromise,new Promise(resolve=>setTimeout(resolve,900))]);
   openPack(packId,drawnCards);
  });
