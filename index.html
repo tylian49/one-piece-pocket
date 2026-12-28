@@ -77,11 +77,16 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .modal.booster-screen .booster-preview.clean-opening{width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0;display:flex;align-items:flex-start;justify-content:flex-start;background:transparent;}
 .modal.booster-screen .tear-wrap{width:min(88vw,440px);height:min(68dvh,590px);margin:0 auto;position:relative;touch-action:none;cursor:grab;}
 .modal.booster-screen .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;filter:drop-shadow(0 20px 28px #0009);pointer-events:none;}
-.tear-top-flap{position:absolute;left:0;top:0;width:100%;height:25%;object-fit:cover;object-position:top;clip-path:inset(0 0 0 0);display:block;pointer-events:none;opacity:0;filter:drop-shadow(0 8px 8px #0009);}
-.clean-opening.tearing-top .tear-image{animation:packBodyDrop .9s ease-in forwards;}
-.clean-opening.tearing-top .tear-top-flap{opacity:1;animation:topFoilOpen .9s cubic-bezier(.2,.7,.2,1) forwards;}
-@keyframes topFoilOpen{0%{transform:translateY(0) rotateX(0);clip-path:inset(0 0 0 0);opacity:1}22%{transform:translateY(-8px) rotateX(-12deg);filter:brightness(1.7) drop-shadow(0 8px 8px #0009)}100%{transform:translateY(-145%) rotateX(65deg);clip-path:inset(0 0 0 0);opacity:0}}
-@keyframes packBodyDrop{0%{transform:translateY(0);opacity:1}25%{transform:translateY(10px) scale(.99)}100%{transform:translateY(55px) scale(.94);opacity:.15}}
+/* Ouverture progressive au niveau du trait bleu du sachet : le haut se soulève, le bas reste visible. */
+.tear-top-flap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;clip-path:inset(0 0 78% 0);transform-origin:50% 22%;filter:drop-shadow(0 8px 8px #0009);z-index:3;}
+.clean-opening .tear-image{clip-path:inset(0 0 0 0);transition:clip-path .25s ease;}
+.clean-opening.tearing-top .tear-image{clip-path:inset(22% 0 0 0);animation:packBodySettle 1.25s cubic-bezier(.2,.7,.2,1) forwards;}
+.clean-opening.tearing-top .tear-top-flap{opacity:1;animation:topFoilOpen 1.25s cubic-bezier(.2,.7,.2,1) forwards;}
+.clean-opening:after{content:"";position:absolute;left:4%;right:4%;top:22%;height:3px;border-radius:50%;background:linear-gradient(90deg,transparent,#9eeaff,#fff,#9eeaff,transparent);opacity:0;filter:drop-shadow(0 0 8px #64dfff);pointer-events:none;z-index:4;}
+.clean-opening.tearing-top:after{animation:blueSeamGlow 1.25s ease-out forwards;}
+@keyframes topFoilOpen{0%{transform:perspective(900px) rotateX(0) translateY(0);opacity:1;filter:brightness(1)}18%{transform:perspective(900px) rotateX(-8deg) translateY(-4px);filter:brightness(1.55) drop-shadow(0 8px 12px #0009)}48%{transform:perspective(900px) rotateX(-48deg) translateY(-18px);opacity:1}100%{transform:perspective(900px) rotateX(-105deg) translateY(-95px);opacity:0}}
+@keyframes packBodySettle{0%{transform:translateY(0) scale(1);opacity:1}22%{transform:translateY(3px) scale(1.005);opacity:1}100%{transform:translateY(13px) scale(.985);opacity:1}}
+@keyframes blueSeamGlow{0%,12%{opacity:0;transform:scaleX(.25)}32%{opacity:1;transform:scaleX(1)}75%{opacity:.75}100%{opacity:0;transform:scaleX(1)}}
 
 
 
@@ -781,8 +786,9 @@ function openBoosterPreview(packId){
   if(done)return;done=true;
   topFlap.src=image.currentSrc||image.src;
   preview.classList.add('tearing-top');
+  const caption=document.createElement('p');caption.className='tear-caption';caption.textContent='Le sachet s’ouvre…';preview.append(caption);
   wrap.style.pointerEvents='none';
-  await new Promise(resolve=>setTimeout(resolve,950));
+  await new Promise(resolve=>setTimeout(resolve,1250));
   await Promise.race([preloadPromise,new Promise(resolve=>setTimeout(resolve,900))]);
   openPack(packId,drawnCards);
  };
