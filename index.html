@@ -517,6 +517,32 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .home-screen .pack-name{display:none!important}
 @media(max-width:520px){.home-screen .pack-stage{height:270px!important;min-height:270px!important}.home-screen .pack-card{width:160px!important;height:245px!important;margin-left:-80px!important}}
 
+
+/* Mode combat - première version jouable */
+.battle-hub,.battle-setup,.battle-arena{max-width:1100px;margin:18px auto;padding:18px}
+.battle-banner{background:linear-gradient(125deg,#092b4d,#17618a 60%,#d1a34b);color:white;border-radius:22px;padding:25px;box-shadow:0 12px 30px #10263a22}
+.battle-banner h1,.battle-banner h2{margin:0 0 8px}.battle-banner p{margin:0;opacity:.9}
+.battle-options,.battle-extra{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.battle-option,.battle-extra button,.battle-action{border:1px solid #d5e1eb;background:white;border-radius:15px;padding:15px 20px;font-weight:800;cursor:pointer;color:#153653}
+.battle-option{flex:1;min-width:170px;font-size:18px}.battle-option span{display:block;font-size:28px;margin-bottom:8px}
+.battle-panel{background:white;border:1px solid #dce6ee;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 18px #10263a0b}
+.battle-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.battle-select{padding:10px;border:1px solid #cbd9e5;border-radius:10px;max-width:100%;min-width:220px}
+.battle-card-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;margin-top:12px}
+.battle-mini{border:1px solid #d8e2eb;border-radius:12px;padding:8px;background:#f8fbfe;cursor:pointer;text-align:left;min-width:0;color:#153653}
+.battle-mini strong{display:block;font-size:12px}.battle-mini small{font-size:10px;color:#60758a}
+.battle-mini.chosen{outline:3px solid #d3a443;background:#fff9e9}
+.battle-stat{display:inline-block;padding:7px 10px;background:#edf4fa;border-radius:10px;font-weight:800}
+.battle-board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.battle-side{background:linear-gradient(145deg,#f3f8fc,#e8f0f7);border:1px solid #d6e2ec;border-radius:16px;padding:14px;min-height:130px}
+.battle-side h3{margin:0 0 8px}.battle-units{display:flex;gap:8px;flex-wrap:wrap}
+.battle-unit{background:white;border:1px solid #ccd9e5;border-radius:12px;padding:8px;width:112px;text-align:center;cursor:pointer;color:#153653}
+.battle-unit small{display:block;color:#526b81}
+.battle-hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:9px}
+.battle-log{max-height:130px;overflow:auto;background:#102b45;color:#eaf4fc;padding:12px;border-radius:12px;font-size:13px}
+.battle-action.primary{background:#123d60;color:white;border:0}
+@media(max-width:650px){.battle-board{grid-template-columns:1fr}.battle-hub,.battle-setup,.battle-arena{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -536,7 +562,14 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 </section>
 <section id="collection" class="page hidden"><div class="page-title">Collection</div><div class="collection-tools"><div class="collection-shortcuts"><button class="shortcut"><b>▣</b>Portfolios</button><button class="shortcut"><b>▧</b>Cadres expo</button><button class="shortcut"><b>♧</b>Decks</button><button class="shortcut"><b>✧</b>Effets déco</button></div><div class="collection-total"><span>▢ Ma collection</span><strong id="collectionCount">0 cartes</strong></div><div style="margin-top:12px"><input id="collectionSearch" placeholder="Rechercher une carte…"></div></div><div id="collectionGrid" class="grid"><div class="empty">Ouvre ton premier booster pour commencer !</div></div></section>
 <section id="catalogue" class="page hidden"><div class="panel"><div class="row"><h2>Catalogue français</h2><span id="catalogueCount" class="tag">Chargement…</span></div><div class="controls"><input id="search" placeholder="Rechercher un personnage ou un ID…"><select id="setFilter"><option value="">Toutes les extensions</option></select><select id="rarityFilter"><option value="">Toutes les raretés</option></select></div><p id="loadStatus" class="status">Chargement des données françaises…</p><div id="catalogueGrid" class="grid"></div></div></section>
-<section id="battle" class="page hidden"><div class="battle-banner"><h1>Combat</h1><p>Affronte les pirates et teste la force de ton équipage !</p></div><div class="battle-options"><button class="battle-option" onclick="battleComing()"><span>♟⚡</span>Versus</button><button class="battle-option" onclick="battleComing()"><span>☠</span>Solo</button></div><div class="battle-extra"><button onclick="battleComing()">▣ Decks</button><button onclick="battleComing()">♧ Decks de la communauté</button></div></section><section id="menu" class="page hidden"><div class="page-title">Menu</div><div class="panel"><h2>ONE PIECE CARD ISLAND</h2><p class="muted">Tes cartes, tes boosters et ton aventure sur Grand Line.</p><button class="primary" onclick="dailyBonus()">Bonus quotidien +5 000 🪙</button></div></section>
+<section id="battle" class="page hidden">
+<div class="battle-hub" id="battleHub">
+ <div class="battle-banner"><h1>⚔ Arène des pirates</h1><p>Prépare ton équipage et affronte un adversaire en solo.</p></div>
+ <div class="battle-options"><button class="battle-option" onclick="startBattleSetup()"><span>☠</span>Combat solo<small>Jouer contre l'IA</small></button><button class="battle-option" onclick="openDeckBuilder()"><span>▣</span>Construire un deck<small>Choisir ton Leader et tes 50 cartes</small></button></div>
+ <div class="battle-panel"><h3>Première version jouable</h3><p class="muted">Leader, deck de 50 cartes, main, DON!!, personnages, attaques et points de Vie. Les effets avancés seront ajoutés progressivement.</p></div>
+</div>
+<div class="battle-setup hidden" id="battleSetup"></div><div class="battle-arena hidden" id="battleArena"></div>
+</section><section id="menu" class="page hidden"><div class="page-title">Menu</div><div class="panel"><h2>ONE PIECE CARD ISLAND</h2><p class="muted">Tes cartes, tes boosters et ton aventure sur Grand Line.</p><button class="primary" onclick="dailyBonus()">Bonus quotidien +5 000 🪙</button></div></section>
 </main>
 <div class="footer">Projet fan non officiel. ONE PIECE et les illustrations appartiennent à leurs ayants droit. Données de cartes : Punk Records, issues des informations publiques du jeu.</div>
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div id="modalContent"></div><button class="primary" onclick="closeModal()">Continuer</button></div></div>
@@ -813,7 +846,48 @@ function advanceReveal(){
 function dailyBonus(){const today=new Date().toISOString().slice(0,10);if(bonus===today){alert('Le bonus du jour a déjà été récupéré.');return}bonus=today;localStorage.setItem('opi-bonus',bonus);coins+=5000;save();alert('5 000 pièces ajoutées !')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));if(b.dataset.page==='collection')renderCollection()});
 function homeFeature(name){alert(name+' sera disponible dans une prochaine mise à jour.');}
-function battleComing(){alert('Les combats arrivent bientôt ! Tes cartes et ta collection sont conservées.');}
+
+/* Combat solo - moteur initial */
+let battleDeck=[],battleLeader=null,battleHand=[],battleBoard=[],battleEnemyBoard=[],battleLife=5,battleEnemyLife=5,battleDon=0,battleTurn=1,battleBusy=false,battleLog=[];
+function battleCost(c){return Math.max(1,Math.min(10,Number(c.cost??c.play_cost??3)||3))}
+function battlePower(c){return Math.max(1000,Number(c.power??c.bp??5000)||5000)}
+function battleLogAdd(message){battleLog.unshift(message);battleLog=battleLog.slice(0,8)}
+function openDeckBuilder(){startBattleSetup()}
+function startBattleSetup(){
+ if(!cards.length){alert('Le catalogue doit être chargé avant de préparer un deck.');return}
+ $('battleHub').classList.add('hidden');$('battleArena').classList.add('hidden');$('battleSetup').classList.remove('hidden');
+ const leaders=cards.filter(c=>String(c.rarity).toLowerCase()==='leader'||String(c.type||'').toLowerCase().includes('leader'));
+ const choices=leaders.length?leaders:cards.slice(0,40);
+ $('battleSetup').innerHTML='<div class="battle-banner"><h2>Préparer ton deck</h2><p>Choisis ton Leader. Le prototype complète ensuite un deck de 50 cartes avec le catalogue.</p></div><div class="battle-panel"><label>Leader</label><select class="battle-select" id="battleLeaderSelect">'+choices.map((c,i)=>'<option value="'+i+'">'+escapeBattle(c.name||c.id)+' · '+escapeBattle(c.id)+'</option>').join('')+'</select><p class="muted">Leaders disponibles : '+choices.length+'</p><button class="battle-action primary" onclick="launchSoloBattle()">Lancer le combat solo</button> <button class="battle-action" onclick="exitBattle()">Retour</button></div><div class="battle-card-list" id="battleLeaderPreview"></div>';
+ const sel=$('battleLeaderSelect'),preview=()=>{const c=choices[Number(sel.value)]||choices[0];$('battleLeaderPreview').replaceChildren(cardNode(c));};sel.onchange=preview;preview();
+ window._battleLeaderChoices=choices;
+}
+function exitBattle(){$('battleHub').classList.remove('hidden');$('battleSetup').classList.add('hidden');$('battleArena').classList.add('hidden')}
+function launchSoloBattle(){
+ const choices=window._battleLeaderChoices||[];battleLeader=choices[Number($('battleLeaderSelect').value)]||choices[0];
+ const pool=cards.filter(c=>c.id!==battleLeader.id&&String(c.rarity).toLowerCase()!=='leader'&&!String(c.type||'').toLowerCase().includes('leader'));
+ if(!battleLeader||!pool.length){alert('Pas assez de cartes pour créer un deck.');return}
+ battleDeck=[];for(let i=0;i<50;i++)battleDeck.push(pool[Math.floor(Math.random()*pool.length)]);
+ battleDeck.sort(()=>Math.random()-.5);battleHand=battleDeck.splice(0,5);battleBoard=[];battleEnemyBoard=[];battleLife=5;battleEnemyLife=5;battleDon=0;battleTurn=1;battleLog=['Le combat commence !'];battleBusy=false;
+ $('battleSetup').classList.add('hidden');$('battleArena').classList.remove('hidden');renderBattle();
+}
+function renderBattle(){
+ const enemy='<div class="battle-side"><h3>☠ Adversaire · Vie '+battleEnemyLife+'</h3><div class="battle-units">'+battleEnemyBoard.map(c=>'<div class="battle-unit"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance</small></div>').join('')+'</div></div>';
+ const own='<div class="battle-side"><h3>🏴‍☠️ '+escapeBattle(battleLeader?.name||'Ton Leader')+' · Vie '+battleLife+'</h3><div class="battle-units">'+battleBoard.map((c,i)=>'<button class="battle-unit" onclick="attackWithUnit('+i+')"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance · attaquer</small></button>').join('')+'</div></div>';
+ $('battleArena').innerHTML='<div class="battle-banner"><h2>⚔ Combat en cours</h2><p>Tour '+battleTurn+' · '+(battleTurn%2?'À toi de jouer':'Tour adverse')+'</p></div><div class="battle-panel battle-row"><span class="battle-stat">DON!! disponibles : '+battleDon+'</span><span class="battle-stat">Main : '+battleHand.length+'</span><span class="battle-stat">Deck : '+battleDeck.length+'</span><button class="battle-action" onclick="exitBattle()">Quitter</button></div><div class="battle-board">'+enemy+own+'</div><div class="battle-panel"><h3>Ta main</h3><div class="battle-hand">'+battleHand.map((c,i)=>'<button class="battle-mini" onclick="playBattleCard('+i+')"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>Coût '+battleCost(c)+' · '+battlePower(c)+' puissance</small></button>').join('')+'</div></div><div class="battle-panel battle-row"><button class="battle-action primary" onclick="attackWithLeader()">Attaquer avec le Leader</button><button class="battle-action" onclick="endBattleTurn()">Terminer le tour</button></div><div class="battle-log">'+battleLog.map(escapeBattle).join('<br>')+'</div>';
+}
+function escapeBattle(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function playBattleCard(i){
+ if(battleTurn%2===0||battleBusy)return;const c=battleHand[i];if(!c)return;const cost=battleCost(c);if(cost>battleDon){battleLogAdd('Pas assez de DON!! pour jouer cette carte.');renderBattle();return}
+ battleDon-=cost;battleHand.splice(i,1);battleBoard.push(c);battleLogAdd((c.name||c.id)+' rejoint ton équipage.');renderBattle();
+}
+function attackWithLeader(){if(battleTurn%2===0||battleBusy)return;battleEnemyLife=Math.max(0,battleEnemyLife-1);battleLogAdd('Ton Leader attaque : 1 point de Vie adverse retiré.');checkBattleEnd();renderBattle()}
+function attackWithUnit(i){if(battleTurn%2===0||battleBusy)return;const c=battleBoard[i];if(!c)return;battleEnemyLife=Math.max(0,battleEnemyLife-1);battleLogAdd((c.name||c.id)+' attaque : 1 Vie adverse retirée.');checkBattleEnd();renderBattle()}
+function checkBattleEnd(){if(battleEnemyLife<=0){battleLogAdd('Victoire !');battleBusy=true;}}
+function endBattleTurn(){
+ if(battleBusy)return;battleTurn++;if(battleTurn%2===0){battleLogAdd('L’adversaire joue son tour.');battleEnemyBoard.push(battleDeck.pop()||cards[Math.floor(Math.random()*cards.length)]);battleLife=Math.max(0,battleLife-1);battleLogAdd('L’adversaire attaque : 1 Vie perdue.');if(battleLife<=0){battleLogAdd('Défaite.');battleBusy=true;}else{battleTurn++;battleDon=Math.min(10,battleDon+2);if(battleDeck.length)battleHand.push(battleDeck.pop());}}renderBattle();
+}
+
 $('collectionSearch')?.addEventListener('input',renderCollection);
 ['search','setFilter','rarityFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderCatalogue));
 $('packPrev').onclick=()=>movePack(-1);
