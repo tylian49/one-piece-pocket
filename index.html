@@ -176,6 +176,39 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
  .home-screen .pack-card .pack-art{animation:none!important;transition:none!important}
 }
 
+
+/* Présentation simple : cinq illustrations de boosters sans cadre ni rotation */
+.home-screen .pack-picker{padding:0!important;background:transparent!important;overflow:visible!important}
+.home-screen .pack-stage{height:clamp(205px,34vw,285px)!important;perspective:none!important;overflow:visible!important;display:block}
+.home-screen .pack-card{
+ position:absolute!important;top:8px!important;width:18%!important;max-width:none!important;
+ height:clamp(185px,32vw,260px)!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;filter:none!important;transform:none!important;
+ transition:none!important;overflow:visible!important;
+}
+.home-screen .pack-card:hover,.home-screen .pack-card.selected{transform:none!important;filter:none!important}
+.home-screen .pack-foil{
+ position:absolute!important;inset:0!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;overflow:visible!important;transform:none!important;
+}
+.home-screen .pack-foil:before,.home-screen .pack-foil:after{display:none!important;content:none!important}
+.home-screen .pack-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:none!important;
+ transform:none!important;transition:none!important;animation:none!important;
+}
+.home-screen .pack-card:hover .pack-art,.home-screen .pack-card.selected .pack-art{
+ transform:none!important;filter:none!important;animation:none!important;box-shadow:none!important;
+}
+.home-screen .pack-name{display:none!important}
+@media(max-width:520px){
+ .home-screen .pack-stage{height:clamp(165px,48vw,220px)!important}
+ .home-screen .pack-card{height:clamp(155px,45vw,205px)!important}
+}
+
 </style>
 </head>
 <body>
@@ -227,13 +260,12 @@ function selectPack(index){
  if(!packChoices.length)return;
  selectedPackIndex=(index+packChoices.length)%packChoices.length;
  const stage=$('packStage');stage.replaceChildren();
- const spacing=Math.min(190,stage.clientWidth*.31)+10;
- for(let offset=-1;offset<=1;offset++){
+ for(let offset=-2;offset<=2;offset++){
   const idx=(selectedPackIndex+offset+packChoices.length)%packChoices.length;
   const p=packChoices[idx],box=document.createElement('button');box.type='button';box.className='pack-card'+(offset===0?' selected':'');
-  const scale=offset===0?1:.88,x=offset*spacing;
-  box.style.transform='translateX('+x+'px) scale('+scale+')';
-  box.style.opacity=offset===0?'1':'.92';box.style.zIndex=offset===0?'3':'2';
+  box.style.left=((offset+2)*20+1)+'%';
+  box.style.transform='none';
+  box.style.opacity='1';box.style.zIndex='1';
   box.setAttribute('aria-label',(p.title_parts?.label||'Booster')+' '+(p.title_parts?.title||''));
   const foil=document.createElement('div');foil.className='pack-foil';
   const art=document.createElement('img');art.className='pack-art';art.alt='Booster '+(p.title_parts?.label||'One Piece');
