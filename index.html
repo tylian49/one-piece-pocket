@@ -93,21 +93,28 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .home-tile strong{font-size:16px}.home-tile small{font-size:11px;color:#8190a0;text-align:center}.tile-dots{color:#e7a63b;letter-spacing:3px;font-size:15px}
 @media(min-width:650px){.home-tile{min-height:190px}.home-shortcuts{gap:16px}}
 
-/* La perspective est appliquée à l'illustration du sachet, pas à son encadré. */
+/* Booster 3D : cadre de sélection conservé de face, volume appliqué à l'image du sachet */
 .pack-card{filter:none}
-.pack-card .pack-foil{border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;transform:none!important;perspective:900px}
-.pack-card .pack-foil:before,.pack-card .pack-foil:after{display:none!important}
+.pack-card .pack-foil{transform:none!important;overflow:visible}
+.pack-card .pack-foil:after{content:none!important}
 .pack-card .pack-art{
- position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border:0;border-radius:5px;
- transform:perspective(700px) rotateY(-13deg) rotateX(2deg) translateZ(0);
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ transform:perspective(900px) rotateY(-15deg) rotateX(1deg);
  transform-origin:center center;
- box-shadow:5px 0 0 #b88d45,7px 2px 0 #79552c,0 13px 20px #061b365c;
- filter:drop-shadow(0 5px 5px #061b3640);
- transition:none!important;
+ box-shadow:4px 0 0 #d0a34e,7px 1px 0 #79552c,0 13px 20px #061b365c;
+ transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s ease;
+ backface-visibility:hidden;
 }
-.pack-card.selected .pack-art{transform:perspective(700px) rotateY(-13deg) rotateX(2deg) translateZ(0);box-shadow:5px 0 0 #c99e50,7px 2px 0 #79552c,0 15px 23px #061b3670}
-.pack-card .pack-name{transform:none!important}
-
+@keyframes booster3DReveal{
+ 0%{transform:perspective(900px) rotateY(-72deg) rotateX(5deg) scale(.92);filter:brightness(.7)}
+ 65%{transform:perspective(900px) rotateY(8deg) rotateX(-1deg) scale(1.03);filter:brightness(1.12)}
+ 100%{transform:perspective(900px) rotateY(-15deg) rotateX(1deg) scale(1);filter:brightness(1)}
+}
+.pack-card.selected .pack-art{animation:booster3DReveal .9s cubic-bezier(.2,.75,.25,1) both}
+@media(hover:hover){
+ .pack-card:hover .pack-art{transform:perspective(900px) rotateY(-27deg) rotateX(4deg) translateZ(8px);filter:brightness(1.1);box-shadow:6px 0 0 #e0b75e,10px 2px 0 #79552c,0 18px 26px #061b3675}
+}
+@media(prefers-reduced-motion:reduce){.pack-card .pack-art{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
