@@ -72,24 +72,21 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 #packStatus{font-size:11px;text-align:right;}
 @media(max-width:390px){.home-icon{width:40px;height:40px}.home-level{width:50px;height:50px}.home-tile{min-height:155px}.home-booster-area{margin-top:12px}}
 
-/* Ouverture par bouton : une seule pièce de film se décolle, sans languette ajoutée. */
+/* Ouverture au bouton : le visuel original reste unique, sans languette superposée. */
 .modal.booster-screen .modalbox{justify-content:center;padding:4vh 10px 20px;overflow:hidden;}
 .modal.booster-screen .booster-preview.clean-opening{width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;}
 .modal.booster-screen .tear-wrap{width:min(88vw,440px,calc(64dvh * .613));height:auto;aspect-ratio:982 / 1602;margin:0 auto 10px;position:relative;overflow:visible;}
-.modal.booster-screen .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;pointer-events:none;filter:drop-shadow(0 22px 26px #0009);}
-.tear-top-flap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;clip-path:polygon(0 0,100% 0,100% 14%,80% 14.7%,60% 14.1%,40% 14.8%,20% 14.1%,0 14.5%);transform-origin:50% 14%;z-index:3;filter:drop-shadow(0 2px 2px #0005);}
+.modal.booster-screen .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;pointer-events:none;filter:drop-shadow(0 22px 26px #0009);transform-origin:50% 14%;}
 .tear-caption{text-align:center;font-weight:800;margin:8px 0;color:#e5f5ff!important;letter-spacing:.2px;}
 .modal.booster-screen .tear-hint{max-width:290px;margin:10px auto 0;text-align:center;color:#e5f5ff!important;font-size:13px;font-weight:750;}
 .tear-action{display:block;width:min(88vw,310px);margin:18px auto 0!important;padding:16px 22px!important;border:1px solid #ffe7a0;border-radius:16px;background:linear-gradient(180deg,#ffeaa9,#e7ae3e);color:#263b50;font-size:15px;font-weight:1000;letter-spacing:.8px;box-shadow:0 5px 0 #9c6c20,0 10px 20px #0004;cursor:pointer;transition:transform .12s,box-shadow .12s;}
 .tear-action:active{transform:translateY(3px);box-shadow:0 2px 0 #9c6c20,0 5px 12px #0004;}
 .tear-action:disabled{opacity:.7;cursor:default;}
 .clean-opening.ripped .tear-action{display:none;}
-.clean-opening.ripped .tear-image{animation:packFoilGive .55s ease-out both;}
-.clean-opening.ripped .tear-top-flap{animation:singleFoilTear 1.18s cubic-bezier(.22,.62,.28,1) forwards;}
-.clean-opening.ripped .tear-wrap:after{content:'';position:absolute;left:2%;right:2%;top:14%;height:1px;background:linear-gradient(90deg,transparent,#f1dfb5,#fff,#e3c88e,transparent);opacity:0;animation:tearSeam .55s ease-out forwards;pointer-events:none;}
-@keyframes packFoilGive{0%{transform:translateX(0) rotate(0)}16%{transform:translateX(-1.5px) rotate(-.25deg)}34%{transform:translateX(1px) rotate(.2deg)}58%{transform:translateX(-.6px) rotate(-.1deg)}100%{transform:translateX(0) rotate(0)}}
-@keyframes singleFoilTear{0%{opacity:0;transform:perspective(1000px) rotateX(0) rotateY(0) translateY(0) scaleY(1)}8%{opacity:1;transform:perspective(1000px) rotateX(-3deg) rotateY(-1deg) translateY(-1px) scaleY(.995)}30%{opacity:1;transform:perspective(1000px) rotateX(-22deg) rotateY(-5deg) translateY(-7px) scaleY(.97)}56%{opacity:1;transform:perspective(1000px) rotateX(-66deg) rotateY(-11deg) translateY(-22px) scaleY(.9)}78%{opacity:.85;transform:perspective(1000px) rotateX(-112deg) rotateY(-17deg) translateY(-40px) scaleY(.8)}100%{opacity:0;transform:perspective(1000px) rotateX(-145deg) rotateY(-22deg) translateY(-56px) scaleY(.72)}}
-@keyframes tearSeam{0%{opacity:0;transform:scaleX(.1)}35%{opacity:.8;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+.clean-opening.ripped .tear-image{animation:singlePackOpening .82s cubic-bezier(.25,.55,.3,1) both;}
+.clean-opening.ripped .tear-wrap:after{content:'';position:absolute;left:2%;right:2%;top:14.1%;height:2px;background:linear-gradient(90deg,transparent,#e8d7b4 12%,#fff 48%,#d9bd87 88%,transparent);opacity:0;transform-origin:center;animation:foilSeamSplit .72s ease-out forwards;pointer-events:none;}
+@keyframes singlePackOpening{0%{transform:perspective(900px) rotateX(0) scale(1);filter:drop-shadow(0 22px 26px #0009)}12%{transform:perspective(900px) rotateX(-1.5deg) scale(1.002);filter:brightness(1.05) drop-shadow(0 22px 26px #0009)}28%{transform:perspective(900px) rotateX(1deg) rotateZ(-.35deg) scale(1.001)}48%{transform:perspective(900px) rotateX(-2deg) rotateZ(.25deg) scale(1.003)}70%{transform:perspective(900px) rotateX(1deg) scale(1.001)}100%{transform:perspective(900px) rotateX(0) scale(1);filter:drop-shadow(0 22px 26px #0009)}}
+@keyframes foilSeamSplit{0%{opacity:0;transform:scaleX(.05)}25%{opacity:.9;transform:scaleX(.55)}55%{opacity:.65;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
 .modal.booster-screen #packRevealCard{max-width:100%;}
 .modal.booster-screen #packRevealCard img{max-height:62dvh!important;}
 @media(min-width:700px){.modal.booster-screen .tear-wrap{height:min(62dvh,570px);width:auto;}}
@@ -793,10 +790,7 @@ function openBoosterPreview(packId){
  image.referrerPolicy='no-referrer';
  image.onerror=()=>{index++;if(index<urls.length)image.src=urls[index];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';};
  if(urls.length)image.src=urls[0];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';
- const topFlap=document.createElement('img');topFlap.className='tear-top-flap';topFlap.alt='';topFlap.draggable=false;
- const syncLayers=()=>{const src=image.currentSrc||image.src;topFlap.src=src;};
- image.addEventListener('load',syncLayers);if(image.complete)syncLayers();
- wrap.append(image,topFlap);
+ wrap.append(image);
  const hint=document.createElement('p');hint.className='tear-hint';hint.textContent='Appuie sur le bouton pour déchirer le haut du sachet.';
  const tearButton=document.createElement('button');tearButton.type='button';tearButton.className='tear-action';tearButton.textContent='✂  DÉCHIRER LE SACHET';
  let done=false;
@@ -804,7 +798,7 @@ function openBoosterPreview(packId){
   if(done)return;done=true;tearButton.disabled=true;tearButton.textContent='OUVERTURE…';
   preview.classList.add('ripped');
   const caption=document.createElement('p');caption.className='tear-caption';caption.textContent='Le sachet se déchire…';preview.append(caption);
-  await new Promise(resolve=>setTimeout(resolve,980));
+  await new Promise(resolve=>setTimeout(resolve,760));
   await Promise.race([preloadPromise,new Promise(resolve=>setTimeout(resolve,900))]);
   openPack(packId,drawnCards);
  });
