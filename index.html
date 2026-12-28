@@ -17,6 +17,31 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .battle-banner{background:linear-gradient(130deg,#0877c1,#11b6d5 58%,#5b7df0);color:white;border-radius:22px;min-height:270px;padding:25px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.battle-banner:after{content:'⚡';position:absolute;right:10px;top:24px;font-size:120px;color:#ffffff33}.battle-banner h1{font-size:clamp(34px,9vw,58px);margin:0;position:relative}.battle-banner p{position:relative;color:#e8faff}.battle-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.battle-option{border:1px solid #e2edf4;border-radius:20px;background:#fff;padding:22px 10px;text-align:center;color:#1688c8;font-size:15px;font-weight:900}.battle-option span{display:block;font-size:38px;margin-bottom:7px}.battle-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.battle-extra button{border:1px solid #e2edf4;background:#fff;border-radius:16px;padding:14px;font-weight:850;color:#536c82}
 .modal{position:fixed;inset:0;background:#061426d9;display:grid;place-items:center;padding:18px;z-index:20}.modalbox{background:white;border-radius:18px;max-width:430px;width:100%;padding:18px;text-align:center;max-height:90vh;overflow:auto}.modalbox img{max-height:58vh;max-width:100%;object-fit:contain}.modalbox button{margin-top:12px}.footer{text-align:center;color:#6b7b8f;font-size:12px;padding:10px 16px 25px}@media(min-width:650px){main{padding-top:24px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
 .booster-preview{background:radial-gradient(ellipse at center,#287eb0 0,#104a78 65%,#092c4d 100%);border-radius:18px;padding:18px 12px;color:#fff;overflow:hidden}.booster-preview img{display:block;width:min(94%,430px);height:min(62vh,520px);object-fit:contain;margin:4px auto 14px;filter:drop-shadow(0 18px 24px #0009);animation:boosterArrive .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .65s ease,opacity .65s ease}@keyframes boosterTear{0%{transform:perspective(900px) rotateY(0) scale(1);opacity:1;filter:drop-shadow(0 18px 24px #0009)}35%{transform:perspective(900px) rotateY(-12deg) scale(1.04);opacity:1}70%{transform:perspective(900px) rotateY(35deg) scale(.92);opacity:.85}100%{transform:perspective(900px) rotateY(105deg) scale(.58) translateX(90px);opacity:0;filter:drop-shadow(0 0 0 #0000)}}.booster-preview.opening img{animation:boosterTear 1.4s cubic-bezier(.55,.05,.8,.4) forwards}.booster-preview.opening .primary{opacity:.55;pointer-events:none}.booster-preview h2{color:#fff;margin:4px 0}.tear-wrap{position:relative;width:min(94%,430px);height:min(62vh,520px);margin:4px auto 14px;touch-action:pan-y;user-select:none}.tear-wrap .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;cursor:grab;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 24px #0009);transition:transform .08s linear}.tear-seam{position:absolute;left:50%;top:3%;height:94%;width:5px;opacity:0;transform:translateX(-50%) scaleY(.1);background:repeating-linear-gradient(180deg,#fff 0 8px,#ffe18a 8px 15px,transparent 15px 22px);filter:drop-shadow(0 0 8px #fff);pointer-events:none}.booster-preview.tearing .tear-image{animation:packRip .65s ease-out forwards}.booster-preview.tearing .tear-seam{animation:seamFlash .65s ease-out forwards}.booster-preview.tearing .tear-hint{color:#ffe7a0}@keyframes packRip{0%{transform:translateX(0) rotate(0) scale(1);opacity:1}25%{transform:translateX(-12px) rotate(-5deg) scale(1.04);filter:brightness(1.6) drop-shadow(0 18px 24px #0009)}55%{transform:translateX(24px) rotate(9deg) scale(.98);opacity:.9}100%{transform:translateX(150px) rotate(24deg) scale(.65);opacity:0}}@keyframes seamFlash{0%{opacity:0;transform:translateX(-50%) scaleY(.1)}30%{opacity:1;transform:translateX(-50%) scaleY(1)}100%{opacity:0;transform:translateX(-50%) scaleY(1)}}.tear-hint{font-weight:850;color:#ffe7a0!important;text-align:center}.booster-preview .tear-image{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none}.booster-preview .tear-image:active{cursor:grabbing}.booster-preview.tearing .tear-image{animation:boosterTear 1.2s cubic-bezier(.55,.05,.8,.4) forwards}.reveal-card{touch-action:pan-y;cursor:grab;user-select:none}.reveal-card img{user-select:none;-webkit-user-drag:none;pointer-events:none}.reveal-card.dragging{opacity:.82}.reveal-hint{font-size:12px;color:#71869a;text-align:center;margin:8px 0}.reveal-card img{animation:cardPop .35s ease both}@keyframes cardPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}.booster-preview p{color:#d8efff;margin:6px 0 14px}@keyframes boosterArrive{from{opacity:0;transform:translateY(25px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Ecran independant pour l'ouverture des boosters */
+.modal.booster-screen{padding:0;display:block;overflow:auto;background:radial-gradient(ellipse at center,#164d76,#061426 78%);}
+.modal.booster-screen .modalbox{width:100%;max-width:none;height:100dvh;max-height:none;min-height:100dvh;border-radius:0;padding:clamp(14px,3vh,28px) 14px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;overflow:auto;background:radial-gradient(ellipse at center,#287eb0 0,#104a78 65%,#092c4d 100%);color:white;}
+.modal.booster-screen .modalbox h2{color:white;}
+.modal.booster-screen .booster-preview{width:100%;max-width:760px;margin:auto;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;}
+.booster-screen-top{width:100%;display:flex;align-items:center;justify-content:center;position:relative;margin:0 0 10px;}
+.booster-screen-top h2{font-size:clamp(18px,4vw,25px);letter-spacing:1px;margin:0;}
+.booster-back{position:absolute;left:0;top:50%;transform:translateY(-50%);border:1px solid #ffffff66;background:#ffffff18;color:white;border-radius:12px;padding:9px 11px;font-weight:850;}
+.modal.booster-screen .tear-wrap{width:min(94vw,480px);height:min(64dvh,570px);flex:none;margin:0 auto 10px;touch-action:pan-y;}
+.tear-piece{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;pointer-events:none;filter:drop-shadow(0 18px 24px #0009);}
+.tear-piece.tear-left{clip-path:inset(0 50% 0 0);}
+.tear-piece.tear-right{clip-path:inset(0 0 0 50%);}
+.booster-preview.tearing .tear-image{opacity:0!important;}
+.booster-preview.tearing .tear-piece{display:block;}
+.booster-preview.tearing .tear-left{animation:tearLeft .95s cubic-bezier(.2,.7,.2,1) forwards;}
+.booster-preview.tearing .tear-right{animation:tearRight .95s cubic-bezier(.2,.7,.2,1) forwards;}
+@keyframes tearLeft{0%{transform:translateX(0) rotate(0);opacity:1}25%{transform:translateX(-7px) rotate(-3deg)}100%{transform:translateX(-125%) rotate(-24deg);opacity:0}}
+@keyframes tearRight{0%{transform:translateX(0) rotate(0);opacity:1}25%{transform:translateX(7px) rotate(3deg)}100%{transform:translateX(125%) rotate(24deg);opacity:0}}
+.tear-button{font-size:15px;min-width:min(90%,290px);margin-top:10px!important;padding:16px 22px!important;}
+.tear-button:disabled{opacity:.7;}
+.tear-caption{text-align:center;font-weight:850;margin:5px 0;color:#e5f5ff!important;}
+.modal.booster-screen #packRevealCard{max-width:100%;}
+.modal.booster-screen #packRevealCard img{max-height:62dvh!important;}
+@media(min-width:700px){.modal.booster-screen .tear-wrap{height:min(62dvh,570px)}}
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
@@ -220,7 +245,7 @@ function showCard(c){
  const effect=document.createElement('p');effect.textContent=c.effect||'';
  $('modalContent').append(img,title,p,effect);$('modal').classList.remove('hidden');
 }
-function closeModal(){$('modal').classList.add('hidden')}
+function closeModal(){$('modal').classList.add('hidden');$('modal').classList.remove('booster-screen')}
 let packRevealCards=[],packRevealIndex=0,packRevealName='';
 function drawBoosterCards(packId){
  const pool=cards.filter(c=>String(c.pack_id)===String(packId));
@@ -238,36 +263,53 @@ function openBoosterPreview(packId){
  const preloadPromise=Promise.all(drawnCards.map(preloadCardImage));
  $('modalContent').replaceChildren();
  const preview=document.createElement('div');preview.className='booster-preview';
- const heading=document.createElement('h2');heading.textContent=label;
+ const top=document.createElement('div');top.className='booster-screen-top';
+ const heading=document.createElement('h2');heading.textContent='OUVERTURE DU BOOSTER';
+ const back=document.createElement('button');back.className='booster-back';back.textContent='← Retour';back.onclick=closeModal;
+ top.append(back,heading);
  const wrap=document.createElement('div');wrap.className='tear-wrap';
  const image=document.createElement('img');image.className='tear-image';image.alt='Illustration du booster '+label;image.draggable=false;
  const urls=packCoverUrls(pack);let index=0;
  image.referrerPolicy='no-referrer';
  image.onerror=()=>{index++;if(index<urls.length)image.src=urls[index];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';};
  if(urls.length)image.src=urls[0];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';
- const seam=document.createElement('div');seam.className='tear-seam';wrap.append(image,seam);
- const caption=document.createElement('p');caption.textContent=title+' · 5 cartes';
- const hint=document.createElement('p');hint.className='tear-hint';hint.textContent='Maintiens le clic sur le booster et tire vers la droite pour le déchirer.';
+ const seam=document.createElement('div');seam.className='tear-seam';
+ const left=document.createElement('img'),right=document.createElement('img');
+ [left,right].forEach(piece=>{piece.className='tear-piece';piece.src=image.src;piece.alt='';piece.draggable=false;});
+ left.classList.add('tear-left');right.classList.add('tear-right');
+ wrap.append(image,left,right,seam);
+ const caption=document.createElement('p');caption.className='tear-caption';caption.textContent=label+' · '+title+' · 5 cartes';
+ const hint=document.createElement('p');hint.className='tear-hint';hint.textContent='Fais glisser le booster vers la droite ou appuie sur le bouton pour le déchirer.';
+ const tearButton=document.createElement('button');tearButton.className='primary tear-button';tearButton.textContent='✂ DÉCHIRER LE BOOSTER';
  let dragX=null,done=false;
  const finishTear=async()=>{
-  if(done)return;done=true;preview.classList.add('tearing');hint.textContent='Le paquet se déchire…';
+  if(done)return;done=true;
+  left.src=image.currentSrc||image.src;right.src=image.currentSrc||image.src;
+  preview.classList.add('tearing');hint.textContent='Le booster se déchire…';
+  tearButton.disabled=true;tearButton.textContent='OUVERTURE…';
   wrap.style.pointerEvents='none';
-  await Promise.race([preloadPromise,new Promise(resolve=>setTimeout(resolve,2200))]);
-  closeModal();openPack(packId,drawnCards);
+  await new Promise(resolve=>setTimeout(resolve,1150));
+  await Promise.race([preloadPromise,new Promise(resolve=>setTimeout(resolve,900))]);
+  openPack(packId,drawnCards);
  };
- wrap.addEventListener('pointerdown',e=>{if(done)return;dragX=e.clientX;wrap.setPointerCapture?.(e.pointerId);image.style.cursor='grabbing';});
+ tearButton.onclick=finishTear;
+ wrap.addEventListener('pointerdown',e=>{if(done)return;dragX=e.clientX;try{wrap.setPointerCapture(e.pointerId)}catch{};});
  wrap.addEventListener('pointermove',e=>{
   if(dragX===null||done)return;
   const dx=e.clientX-dragX;
-  image.style.transform='translateX('+Math.max(-24,Math.min(32,dx*.22))+'px) rotate('+Math.max(-7,Math.min(9,dx*.06))+'deg)';
-  if(Math.abs(dx)>65)finishTear();
+  wrap.style.setProperty('--drag',Math.max(0,Math.min(1,dx/90)));
+  image.style.transform='translateX('+Math.max(-12,Math.min(35,dx*.28))+'px) rotate('+Math.max(-4,Math.min(8,dx*.07))+'deg)';
  });
- wrap.addEventListener('pointerup',e=>{if(dragX===null)return;const dx=e.clientX-dragX;dragX=null;image.style.cursor='grab';if(Math.abs(dx)>65)finishTear();else image.style.transform='';});
- wrap.addEventListener('pointercancel',()=>{dragX=null;image.style.cursor='grab';image.style.transform='';});
- preview.append(heading,wrap,caption,hint);$('modalContent').append(preview);
+ const endDrag=e=>{if(dragX===null||done)return;const dx=e.clientX-dragX;dragX=null;wrap.style.removeProperty('--drag');if(dx>35)finishTear();else image.style.transform='';};
+ wrap.addEventListener('pointerup',endDrag);
+ wrap.addEventListener('pointercancel',()=>{dragX=null;image.style.transform='';wrap.style.removeProperty('--drag')});
+ preview.append(top,wrap,caption,hint,tearButton);
+ $('modalContent').append(preview);
+ $('modal').classList.add('booster-screen');
  $('modal').classList.remove('hidden');
 }
 async function openPack(packId,drawnCards=null){
+ $('modal').classList.add('booster-screen');
  if(coins<100){closeModal();$('packStatus').textContent='Pas assez de pièces. Récupère le bonus quotidien !';return}
  if(!cards.length){$('packStatus').textContent='Le catalogue doit être chargé avant de tirer un booster.';return}
  const pool=cards.filter(c=>String(c.pack_id)===String(packId));
