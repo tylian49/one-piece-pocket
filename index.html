@@ -283,6 +283,49 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
  .home-screen .pack-stage{height:clamp(205px,55vw,250px)!important}
 }
 
+
+/* Retour à des images de boosters naturelles : aucun faux emballage ajouté */
+.home-screen .pack-stage{
+ height:clamp(220px,36vw,300px)!important;
+ perspective:none!important;overflow:visible!important;
+}
+.home-screen .pack-card{
+ top:8px!important;width:18%!important;height:clamp(195px,32vw,270px)!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;filter:none!important;
+ transform:none!important;transition:none!important;overflow:visible!important;
+}
+.home-screen .pack-foil{
+ position:absolute!important;inset:0!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;overflow:visible!important;transform:none!important;
+}
+.home-screen .pack-foil:before,.home-screen .pack-foil:after{
+ content:none!important;display:none!important;
+}
+.home-screen .pack-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ border:0!important;border-radius:0!important;clip-path:none!important;
+ background:transparent!important;box-shadow:none!important;
+ filter:drop-shadow(0 7px 5px #172b4030)!important;
+ transform:none!important;transition:none!important;animation:none!important;
+ -webkit-box-reflect:none!important;
+}
+.home-screen .pack-card:hover,.home-screen .pack-card.selected,
+.home-screen .pack-card:hover .pack-art,.home-screen .pack-card.selected .pack-art{
+ transform:none!important;filter:none!important;animation:none!important;
+}
+.home-screen .pack-card:hover .pack-art,
+.home-screen .pack-card.selected .pack-art{
+ filter:drop-shadow(0 7px 5px #172b4030)!important;
+}
+.home-screen .pack-name{display:none!important}
+@media(max-width:520px){
+ .home-screen .pack-stage{height:clamp(180px,52vw,235px)!important}
+ .home-screen .pack-card{height:clamp(165px,47vw,215px)!important}
+}
+
 </style>
 </head>
 <body>
