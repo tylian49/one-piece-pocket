@@ -208,7 +208,7 @@ body.solo-battle .battle-stat{background:#1d4663;color:#fff}
 .battle-table .board-card.character[data-slot="2"]{left:45.6%}
 .battle-table .board-card.character[data-slot="3"]{left:54%}
 .battle-table .board-card.character[data-slot="4"]{left:62.4%}
-.battle-table .board-card.hand-card{position:relative;flex:0 0 10.2%;width:10.2%;height:auto;aspect-ratio:0.68;border:1.5px solid #e4c16f;border-radius:5px;transform:rotate(var(--tilt,0deg));margin-left:-1.1%;z-index:4}
+.battle-table .board-card.hand-card{position:relative;flex:0 0 17.5%;width:17.5%;height:auto;aspect-ratio:0.68;border:1.5px solid #e4c16f;border-radius:5px;transform:rotate(var(--tilt,0deg));margin-left:-2%;z-index:4}
 .battle-table .board-card.hand-card:first-child{margin-left:0}
 .battle-table .board-card.hand-card img{object-fit:fill}
 .battle-table .board-hand{position:absolute;left:53.2%;top:72%;width:44%;height:26%;display:flex;align-items:flex-start;justify-content:center;z-index:8;overflow:visible}
@@ -986,8 +986,8 @@ function moveBattleGhost(x,y){if(!battleDragState?.ghost)return;battleDragState.
 function onBattleDragMove(e){
  if(!battleDragState||e.pointerId!==battleDragState.pointerId)return;
  battleDragState.moved=true;moveBattleGhost(e.clientX,e.clientY);e.preventDefault();
- document.querySelectorAll('.battle-slot.drop-ready').forEach(x=>x.classList.remove('drop-ready'));
- const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.battle-slot[data-drop-zone="own"]');
+ document.querySelectorAll('.board-drop-zone.drop-ready').forEach(x=>x.classList.remove('drop-ready'));
+ const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.board-drop-zone[data-drop-zone="own"]');
  if(target)target.classList.add('drop-ready');
 }
 function onBattleDragEnd(e){
