@@ -137,22 +137,22 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 
 
 
-/* Languettes prolongeant directement l'illustration de chaque booster */
+/* Languettes créées en prolongeant les bords de la vraie image du booster */
+.home-screen #packStage .pack-card{overflow:visible!important}
 .home-screen #packStage .pack-card::before,
 .home-screen #packStage .pack-card::after{
- content:"";position:absolute;left:8%;width:84%;z-index:2;pointer-events:none;
- background-image:var(--pack-cover);
- background-repeat:no-repeat;background-size:100% 100%;
- border:0;box-shadow:none;border-radius:0;
+ content:"";position:absolute;left:0;width:100%;z-index:2;pointer-events:none;
+ background-image:var(--pack-cover);background-repeat:no-repeat;
+ background-size:100% auto;border:0;box-shadow:none;border-radius:0;
 }
 .home-screen #packStage .pack-card::before{
  top:-10%;height:10%;background-position:center top;
- clip-path:polygon(0 0,100% 0,100% 88%,96% 100%,4% 100%,0 88%);
 }
 .home-screen #packStage .pack-card::after{
  bottom:-5%;height:5%;background-position:center bottom;
- clip-path:polygon(4% 0,96% 0,100% 12%,100% 100%,0 100%,0 12%);
 }
+.home-screen #packStage .pack-card .pack-foil{overflow:visible!important}
+.home-screen #packStage .pack-card .pack-art{position:absolute!important;inset:0!important}
 
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
