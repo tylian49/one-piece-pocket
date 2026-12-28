@@ -576,7 +576,7 @@ function selectPack(index){
   box.style.setProperty('left','50%','important');
   box.style.setProperty('margin-left','0','important');
   /* Décalage léger vers la droite pour compenser le centrage visuel du cadre. */
-  const centerCorrection=offset===0?76:30;
+  const centerCorrection=offset===0?90:30;
   box.style.setProperty('transform','translateX(calc(-50% + '+centerCorrection+'px + '+x+'px)) scale('+scale+') rotateY('+(offset*-24)+'deg)','important');
   box.style.setProperty('opacity',distance>1?'.38':distance===1?'.72':'1','important');
   box.style.setProperty('z-index',String(10-distance),'important');
