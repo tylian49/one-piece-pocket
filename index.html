@@ -16,7 +16,7 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .page-title{text-align:center;font-size:25px;font-weight:950;margin:16px 0 22px}.collection-tools{background:#fff;border:1px solid #e0eaf1;border-radius:20px;padding:14px;margin-bottom:15px}.collection-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}.shortcut{border:0;border-radius:15px;background:#f1f7fb;padding:11px 3px;color:#60768a;font-size:10px;font-weight:800}.shortcut b{display:block;font-size:22px;margin-bottom:4px}.collection-total{display:flex;align-items:center;justify-content:space-between;color:#3d566d;font-weight:850}.collection-total strong{font-size:19px;color:#183d5c}
 .battle-banner{background:linear-gradient(130deg,#0877c1,#11b6d5 58%,#5b7df0);color:white;border-radius:22px;min-height:270px;padding:25px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.battle-banner:after{content:'⚡';position:absolute;right:10px;top:24px;font-size:120px;color:#ffffff33}.battle-banner h1{font-size:clamp(34px,9vw,58px);margin:0;position:relative}.battle-banner p{position:relative;color:#e8faff}.battle-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.battle-option{border:1px solid #e2edf4;border-radius:20px;background:#fff;padding:22px 10px;text-align:center;color:#1688c8;font-size:15px;font-weight:900}.battle-option span{display:block;font-size:38px;margin-bottom:7px}.battle-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.battle-extra button{border:1px solid #e2edf4;background:#fff;border-radius:16px;padding:14px;font-weight:850;color:#536c82}
 .modal{position:fixed;inset:0;background:#061426d9;display:grid;place-items:center;padding:18px;z-index:20}.modalbox{background:white;border-radius:18px;max-width:430px;width:100%;padding:18px;text-align:center;max-height:90vh;overflow:auto}.modalbox img{max-height:58vh;max-width:100%;object-fit:contain}.modalbox button{margin-top:12px}.footer{text-align:center;color:#6b7b8f;font-size:12px;padding:10px 16px 25px}@media(min-width:650px){main{padding-top:24px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
-.booster-preview{background:radial-gradient(ellipse at center,#287eb0 0,#104a78 65%,#092c4d 100%);border-radius:18px;padding:18px 12px;color:#fff;overflow:hidden}.booster-preview img{display:block;width:min(94%,430px);height:min(62vh,520px);object-fit:contain;margin:4px auto 14px;filter:drop-shadow(0 18px 24px #0009);animation:boosterArrive .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .65s ease,opacity .65s ease}@keyframes boosterTear{0%{transform:perspective(900px) rotateY(0) scale(1);opacity:1;filter:drop-shadow(0 18px 24px #0009)}35%{transform:perspective(900px) rotateY(-12deg) scale(1.04);opacity:1}70%{transform:perspective(900px) rotateY(35deg) scale(.92);opacity:.85}100%{transform:perspective(900px) rotateY(105deg) scale(.58) translateX(90px);opacity:0;filter:drop-shadow(0 0 0 #0000)}}.booster-preview.opening img{animation:boosterTear .7s cubic-bezier(.55,.05,.8,.4) forwards}.booster-preview.opening .primary{opacity:.55;pointer-events:none}.booster-preview h2{color:#fff;margin:4px 0}.booster-preview p{color:#d8efff;margin:6px 0 14px}@keyframes boosterArrive{from{opacity:0;transform:translateY(25px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
+.booster-preview{background:radial-gradient(ellipse at center,#287eb0 0,#104a78 65%,#092c4d 100%);border-radius:18px;padding:18px 12px;color:#fff;overflow:hidden}.booster-preview img{display:block;width:min(94%,430px);height:min(62vh,520px);object-fit:contain;margin:4px auto 14px;filter:drop-shadow(0 18px 24px #0009);animation:boosterArrive .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .65s ease,opacity .65s ease}@keyframes boosterTear{0%{transform:perspective(900px) rotateY(0) scale(1);opacity:1;filter:drop-shadow(0 18px 24px #0009)}35%{transform:perspective(900px) rotateY(-12deg) scale(1.04);opacity:1}70%{transform:perspective(900px) rotateY(35deg) scale(.92);opacity:.85}100%{transform:perspective(900px) rotateY(105deg) scale(.58) translateX(90px);opacity:0;filter:drop-shadow(0 0 0 #0000)}}.booster-preview.opening img{animation:boosterTear 1.4s cubic-bezier(.55,.05,.8,.4) forwards}.booster-preview.opening .primary{opacity:.55;pointer-events:none}.booster-preview h2{color:#fff;margin:4px 0}.booster-preview p{color:#d8efff;margin:6px 0 14px}@keyframes boosterArrive{from{opacity:0;transform:translateY(25px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
@@ -145,12 +145,12 @@ function imageCandidates(c){
  const full=String(c.img_full_url||'').trim();
  if(full){
   const cleanFull=full.replace(/^https?:\/\//i,'');
-  candidates.push('https://images.weserv.nl/?url='+encodeURIComponent(cleanFull));
   candidates.push(full);
+  candidates.push('https://images.weserv.nl/?url='+encodeURIComponent(cleanFull));
  }
  const raw=String(c.img_url||'').trim();
  if(raw){
-  if(/^https?:\/\//i.test(raw)){const cleanRaw=raw.replace(/^https?:\/\//i,'');candidates.push('https://images.weserv.nl/?url='+encodeURIComponent(cleanRaw));candidates.push(raw);}
+  if(/^https?:\/\//i.test(raw)){const cleanRaw=raw.replace(/^https?:\/\//i,'');candidates.push(raw);candidates.push('https://images.weserv.nl/?url='+encodeURIComponent(cleanRaw));}
   else{
    const clean=raw.replace(/^(\.\.\/)+/,'').replace(/^\/+/,'');
    candidates.push('https://fr.onepiece-cardgame.com/'+clean);
@@ -164,23 +164,28 @@ function imageCandidates(c){
  return [...new Set(candidates.filter(Boolean))];
 }
 function setCardImage(img,c){
- /* Le site officiel peut bloquer les images intégrées si le navigateur transmet
-    l'adresse de notre site en tant que référent. */
  img.referrerPolicy='no-referrer';
  img.decoding='async';
  const urls=imageCandidates(c);
- let index=0;
- img.onerror=()=>{
-  index++;
-  if(index<urls.length){img.src=urls[index];}
-  else{
+ let index=0,timer=null,finished=false;
+ const next=()=>{
+  if(timer)clearTimeout(timer);
+  if(index<urls.length){
+   img.src=urls[index++];
+   timer=setTimeout(()=>{if(!finished)next()},7000);
+  }else{
+   finished=true;
    img.removeAttribute('src');
    img.alt='Illustration indisponible';
    img.classList.add('image-missing');
+   img.dispatchEvent(new Event('cardimageerror'));
   }
  };
- if(urls.length)img.src=urls[0];
- else{img.alt='Illustration indisponible';img.classList.add('image-missing');}
+ img.onload=()=>{finished=true;if(timer)clearTimeout(timer);img.classList.remove('image-loading');};
+ img.onerror=()=>{if(!finished)next()};
+ img.classList.add('image-loading');
+ if(urls.length)next();
+ else{finished=true;img.alt='Illustration indisponible';img.classList.add('image-missing');}
 }
 function cardNode(c,owned=false){
  const el=document.createElement('article');el.className='card';
@@ -228,7 +233,7 @@ function openBoosterPreview(packId){
  if(urls.length)image.src=urls[0];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';
  const caption=document.createElement('p');caption.textContent=title+' · 5 cartes';
  const start=document.createElement('button');start.className='primary';start.textContent='Ouvrir le booster';
- start.onclick=()=>{start.disabled=true;start.textContent='Ouverture…';preview.classList.add('opening');setTimeout(()=>{closeModal();openPack(packId);},700);};
+ start.onclick=()=>{start.disabled=true;start.textContent='Ouverture…';preview.classList.add('opening');setTimeout(()=>{closeModal();openPack(packId);},1400);};
  preview.append(heading,image,caption,start);$('modalContent').append(preview);
  $('modal').classList.remove('hidden');
 }
@@ -256,10 +261,11 @@ function showPackRevealCard(){
  const target=$('packRevealCard');if(!target)return;
  target.replaceChildren();
  const card=packRevealCards[packRevealIndex];
- const img=document.createElement('img');img.alt=card.name||card.id;img.style.width='min(100%,300px)';img.style.maxHeight='55vh';img.style.objectFit='contain';img.style.display='block';img.style.margin='0 auto';setCardImage(img,card);
+ const loading=document.createElement('p');loading.className='muted';loading.textContent='Chargement de l’illustration…';loading.style.textAlign='center';
+ const img=document.createElement('img');img.alt=card.name||card.id;img.style.width='min(100%,300px)';img.style.maxHeight='55vh';img.style.minHeight='180px';img.style.objectFit='contain';img.style.display='block';img.style.margin='0 auto';img.onload=()=>loading.remove();img.addEventListener('cardimageerror',()=>{loading.textContent='Illustration indisponible pour cette carte.';});setCardImage(img,card);
  const name=document.createElement('h2');name.textContent=card.name||card.id;
  const meta=document.createElement('p');meta.className='muted';meta.textContent=card.id+' · '+rarityName(card.rarity);
- target.append(img,name,meta);
+ target.append(loading,img,name,meta);
  const button=$('nextReveal');
  if(button){
   if(packRevealIndex===packRevealCards.length-1){button.textContent='Terminer';button.onclick=()=>{closeModal();$('packStatus').textContent='Les 5 cartes de '+packRevealName+' ont été ajoutées à ta collection.';renderCollection();};}
