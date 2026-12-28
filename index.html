@@ -640,7 +640,7 @@ function selectPack(index){
   const foil=document.createElement('div');foil.className='pack-foil';
   const art=document.createElement('img');art.className='pack-art';art.alt='Booster '+(p.title_parts?.label||'One Piece');
   const isOP18=(p.title_parts?.label||'').toUpperCase()==='OP-18';
-  const covers=isOP18?['https://raw.githubusercontent.com/tylian49/one-piece-pocket/main/F0C1A1A7-07A2-4F0B-BC89-62A4C007305C.png',...packCoverUrls(p)]:packCoverUrls(p),sample=cards.find(card=>String(card.pack_id)===String(p.id));
+  const covers=isOP18?['https://raw.githubusercontent.com/tylian49/one-piece-pocket/main/78953983-21F4-4FD4-827D-43844F4C204D.png',...packCoverUrls(p)]:packCoverUrls(p),sample=cards.find(card=>String(card.pack_id)===String(p.id));
   if(covers.length)box.style.setProperty('--pack-cover','url("'+covers[0].replace(/"/g,'%22')+'")');
   art.referrerPolicy='no-referrer';let coverIndex=0;
   const tryPackCover=()=>{if(coverIndex<covers.length)art.src=covers[coverIndex++];else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';};
