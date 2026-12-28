@@ -83,25 +83,6 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 @keyframes topFoilOpen{0%{transform:translateY(0) rotateX(0);clip-path:inset(0 0 0 0);opacity:1}22%{transform:translateY(-8px) rotateX(-12deg);filter:brightness(1.7) drop-shadow(0 8px 8px #0009)}100%{transform:translateY(-145%) rotateX(65deg);clip-path:inset(0 0 0 0);opacity:0}}
 @keyframes packBodyDrop{0%{transform:translateY(0);opacity:1}25%{transform:translateY(10px) scale(.99)}100%{transform:translateY(55px) scale(.94);opacity:.15}}
 
-/* Relief 3D des boosters : tranche visible, reflets et inclinaison */
-.pack-card{transform-style:preserve-3d;filter:drop-shadow(9px 13px 9px #061b3655)}
-.pack-card .pack-foil{
- transform:perspective(850px) rotateY(-7deg) rotateX(2deg) translateZ(5px);
- transform-style:preserve-3d;
- box-shadow:inset 2px 0 0 #ffffff8a,inset -3px 0 0 #071a35aa,7px 0 0 #b88a35,10px 3px 0 #704d20,0 18px 30px #061b3670;
- transition:transform .28s ease,box-shadow .28s ease;
-}
-.pack-card .pack-foil:after{
- content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
- background:linear-gradient(112deg,transparent 18%,#ffffff25 35%,transparent 49%,#8feaff18 68%,transparent 82%);
- transform:translateZ(3px);opacity:.8;
-}
-.pack-card.selected .pack-foil{transform:perspective(850px) rotateY(-10deg) rotateX(3deg) translateZ(9px);box-shadow:inset 2px 0 0 #ffffffa8,inset -4px 0 0 #071a35bb,9px 0 0 #d5aa4c,12px 4px 0 #704d20,0 22px 34px #061b3680;}
-@media (hover:hover){
- .pack-card:hover .pack-foil{transform:perspective(850px) rotateY(-16deg) rotateX(5deg) translateZ(13px);filter:brightness(1.08)}
-}
-@media (prefers-reduced-motion:reduce){.pack-card .pack-foil{transition:none}}
-
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
@@ -111,6 +92,22 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .shop-tile .tile-symbol{color:#8198b2}
 .home-tile strong{font-size:16px}.home-tile small{font-size:11px;color:#8190a0;text-align:center}.tile-dots{color:#e7a63b;letter-spacing:3px;font-size:15px}
 @media(min-width:650px){.home-tile{min-height:190px}.home-shortcuts{gap:16px}}
+
+/* La perspective est appliquée à l'illustration du sachet, pas à son encadré. */
+.pack-card{filter:none}
+.pack-card .pack-foil{border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;transform:none!important;perspective:900px}
+.pack-card .pack-foil:before,.pack-card .pack-foil:after{display:none!important}
+.pack-card .pack-art{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border:0;border-radius:5px;
+ transform:perspective(700px) rotateY(-13deg) rotateX(2deg) translateZ(0);
+ transform-origin:center center;
+ box-shadow:5px 0 0 #b88d45,7px 2px 0 #79552c,0 13px 20px #061b365c;
+ filter:drop-shadow(0 5px 5px #061b3640);
+ transition:none!important;
+}
+.pack-card.selected .pack-art{transform:perspective(700px) rotateY(-13deg) rotateX(2deg) translateZ(0);box-shadow:5px 0 0 #c99e50,7px 2px 0 #79552c,0 15px 23px #061b3670}
+.pack-card .pack-name{transform:none!important}
+
 </style>
 </head>
 <body>
