@@ -135,6 +135,22 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .home-screen #packStage .pack-card{pointer-events:none!important}
 .home-screen #packStage .pack-card *{pointer-events:none!important}
 
+
+/* Languettes de scellage intégrées au sachet, en haut et en bas */
+.home-screen #packStage .pack-card{overflow:visible!important}
+.home-screen #packStage .pack-card::before,
+.home-screen #packStage .pack-card::after{
+ content:"";position:absolute;left:8%;width:84%;height:9%;
+ z-index:0;pointer-events:none;border:1px solid #b7c5d0;
+ background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,rgba(65,91,112,.12) 2px 4px),
+  linear-gradient(180deg,#f8fbff 0%,#b9c9d5 24%,#eef4f8 50%,#9fb2c1 76%,#f8fbff 100%);
+ box-shadow:0 2px 4px #10263a35;
+}
+.home-screen #packStage .pack-card::before{top:-6%;border-radius:3px 3px 0 0}
+.home-screen #packStage .pack-card::after{bottom:-6%;border-radius:0 0 3px 3px}
+.home-screen #packStage .pack-card .pack-art{z-index:1!important}
+
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
