@@ -326,6 +326,49 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
  .home-screen .pack-card{height:clamp(165px,47vw,215px)!important}
 }
 
+
+/* Vue grand format : un seul booster au centre, comme le sachet de référence */
+.home-screen .pack-stage{
+ position:relative!important;height:min(74vh,690px)!important;min-height:390px!important;
+ perspective:none!important;overflow:visible!important;
+ display:block!important;
+}
+.home-screen .pack-card{
+ position:absolute!important;left:50%!important;top:2%!important;
+ width:min(66vw,350px)!important;height:94%!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;filter:none!important;overflow:visible!important;
+ transform:translateX(-50%)!important;transition:none!important;
+}
+.home-screen .pack-foil{
+ position:absolute!important;inset:0!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;overflow:visible!important;transform:none!important;
+}
+.home-screen .pack-foil:before,.home-screen .pack-foil:after{content:none!important;display:none!important}
+.home-screen .pack-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ border:0!important;border-radius:0!important;clip-path:none!important;
+ background:transparent!important;box-shadow:none!important;
+ filter:drop-shadow(0 10px 8px #172b4038)!important;
+ transform:none!important;transition:none!important;animation:none!important;
+ -webkit-box-reflect:below 7px linear-gradient(transparent 52%,#ffffff38 100%);
+}
+.home-screen .pack-card:hover,.home-screen .pack-card.selected,
+.home-screen .pack-card:hover .pack-art,.home-screen .pack-card.selected .pack-art{
+ transform:translateX(-50%)!important;filter:none!important;animation:none!important;
+}
+.home-screen .pack-card:hover .pack-art,.home-screen .pack-card.selected .pack-art{
+ filter:drop-shadow(0 10px 8px #172b4038)!important;
+}
+.home-screen .pack-name{display:none!important}
+@media(max-width:520px){
+ .home-screen .pack-stage{height:72vh!important;min-height:420px!important}
+ .home-screen .pack-card{width:min(82vw,360px)!important;height:94%!important}
+}
+
 </style>
 </head>
 <body>
@@ -377,11 +420,11 @@ function selectPack(index){
  if(!packChoices.length)return;
  selectedPackIndex=(index+packChoices.length)%packChoices.length;
  const stage=$('packStage');stage.replaceChildren();
- for(let offset=-2;offset<=2;offset++){
-  const idx=(selectedPackIndex+offset+packChoices.length)%packChoices.length;
-  const p=packChoices[idx],box=document.createElement('button');box.type='button';box.className='pack-card'+(offset===0?' selected':'');
-  box.style.left=((offset+2)*20+1)+'%';
-  box.style.transform='none';
+ for(let offset=0;offset<=0;offset++){
+  const idx=selectedPackIndex;
+  const p=packChoices[idx],box=document.createElement('button');box.type='button';box.className='pack-card selected';
+  box.style.left='50%';
+  box.style.transform='translateX(-50%)';
   box.style.opacity='1';box.style.zIndex='1';
   box.setAttribute('aria-label',(p.title_parts?.label||'Booster')+' '+(p.title_parts?.title||''));
   const foil=document.createElement('div');foil.className='pack-foil';
