@@ -848,7 +848,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 function homeFeature(name){alert(name+' sera disponible dans une prochaine mise à jour.');}
 
 /* Combat solo - moteur initial */
-let battleDeck=[],battleLeader=null,battleHand=[],battleBoard=[],battleEnemyBoard=[],battleLife=5,battleEnemyLife=5,battleDon=0,battleTurn=1,battleBusy=false,battleLog=[];
+let battleDeck=[],battleLeader=null,battleHand=[],battleBoard=[],battleEnemyBoard=[],battleLife=5,battleEnemyLife=5,battleDon=2,battleTurn=1,battleBusy=false,battleLog=[],battleLeaderAttacked=false,battleUnitAttacked=[];
 function battleCost(c){return Math.max(1,Math.min(10,Number(c.cost??c.play_cost??3)||3))}
 function battlePower(c){return Math.max(1000,Number(c.power??c.bp??5000)||5000)}
 function battleLogAdd(message){battleLog.unshift(message);battleLog=battleLog.slice(0,8)}
@@ -868,12 +868,12 @@ function launchSoloBattle(){
  const pool=cards.filter(c=>c.id!==battleLeader.id&&String(c.rarity).toLowerCase()!=='leader'&&!String(c.type||'').toLowerCase().includes('leader'));
  if(!battleLeader||!pool.length){alert('Pas assez de cartes pour créer un deck.');return}
  battleDeck=[];for(let i=0;i<50;i++)battleDeck.push(pool[Math.floor(Math.random()*pool.length)]);
- battleDeck.sort(()=>Math.random()-.5);battleHand=battleDeck.splice(0,5);battleBoard=[];battleEnemyBoard=[];battleLife=5;battleEnemyLife=5;battleDon=0;battleTurn=1;battleLog=['Le combat commence !'];battleBusy=false;
+ battleDeck.sort(()=>Math.random()-.5);battleHand=battleDeck.splice(0,5);battleBoard=[];battleEnemyBoard=[];battleLife=5;battleEnemyLife=5;battleDon=2;battleTurn=1;battleLog=['Le combat commence ! 2 DON!! sont disponibles.'];battleBusy=false;battleLeaderAttacked=false;battleUnitAttacked=[];
  $('battleSetup').classList.add('hidden');$('battleArena').classList.remove('hidden');renderBattle();
 }
 function renderBattle(){
  const enemy='<div class="battle-side"><h3>☠ Adversaire · Vie '+battleEnemyLife+'</h3><div class="battle-units">'+battleEnemyBoard.map(c=>'<div class="battle-unit"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance</small></div>').join('')+'</div></div>';
- const own='<div class="battle-side"><h3>🏴‍☠️ '+escapeBattle(battleLeader?.name||'Ton Leader')+' · Vie '+battleLife+'</h3><div class="battle-units">'+battleBoard.map((c,i)=>'<button class="battle-unit" onclick="attackWithUnit('+i+')"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance · attaquer</small></button>').join('')+'</div></div>';
+ const own='<div class="battle-side"><h3>🏴‍☠️ '+escapeBattle(battleLeader?.name||'Ton Leader')+' · Vie '+battleLife+'</h3><div class="battle-units">'+battleBoard.map((c,i)=>'<button class="battle-unit" '+(battleUnitAttacked[i]?'disabled':'')+' onclick="attackWithUnit('+i+')"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance · '+(battleUnitAttacked[i]?'attaqué':'attaquer')+'</small></button>').join('')+'</div></div>';
  $('battleArena').innerHTML='<div class="battle-banner"><h2>⚔ Combat en cours</h2><p>Tour '+battleTurn+' · '+(battleTurn%2?'À toi de jouer':'Tour adverse')+'</p></div><div class="battle-panel battle-row"><span class="battle-stat">DON!! disponibles : '+battleDon+'</span><span class="battle-stat">Main : '+battleHand.length+'</span><span class="battle-stat">Deck : '+battleDeck.length+'</span><button class="battle-action" onclick="exitBattle()">Quitter</button></div><div class="battle-board">'+enemy+own+'</div><div class="battle-panel"><h3>Ta main</h3><div class="battle-hand">'+battleHand.map((c,i)=>'<button class="battle-mini" onclick="playBattleCard('+i+')"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>Coût '+battleCost(c)+' · '+battlePower(c)+' puissance</small></button>').join('')+'</div></div><div class="battle-panel battle-row"><button class="battle-action primary" onclick="attackWithLeader()">Attaquer avec le Leader</button><button class="battle-action" onclick="endBattleTurn()">Terminer le tour</button></div><div class="battle-log">'+battleLog.map(escapeBattle).join('<br>')+'</div>';
 }
 function escapeBattle(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
@@ -881,11 +881,11 @@ function playBattleCard(i){
  if(battleTurn%2===0||battleBusy)return;const c=battleHand[i];if(!c)return;const cost=battleCost(c);if(cost>battleDon){battleLogAdd('Pas assez de DON!! pour jouer cette carte.');renderBattle();return}
  battleDon-=cost;battleHand.splice(i,1);battleBoard.push(c);battleLogAdd((c.name||c.id)+' rejoint ton équipage.');renderBattle();
 }
-function attackWithLeader(){if(battleTurn%2===0||battleBusy)return;battleEnemyLife=Math.max(0,battleEnemyLife-1);battleLogAdd('Ton Leader attaque : 1 point de Vie adverse retiré.');checkBattleEnd();renderBattle()}
-function attackWithUnit(i){if(battleTurn%2===0||battleBusy)return;const c=battleBoard[i];if(!c)return;battleEnemyLife=Math.max(0,battleEnemyLife-1);battleLogAdd((c.name||c.id)+' attaque : 1 Vie adverse retirée.');checkBattleEnd();renderBattle()}
+function attackWithLeader(){if(battleTurn%2===0||battleBusy||battleLeaderAttacked)return;battleLeaderAttacked=true;battleEnemyLife=Math.max(0,battleEnemyLife-1);battleLogAdd('Ton Leader attaque : 1 point de Vie adverse retiré.');checkBattleEnd();renderBattle()}
+function attackWithUnit(i){if(battleTurn%2===0||battleBusy||battleUnitAttacked[i])return;const c=battleBoard[i];if(!c)return;battleUnitAttacked[i]=true;battleEnemyLife=Math.max(0,battleEnemyLife-1);battleLogAdd((c.name||c.id)+' attaque : 1 Vie adverse retirée.');checkBattleEnd();renderBattle()}
 function checkBattleEnd(){if(battleEnemyLife<=0){battleLogAdd('Victoire !');battleBusy=true;}}
 function endBattleTurn(){
- if(battleBusy)return;battleTurn++;if(battleTurn%2===0){battleLogAdd('L’adversaire joue son tour.');battleEnemyBoard.push(battleDeck.pop()||cards[Math.floor(Math.random()*cards.length)]);battleLife=Math.max(0,battleLife-1);battleLogAdd('L’adversaire attaque : 1 Vie perdue.');if(battleLife<=0){battleLogAdd('Défaite.');battleBusy=true;}else{battleTurn++;battleDon=Math.min(10,battleDon+2);if(battleDeck.length)battleHand.push(battleDeck.pop());}}renderBattle();
+ if(battleBusy)return;battleTurn++;if(battleTurn%2===0){battleLogAdd('L’adversaire joue son tour.');battleEnemyBoard.push(battleDeck.pop()||cards[Math.floor(Math.random()*cards.length)]);battleLife=Math.max(0,battleLife-1);battleLogAdd('L’adversaire attaque : 1 Vie perdue.');if(battleLife<=0){battleLogAdd('Défaite.');battleBusy=true;}else{battleTurn++;battleDon=Math.min(10,battleDon+2);battleLeaderAttacked=false;battleUnitAttacked=[];if(battleDeck.length)battleHand.push(battleDeck.pop());}}renderBattle();
 }
 
 $('collectionSearch')?.addEventListener('input',renderCollection);
