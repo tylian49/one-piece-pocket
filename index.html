@@ -83,6 +83,27 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 @keyframes topFoilOpen{0%{transform:translateY(0) rotateX(0);clip-path:inset(0 0 0 0);opacity:1}22%{transform:translateY(-8px) rotateX(-12deg);filter:brightness(1.7) drop-shadow(0 8px 8px #0009)}100%{transform:translateY(-145%) rotateX(65deg);clip-path:inset(0 0 0 0);opacity:0}}
 @keyframes packBodyDrop{0%{transform:translateY(0);opacity:1}25%{transform:translateY(10px) scale(.99)}100%{transform:translateY(55px) scale(.94);opacity:.15}}
 
+
+
+/* Les boosters restent fixes au survol : seul le carrousel les déplace */
+@media(hover:hover){
+ .home-screen .pack-card:hover,
+ .home-screen .pack-card:focus,
+ .home-screen .pack-card:focus-visible{
+  filter:none!important;
+  box-shadow:none!important;
+ }
+ .home-screen .pack-card:hover .pack-art,
+ .home-screen .pack-card:focus .pack-art,
+ .home-screen .pack-card:focus-visible .pack-art,
+ .home-screen .pack-card.selected:hover .pack-art{
+  transform:none!important;
+  filter:drop-shadow(0 10px 8px #0005)!important;
+  box-shadow:none!important;
+  animation:none!important;
+ }
+}
+
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
