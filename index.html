@@ -42,6 +42,35 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .modal.booster-screen #packRevealCard{max-width:100%;}
 .modal.booster-screen #packRevealCard img{max-height:62dvh!important;}
 @media(min-width:700px){.modal.booster-screen .tear-wrap{height:min(62dvh,570px)}}
+
+/* Accueil visuel inspire des jeux de cartes mobiles */
+.home-screen{padding-top:8px;}
+.home-topline{height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 12px;}
+.home-mini-cards{font-size:27px;background:#ffffffb8;border-radius:22px;padding:9px 16px;box-shadow:0 5px 16px #7896ad20;}
+.home-level{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dcecf5);border:4px solid #d5e8f2;box-shadow:0 5px 16px #7896ad30;font-size:28px;color:#0b527e;}
+.home-icon{width:48px;height:48px;border:0;border-radius:50%;background:#ffffffc9;color:#58738a;font-size:23px;box-shadow:0 5px 16px #7896ad20;}
+.home-booster-area{margin:18px -2px 24px;padding:18px 4px 12px;border-radius:26px;background:linear-gradient(145deg,#d9eaff,#f5fbff 60%,#dcecf9);box-shadow:0 12px 28px #6287a51c;border:1px solid #ffffff;}
+.home-screen .pack-picker{background:transparent;padding:0;overflow:visible;}
+.home-screen .pack-stage{height:clamp(225px,65vw,310px);perspective:900px;overflow:visible;}
+.home-screen .pack-card{width:min(29vw,190px);height:min(47vw,260px);margin-left:calc(min(29vw,190px) / -2);top:8px;transition:transform .28s ease,opacity .28s ease;}
+.home-screen .pack-foil{border-radius:12px;border:2px solid #e8c66c;box-shadow:0 13px 22px #19344b45;}
+.home-screen .pack-name{position:absolute;left:5px;right:5px;bottom:7px;margin:0 auto;font-size:10px;padding:5px 4px;background:#071e36bd;color:white;}
+.home-screen .pack-actions{gap:12px;margin-top:3px;}
+.home-screen .pack-arrow{background:#ffffffdc;color:#56738a;border:0;box-shadow:0 4px 12px #55738a24;}
+.home-screen .pack-open{min-width:145px;border-radius:22px;padding:12px 22px;font-size:13px;}
+.home-screen .pack-count{display:none;}
+.home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 24px;}
+.home-tile{min-height:180px;border:1px solid #ffffff;border-radius:23px;box-shadow:0 10px 24px #6b8da522;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#73869a;}
+.home-tile strong{font-size:17px;font-weight:750;}
+.home-tile small{display:none;}
+.home-tile .tile-symbol{font-size:55px;line-height:1;color:#d9b43b;}
+.miracle-tile{background:linear-gradient(145deg,#fff0dc,#fffdf5 55%,#e9f4fb);}
+.shop-tile{background:linear-gradient(145deg,#f3eaff,#f4fbff 65%,#e5f4fb);}
+.shop-tile .tile-symbol{color:#8b9bb4;}
+.tile-dots{font-size:14px;color:#e7ad35;letter-spacing:4px;}
+.home-progress{display:flex;justify-content:space-between;gap:8px;color:#8294a5;font-size:11px;padding:0 8px;min-height:16px;}
+#packStatus{font-size:11px;text-align:right;}
+@media(max-width:390px){.home-icon{width:40px;height:40px}.home-level{width:50px;height:50px}.home-tile{min-height:155px}.home-booster-area{margin-top:12px}}
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
@@ -57,13 +86,16 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 <header><div class="brand">☠ ONE PIECE <span>CARD ISLAND</span></div><div class="wallet">🪙 <span id="coins">500</span></div></header>
 <nav id="tabs"><button class="active" data-page="home"><span class="nav-icon">⌂</span>Accueil</button><button data-page="collection"><span class="nav-icon">▣</span>Collection</button><button data-page="battle"><span class="nav-icon">⚔</span>Combats</button><button data-page="catalogue"><span class="nav-icon">▤</span>Catalogue</button><button data-page="menu"><span class="nav-icon">☰</span>Menu</button></nav>
 <main>
-<section id="home" class="page">
-<div class="panel"><div class="row"><h2>Choisis ton booster</h2><span class="tag">5 cartes · 100 pièces</span></div><div class="pack-picker" id="packPicker"><div class="pack-stage" id="packStage"><div class="empty">Chargement des extensions…</div></div><div class="pack-actions"><button class="pack-arrow" id="packPrev" aria-label="Booster précédent">‹</button><button class="pack-open" id="packOpen">Ouvrir le booster · 100 🪙</button><button class="pack-arrow" id="packNext" aria-label="Booster suivant">›</button></div><div class="pack-count" id="packCount"></div><p class="pack-help">Fais glisser les boosters avec ton doigt ou ta souris pour choisir.</p></div><p class="status" id="packStatus">Choisis une extension puis ouvre ton booster.</p></div>
-<div class="panel"><div class="row"><h2>Ta progression</h2><button class="primary" onclick="dailyBonus()">Bonus quotidien +5 000 🪙</button></div><p id="progress" class="muted">0 cartes différentes collectionnées</p></div>
-<div class="home-shortcuts">
-<button class="home-tile miracle-tile" onclick="homeFeature('Pioche miracle')"><span class="tile-symbol">✧</span><strong>Pioche miracle</strong><small>Découvre une carte spéciale</small><span class="tile-dots">✦ ✦ ✦ ✦ ✦</span></button>
-<button class="home-tile shop-tile" onclick="homeFeature('Boutique')"><span class="tile-symbol">♧</span><strong>Boutique</strong><small>Objets et nouveautés</small></button>
+<section id="home" class="page home-screen">
+<div class="home-topline"><div class="home-mini-cards" onclick="document.querySelector('[data-page=collection]').click()" aria-label="Collection">🃏</div><div class="home-level">☠</div><button class="home-icon" onclick="document.querySelector('[data-page=collection]').click()" aria-label="Collection">▣</button><button class="home-icon" onclick="dailyBonus()" aria-label="Bonus quotidien">🎁</button><button class="home-icon" onclick="document.querySelector('[data-page=menu]').click()" aria-label="Menu">☰</button></div>
+<div class="home-booster-area">
+<div class="pack-picker" id="packPicker"><div class="pack-stage" id="packStage"><div class="empty">Chargement…</div></div><div class="pack-actions"><button class="pack-arrow" id="packPrev" aria-label="Précédent">‹</button><button class="pack-open" id="packOpen">OUVRIR · 100 🪙</button><button class="pack-arrow" id="packNext" aria-label="Suivant">›</button></div><div class="pack-count" id="packCount"></div></div>
 </div>
+<div class="home-shortcuts">
+<button class="home-tile miracle-tile" onclick="homeFeature('Pioche miracle')"><span class="tile-symbol">✧</span><strong>Pioche miracle</strong><span class="tile-dots">✦ ✦ ✦ ✦ ✦</span></button>
+<button class="home-tile shop-tile" onclick="homeFeature('Boutique')"><span class="tile-symbol">♧</span><strong>Boutique</strong></button>
+</div>
+<div class="home-progress"><span id="progress">0 cartes</span><span id="packStatus"></span></div>
 </section>
 <section id="collection" class="page hidden"><div class="page-title">Collection</div><div class="collection-tools"><div class="collection-shortcuts"><button class="shortcut"><b>▣</b>Portfolios</button><button class="shortcut"><b>▧</b>Cadres expo</button><button class="shortcut"><b>♧</b>Decks</button><button class="shortcut"><b>✧</b>Effets déco</button></div><div class="collection-total"><span>▢ Ma collection</span><strong id="collectionCount">0 cartes</strong></div><div style="margin-top:12px"><input id="collectionSearch" placeholder="Rechercher une carte…"></div></div><div id="collectionGrid" class="grid"><div class="empty">Ouvre ton premier booster pour commencer !</div></div></section>
 <section id="catalogue" class="page hidden"><div class="panel"><div class="row"><h2>Catalogue français</h2><span id="catalogueCount" class="tag">Chargement…</span></div><div class="controls"><input id="search" placeholder="Rechercher un personnage ou un ID…"><select id="setFilter"><option value="">Toutes les extensions</option></select><select id="rarityFilter"><option value="">Toutes les raretés</option></select></div><p id="loadStatus" class="status">Chargement des données françaises…</p><div id="catalogueGrid" class="grid"></div></div></section>
@@ -99,37 +131,26 @@ function selectPack(index){
  if(!packChoices.length)return;
  selectedPackIndex=(index+packChoices.length)%packChoices.length;
  const stage=$('packStage');stage.replaceChildren();
- for(let offset=-2;offset<=2;offset++){
+ const spacing=Math.min(190,stage.clientWidth*.31)+10;
+ for(let offset=-1;offset<=1;offset++){
   const idx=(selectedPackIndex+offset+packChoices.length)%packChoices.length;
   const p=packChoices[idx],box=document.createElement('button');box.type='button';box.className='pack-card'+(offset===0?' selected':'');
-  const distance=Math.abs(offset),x=offset*118,scale=offset===0?1:offset===1||offset===-1?.78:.58;
-  box.style.transform='translateX('+x+'px) scale('+scale+') rotateY('+(offset*-24)+'deg)';
-  box.style.opacity=distance>1?'.38':distance===1?'.72':'1';box.style.zIndex=String(10-distance);
+  const scale=offset===0?1:.88,x=offset*spacing;
+  box.style.transform='translateX('+x+'px) scale('+scale+')';
+  box.style.opacity=offset===0?'1':'.92';box.style.zIndex=offset===0?'3':'2';
   box.setAttribute('aria-label',(p.title_parts?.label||'Booster')+' '+(p.title_parts?.title||''));
   const foil=document.createElement('div');foil.className='pack-foil';
-  const logo=document.createElement('div');logo.className='pack-logo';logo.textContent='ONE PIECE CARD GAME';
-  const num=document.createElement('div');num.className='pack-number';num.textContent=p.title_parts?.label||'BOOSTER';
-  const art=document.createElement('img');art.className='pack-art';art.alt='Illustration du booster';
-  const covers=packCoverUrls(p);
-  const sample=cards.find(card=>String(card.pack_id)===String(p.id));
-  art.referrerPolicy='no-referrer';
-  let coverIndex=0;
-  const tryPackCover=()=>{
-   if(coverIndex<covers.length){art.src=covers[coverIndex++];}
-   else if(sample){setCardImage(art,sample);}
-   else{art.style.visibility='hidden';}
-  };
-  art.onerror=tryPackCover;
-  if(covers.length)tryPackCover();
-  else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
-  const name=document.createElement('div');name.className='pack-name';name.textContent=p.title_parts?.title||p.raw_title;
-  const caption=document.createElement('div');caption.className='pack-selected';caption.textContent=offset===0?'BOOSTER SÉLECTIONNÉ':'';
-  foil.append(logo,num,art,name,caption);box.append(foil);
+  const art=document.createElement('img');art.className='pack-art';art.alt='Booster '+(p.title_parts?.label||'One Piece');
+  const covers=packCoverUrls(p),sample=cards.find(card=>String(card.pack_id)===String(p.id));art.referrerPolicy='no-referrer';let coverIndex=0;
+  const tryPackCover=()=>{if(coverIndex<covers.length)art.src=covers[coverIndex++];else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';};
+  art.onerror=tryPackCover;if(covers.length)tryPackCover();else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
+  const name=document.createElement('div');name.className='pack-name';name.textContent=p.title_parts?.label||p.raw_title||'BOOSTER';
+  foil.append(art,name);box.append(foil);
   box.onclick=()=>{if(offset!==0)selectPack(idx)};
   stage.append(box);
  }
- $('packCount').textContent=(selectedPackIndex+1)+' / '+packChoices.length+' extensions';
- $('packOpen').textContent='Ouvrir le booster · 100 🪙';
+ $('packCount').textContent='';
+ $('packOpen').textContent='OUVRIR · 100 🪙';
 }
 const OFFICIAL_PACK_COVERS={
  'OP-09':['https://en.onepiece-cardgame.com/products/boosters/op09/images/mv_don_lf.webp','https://en.onepiece-cardgame.com/products/boosters/op09/images/serif/tc/don.webp'],
