@@ -129,6 +129,12 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .home-screen .pack-card:focus .pack-foil,
 .home-screen .pack-card:focus-visible .pack-foil{transform:none!important}
 
+
+
+/* Désactiver le hover sur les sachets : le pointeur agit uniquement sur le carrousel parent. */
+.home-screen #packStage .pack-card{pointer-events:none!important}
+.home-screen #packStage .pack-card *{pointer-events:none!important}
+
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
