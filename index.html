@@ -922,7 +922,7 @@ function launchSoloBattle(){
  $('battleSetup').classList.add('hidden');$('battleArena').classList.remove('hidden');renderBattle();
 }
 function renderBattle(){
- const piece=(c,kind,index)=>'<button class="battle-piece" type="button" data-kind="'+kind+'" data-index="'+index+'" title="'+escapeBattle(c.name||c.id)+'"><img data-card-image="'+escapeBattle(c.id)+'" alt=""><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance</small></button>';
+ const piece=(c,kind,index)=>'<button class="battle-piece" type="button" data-kind="'+kind+'" data-index="'+index+'" '+(kind==='own'?'onclick="attackWithUnit('+index+')"':'')+' title="'+escapeBattle(c.name||c.id)+'"><img data-card-image="'+escapeBattle(c.id)+'" alt=""><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance · '+(kind==='own'?(battleUnitAttacked[index]?'déjà attaqué':'toucher pour attaquer'):'')+'</small></button>';
  const lane=(items,kind)=>Array.from({length:5},(_,i)=>'<div class="battle-slot" data-drop-zone="'+kind+'" data-slot="'+i+'">'+(items[i]?piece(items[i],kind,i):'<span class="slot-empty">＋<br>Zone libre</span>')+'</div>').join('');
  const leaderImg='<div class="battle-leader-zone"><div class="battle-leader-card"><img data-card-image="'+escapeBattle(battleLeader?.id||'')+'" alt=""><strong>'+escapeBattle(battleLeader?.name||'Leader')+'</strong></div><div><strong>☠ '+escapeBattle(battleLeader?.name||'Ton Leader')+'</strong><br><span>'+battleLife+' PV</span></div></div>';
  const enemyLeader='<div class="battle-leader-zone"><div class="battle-leader-card"><div style="font-size:40px;padding:20px 0">☠</div><strong>Leader adverse</strong></div><div><strong>Adversaire</strong><br><span>'+battleEnemyLife+' PV</span></div></div>';
@@ -944,8 +944,7 @@ function bindBattleBoardInteractions(){
   });
   el.addEventListener('click',()=>{if(!battleDragState)playBattleCard(Number(el.dataset.handIndex))});
  });
- document.addEventListener('pointermove',onBattleDragMove,{passive:false});
- document.addEventListener('pointerup',onBattleDragEnd);
+ if(!window._battleDragListeners){document.addEventListener('pointermove',onBattleDragMove,{passive:false});document.addEventListener('pointerup',onBattleDragEnd);window._battleDragListeners=true;}
  document.querySelectorAll('.battle-slot[data-drop-zone="own"]').forEach(slot=>{
   slot.addEventListener('pointerenter',()=>slot.classList.add('drop-ready'));
   slot.addEventListener('pointerleave',()=>slot.classList.remove('drop-ready'));
