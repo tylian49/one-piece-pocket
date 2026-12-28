@@ -408,6 +408,26 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
  .home-screen .pack-card{width:32%!important;height:92%!important}
 }
 
+
+/* Carrousel 3D des premières versions : cinq boosters en arc, images seules */
+.home-screen .pack-picker{background:radial-gradient(ellipse at center,#dcecff 0,#edf5fc 72%,#f6f9fc 100%)!important;border:0!important;box-shadow:none!important;border-radius:22px!important;overflow:hidden!important;padding:12px 0 14px!important;color:#17304b!important}
+.home-screen .pack-stage{height:clamp(280px,68vw,390px)!important;min-height:280px!important;position:relative!important;perspective:1000px!important;overflow:hidden!important}
+.home-screen .pack-card{
+ position:absolute!important;left:50%!important;top:3%!important;width:clamp(125px,25vw,190px)!important;
+ height:92%!important;margin-left:clamp(-95px,-12.5vw,-62px)!important;
+ padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+ color:inherit!important;cursor:pointer!important;transform-style:preserve-3d!important;
+ transition:transform .35s ease,opacity .35s ease,filter .35s ease!important;
+ box-shadow:none!important;filter:none!important;overflow:visible!important;
+}
+.home-screen .pack-foil{position:absolute!important;inset:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;transform:none!important}
+.home-screen .pack-foil:before,.home-screen .pack-foil:after{content:none!important;display:none!important}
+.home-screen .pack-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 10px 8px #172b4050)!important;transform:none!important;transition:none!important;animation:none!important;backface-visibility:hidden}
+.home-screen .pack-card.selected .pack-art{filter:drop-shadow(0 15px 12px #172b4060)!important}
+.home-screen .pack-name{display:none!important}
+.home-screen .pack-actions{margin-top:0!important}
+@media(max-width:520px){.home-screen .pack-stage{height:300px!important}.home-screen .pack-card{width:clamp(112px,28vw,145px)!important;height:90%!important;margin-left:clamp(-73px,-14vw,-56px)!important}}
+
 </style>
 </head>
 <body>
@@ -459,44 +479,25 @@ function selectPack(index){
  if(!packChoices.length)return;
  selectedPackIndex=(index+packChoices.length)%packChoices.length;
  const stage=$('packStage');stage.replaceChildren();
- for(let offset=-1;offset<=1;offset++){
+ for(let offset=-2;offset<=2;offset++){
   const idx=(selectedPackIndex+offset+packChoices.length)%packChoices.length;
   const p=packChoices[idx],box=document.createElement('button');box.type='button';box.className='pack-card'+(offset===0?' selected':'');
-  box.style.left=(50+offset*29)+'%';
-  box.style.transform='translateX(-50%) perspective(900px) rotateY('+(-offset*19)+'deg) scale('+(offset===0?1:.86)+')';
-  box.style.opacity=offset===0?'1':'.82';box.style.zIndex=offset===0?'3':'2';
+  const distance=Math.abs(offset),x=offset*118,scale=offset===0?1:distance===1?.78:.58;
+  box.style.transform='translateX('+x+'px) scale('+scale+') rotateY('+(offset*-24)+'deg)';
+  box.style.opacity=distance>1?'.38':distance===1?'.72':'1';box.style.zIndex=String(10-distance);
   box.setAttribute('aria-label',(p.title_parts?.label||'Booster')+' '+(p.title_parts?.title||''));
   const foil=document.createElement('div');foil.className='pack-foil';
   const art=document.createElement('img');art.className='pack-art';art.alt='Booster '+(p.title_parts?.label||'One Piece');
   const covers=packCoverUrls(p),sample=cards.find(card=>String(card.pack_id)===String(p.id));art.referrerPolicy='no-referrer';let coverIndex=0;
   const tryPackCover=()=>{if(coverIndex<covers.length)art.src=covers[coverIndex++];else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';};
   art.onerror=tryPackCover;if(covers.length)tryPackCover();else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
-  const name=document.createElement('div');name.className='pack-name';name.textContent=p.title_parts?.label||p.raw_title||'BOOSTER';
-  foil.append(art,name);box.append(foil);
-  box.onclick=()=>openBoosterPreview(String(p.id));
+  foil.append(art);box.append(foil);
+  box.onclick=()=>{if(offset!==0)selectPack(idx)};
   stage.append(box);
  }
- $('packCount').textContent='';
+ $('packCount').textContent=(selectedPackIndex+1)+' / '+packChoices.length;
  $('packOpen').textContent='OUVRIR · 100 🪙';
 }
-const OFFICIAL_PACK_COVERS={
- 'OP-09':['https://en.onepiece-cardgame.com/products/boosters/op09/images/mv_don_lf.webp','https://en.onepiece-cardgame.com/products/boosters/op09/images/serif/tc/don.webp'],
- 'OP-10':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op10/img_item01.webp'],
- 'OP-11':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op11/img_item01.webp'],
- 'OP-12':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op12/img_item01.webp'],
- 'OP-13':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op13/img_item01.webp'],
- 'OP14-EB04':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/op14-eb04/img_item01.webp'],
- 'OP15-EB04':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/03/13/pHM37mp7tOcGG81w/img_item04.webp'],
- 'OP-16':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/03/26/olc1E9Gg9WXeLP6V/img_item01.webp'],
- 'OP-17':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/07/10/UZto2ePj0hiv3KkV/img_item01.webp'],
- 'OP-18':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/18/rGCJ1ZUyi5qrA7zL/img_item01.webp'],
- 'EB-02':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/eb02/img_item01.webp'],
- 'EB-03':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/eb03/img_item01.webp'],
- 'EB-05':['https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/09/28/MoM8mqZvZfoZYePF/img_item01.webp'],
- 'PRB-01':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb01/img_item01.webp'],
- 'PRB-02':['https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb02/img_item01.webp','https://en.onepiece-cardgame.com/renewal/images/products/boosters/prb02/don_sp.webp']
-};
-function packCoverUrls(pack){const label=pack.title_parts?.label||'';return OFFICIAL_PACK_COVERS[label]||[]}
 function renderPacks(){
  const hiddenPackLabels=new Set(['OP-09','OP-10','OP-11','OP-12','OP-13','OP14-EB04','EB-02','EB-03','PRB-01','PRB-02']);
  packChoices=packs.filter(p=>p&&p.id&&p.raw_title&&/(BOOSTER|EXTRA BOOSTER|PREMIUM BOOSTER)/i.test(p.raw_title)&&!/PROMO/i.test(p.raw_title)&&!hiddenPackLabels.has(p.title_parts?.label))
