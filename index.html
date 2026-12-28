@@ -77,16 +77,16 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .modal.booster-screen .booster-preview.clean-opening{width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0;display:flex;align-items:flex-start;justify-content:flex-start;background:transparent;}
 .modal.booster-screen .tear-wrap{width:min(88vw,440px);height:min(68dvh,590px);margin:0 auto;position:relative;touch-action:none;cursor:grab;}
 .modal.booster-screen .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;filter:drop-shadow(0 20px 28px #0009);pointer-events:none;}
-/* Ouverture progressive au niveau du trait bleu du sachet : le haut se soulève, le bas reste visible. */
-.tear-top-flap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;clip-path:inset(0 0 78% 0);transform-origin:50% 22%;filter:drop-shadow(0 8px 8px #0009);z-index:3;}
-.clean-opening .tear-image{clip-path:inset(0 0 0 0);transition:clip-path .25s ease;}
-.clean-opening.tearing-top .tear-image{clip-path:inset(22% 0 0 0);animation:packBodySettle 1.25s cubic-bezier(.2,.7,.2,1) forwards;}
-.clean-opening.tearing-top .tear-top-flap{opacity:1;animation:topFoilOpen 1.25s cubic-bezier(.2,.7,.2,1) forwards;}
-.clean-opening:after{content:"";position:absolute;left:4%;right:4%;top:22%;height:3px;border-radius:50%;background:linear-gradient(90deg,transparent,#9eeaff,#fff,#9eeaff,transparent);opacity:0;filter:drop-shadow(0 0 8px #64dfff);pointer-events:none;z-index:4;}
-.clean-opening.tearing-top:after{animation:blueSeamGlow 1.25s ease-out forwards;}
-@keyframes topFoilOpen{0%{transform:perspective(900px) rotateX(0) translateY(0);opacity:1;filter:brightness(1)}18%{transform:perspective(900px) rotateX(-8deg) translateY(-4px);filter:brightness(1.55) drop-shadow(0 8px 12px #0009)}48%{transform:perspective(900px) rotateX(-48deg) translateY(-18px);opacity:1}100%{transform:perspective(900px) rotateX(-105deg) translateY(-95px);opacity:0}}
-@keyframes packBodySettle{0%{transform:translateY(0) scale(1);opacity:1}22%{transform:translateY(3px) scale(1.005);opacity:1}100%{transform:translateY(13px) scale(.985);opacity:1}}
-@keyframes blueSeamGlow{0%,12%{opacity:0;transform:scaleX(.25)}32%{opacity:1;transform:scaleX(1)}75%{opacity:.75}100%{opacity:0;transform:scaleX(1)}}
+/* Déchirure souple : bord irrégulier, languette qui se plie avant de se relever. */
+.tear-top-flap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;clip-path:polygon(0 0,100% 0,100% 19.5%,82% 21%,64% 19.5%,44% 22%,24% 19.5%,0 21%);transform-origin:50% 21%;filter:drop-shadow(0 5px 3px #0008);z-index:3;}
+.clean-opening .tear-image{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .25s ease;}
+.clean-opening.tearing-top .tear-image{clip-path:polygon(0 21%,24% 19.5%,44% 22%,64% 19.5%,82% 21%,100% 19.5%,100% 100%,0 100%);animation:packBodySettle 1.55s cubic-bezier(.2,.7,.2,1) forwards;}
+.clean-opening.tearing-top .tear-top-flap{opacity:1;animation:topFoilOpen 1.55s cubic-bezier(.2,.7,.2,1) forwards;}
+.clean-opening:after{content:"";position:absolute;left:2%;right:2%;top:20.5%;height:4px;border-radius:50%;background:linear-gradient(90deg,transparent,#9eeaff,#fff,#9eeaff,transparent);opacity:0;filter:drop-shadow(0 0 8px #64dfff);pointer-events:none;z-index:4;}
+.clean-opening.tearing-top:after{animation:blueSeamGlow 1.55s ease-out forwards;}
+@keyframes topFoilOpen{0%{transform:perspective(750px) rotateX(0) rotateZ(0) translateY(0) skewX(0);opacity:1;filter:brightness(1);clip-path:polygon(0 0,100% 0,100% 19.5%,82% 21%,64% 19.5%,44% 22%,24% 19.5%,0 21%)}18%{transform:perspective(750px) rotateX(-7deg) rotateZ(-1.5deg) translateY(-3px) skewX(-1deg);filter:brightness(1.3) drop-shadow(0 8px 8px #0009)}45%{transform:perspective(750px) rotateX(-34deg) rotateZ(2deg) translateY(-16px) skewX(2deg);opacity:1}72%{transform:perspective(750px) rotateX(-68deg) rotateZ(-2deg) translateY(-43px) skewX(-1deg);opacity:.95}100%{transform:perspective(750px) rotateX(-92deg) rotateZ(-4deg) translateY(-78px) skewX(-2deg);opacity:0}}
+@keyframes packBodySettle{0%{transform:translateY(0) scale(1);opacity:1}20%{transform:translateY(2px) scale(1.004);opacity:1}55%{transform:translateY(5px) scale(.998);opacity:1}100%{transform:translateY(9px) scale(.99);opacity:1}}
+@keyframes blueSeamGlow{0%,10%{opacity:0;transform:scaleX(.2)}30%{opacity:1;transform:scaleX(1)}65%{opacity:.55}100%{opacity:0;transform:scaleX(1)}}
 
 
 
@@ -773,7 +773,8 @@ function openBoosterPreview(packId){
  const preview=document.createElement('div');preview.className='booster-preview clean-opening';
  const wrap=document.createElement('div');wrap.className='tear-wrap';
  const image=document.createElement('img');image.className='tear-image';image.alt='Booster '+label;image.draggable=false;
- const urls=packCoverUrls(pack);let index=0;
+ const customOP18='https://raw.githubusercontent.com/tylian49/one-piece-pocket/main/78953983-21F4-4FD4-827D-43844F4C204D.png';
+ const urls=label.toUpperCase()==='OP-18'?[customOP18,...packCoverUrls(pack)]:packCoverUrls(pack);let index=0;
  image.referrerPolicy='no-referrer';
  image.onerror=()=>{index++;if(index<urls.length)image.src=urls[index];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';};
  if(urls.length)image.src=urls[0];else if(sample)setCardImage(image,sample);else image.style.visibility='hidden';
