@@ -78,9 +78,11 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .modal.booster-screen .tear-wrap{width:min(88vw,440px);height:min(68dvh,590px);margin:0 auto;position:relative;touch-action:none;cursor:grab;}
 .modal.booster-screen .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;filter:drop-shadow(0 20px 28px #0009);pointer-events:none;}
 /* Déchirure souple : bord irrégulier, languette qui se plie avant de se relever. */
-.tear-cut-line{position:absolute;left:0;top:13.8%;width:0;height:9px;z-index:5;pointer-events:none;opacity:0;border-radius:999px;background:linear-gradient(180deg,#ffffff 0%,#dffaff 22%,#39dfff 52%,#0799ff 78%,#ffffff 100%);box-shadow:0 0 5px 2px #baf5ff,0 0 14px 5px #40dfff,0 0 28px 8px #159dff;filter:brightness(1.35)}
+.tear-cut-line{position:absolute;left:8%;right:auto;top:13.8%;width:0;height:9px;z-index:5;pointer-events:none;opacity:0;border-radius:999px;background:linear-gradient(180deg,#ffffff 0%,#dffaff 22%,#39dfff 52%,#0799ff 78%,#ffffff 100%);box-shadow:0 0 5px 2px #baf5ff,0 0 14px 5px #40dfff,0 0 28px 8px #159dff;filter:brightness(1.35)}
 .tear-wrap.cutting{cursor:grabbing}
 .tear-wrap.cutting .tear-image{filter:brightness(1.08) drop-shadow(0 20px 28px #0009)}
+.tear-left-curl{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;clip-path:polygon(0 0,13% 0,13% 14.5%,0 14.3%);transform-origin:5% 14.2%;z-index:4;filter:drop-shadow(0 3px 4px #000b);}
+.clean-opening.curling-left.tearing-top .tear-left-curl{animation:leftTipCurl 1.15s cubic-bezier(.2,.8,.2,1) .18s forwards;}
 .tear-top-flap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;clip-path:polygon(0 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,24% 13.9%,0 14.3%);transform-origin:100% 14.2%;filter:drop-shadow(0 5px 3px #0008);z-index:3;}
 .clean-opening .tear-image{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .25s ease;}
 .clean-opening.tearing-top .tear-image{clip-path:polygon(0 14.3%,24% 13.9%,44% 14.6%,64% 13.9%,80% 14.5%,100% 13.7%,100% 100%,0 100%);animation:packBodySettle 1.55s cubic-bezier(.2,.7,.2,1) forwards;}
@@ -88,6 +90,7 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .clean-opening:after{content:"";position:absolute;left:1%;right:1%;top:13.8%;height:9px;border-radius:50%;background:linear-gradient(180deg,#fff,#dffaff 25%,#32dfff 55%,#078fff 80%,#fff);opacity:0;filter:drop-shadow(0 0 7px #baf5ff) drop-shadow(0 0 16px #27cfff);pointer-events:none;z-index:4;}
 .clean-opening.tearing-top:after{animation:blueSeamGlow 1.55s ease-out forwards;}
 @keyframes topFoilOpen{0%{clip-path:polygon(0 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,24% 13.9%,0 14.3%);transform:perspective(900px) rotateY(0deg) rotateX(-3deg) rotateZ(0deg) translateY(0) scaleY(1);opacity:1;filter:brightness(1.12) drop-shadow(0 5px 5px #0009)}35%{clip-path:polygon(35% 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,35% 14.2%);transform:perspective(900px) rotateY(-7deg) rotateX(-8deg) rotateZ(1deg) translateY(-5px) scaleY(.98);filter:brightness(1.2) drop-shadow(0 10px 10px #0009)}70%{clip-path:polygon(70% 0,100% 0,100% 13.7%,80% 14.5%,70% 14.2%);transform:perspective(900px) rotateY(-15deg) rotateX(-13deg) rotateZ(-1deg) translateY(-12px) scaleY(.95);opacity:.9}100%{clip-path:polygon(100% 0,100% 0,100% 13.7%,100% 14.2%);transform:perspective(900px) rotateY(-25deg) rotateX(-18deg) rotateZ(-2deg) translateY(-20px) scaleY(.92);opacity:0}}
+@keyframes leftTipCurl{0%{opacity:0;transform:perspective(700px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) scaleX(1)}25%{opacity:1;transform:perspective(700px) rotateY(-28deg) rotateX(-18deg) rotateZ(-5deg) scaleX(.82);filter:drop-shadow(0 5px 5px #000b)}60%{opacity:1;transform:perspective(700px) rotateY(-112deg) rotateX(-26deg) rotateZ(-13deg) scaleX(.48);filter:drop-shadow(0 7px 7px #000b)}100%{opacity:1;transform:perspective(700px) rotateY(-158deg) rotateX(-18deg) rotateZ(-18deg) scaleX(.34);filter:drop-shadow(0 8px 8px #000c)}}
 @keyframes packBodySettle{0%{transform:translateY(0) scale(1);opacity:1}20%{transform:translateY(2px) scale(1.004);opacity:1}55%{transform:translateY(5px) scale(.998);opacity:1}100%{transform:translateY(9px) scale(.99);opacity:1}}
 @keyframes blueSeamGlow{0%,10%{opacity:0;transform:scaleX(.2)}30%{opacity:1;transform:scaleX(1)}65%{opacity:.55}100%{opacity:0;transform:scaleX(1)}}
 
@@ -784,12 +787,14 @@ function openBoosterPreview(packId){
  const topFlap=document.createElement('img');topFlap.className='tear-top-flap';topFlap.alt='';topFlap.draggable=false;
  topFlap.src=image.src;
  image.addEventListener('load',()=>{topFlap.src=image.currentSrc||image.src;});
- const cutLine=document.createElement('div');cutLine.className='tear-cut-line';wrap.append(image,topFlap,cutLine);
+ const leftCurl=document.createElement('img');leftCurl.className='tear-left-curl';leftCurl.alt='';leftCurl.draggable=false;leftCurl.src=image.src;image.addEventListener('load',()=>{leftCurl.src=image.currentSrc||image.src;});
+ const cutLine=document.createElement('div');cutLine.className='tear-cut-line';wrap.append(image,topFlap,leftCurl,cutLine);
  let startX=null,startY=null,dragging=false,done=false,tearProgress=0;
  const finishTear=async()=>{
   if(done)return;done=true;
   topFlap.src=image.currentSrc||image.src;
   preview.classList.add('tearing-top');
+  preview.classList.add('curling-left');
   const caption=document.createElement('p');caption.className='tear-caption';caption.textContent='Le sachet se déchire…';preview.append(caption);
   wrap.style.pointerEvents='none';
   await new Promise(resolve=>setTimeout(resolve,1550));
@@ -799,26 +804,27 @@ function openBoosterPreview(packId){
  wrap.addEventListener('pointerdown',e=>{
   if(done)return;
   const rect=wrap.getBoundingClientRect(),localY=e.clientY-rect.top,localX=e.clientX-rect.left;
-  /* Départ sur la soudure bleue, près du bord gauche : le déchirement avance vers la droite. */
-  if(Math.abs(localY/rect.height-.142)>.025||localX/rect.width>.28)return;
+  /* La découpe suit la soudure, de son extrémité gauche à son extrémité droite. */
+  if(Math.abs(localY/rect.height-.142)>.025||localX/rect.width<.06||localX/rect.width>.22)return;
   startX=e.clientX;startY=e.clientY;dragging=true;tearProgress=0;
   wrap.classList.add('cutting');
-  cutLine.style.width='0%';
-  cutLine.style.opacity='1';
+  cutLine.style.left='8%';cutLine.style.width='0%';cutLine.style.opacity='1';
   topFlap.style.opacity='1';
   topFlap.style.clipPath='polygon(0 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,24% 13.9%,0 14.3%)';
-  topFlap.style.transformOrigin='0% 14.2%';
+  topFlap.style.transformOrigin='8% 14.2%';
   try{wrap.setPointerCapture(e.pointerId)}catch{}
  });
  wrap.addEventListener('pointermove',e=>{
   if(!dragging||done)return;
   const rect=wrap.getBoundingClientRect();
-  tearProgress=Math.max(0,Math.min(1,(e.clientX-startX)/(rect.width*.72)));
-  const front=100*tearProgress;
+  tearProgress=Math.max(0,Math.min(1,(e.clientX-startX)/(rect.width*.78)));
+  const front=8+84*tearProgress;
   const smooth=tearProgress*tearProgress*(3-2*tearProgress);
-  cutLine.style.width=(front)+'%';
-  topFlap.style.clipPath='polygon('+front+'% 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,24% 13.9%,0 14.3%,'+front+'% 14.2%)';
-  topFlap.style.transform='perspective(900px) rotateY('+(-smooth*9)+'deg) rotateX('+(-smooth*8)+'deg) rotateZ('+(smooth*1.2)+'deg) translateY('+(-smooth*7)+'px) scaleY('+(1-smooth*.018)+')';
+  cutLine.style.left='8%';cutLine.style.width=(84*tearProgress)+'%';
+  /* Le bord plié reste exactement sous le doigt : le pli avance avec la déchirure. */
+  topFlap.style.clipPath='polygon('+front+'% 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,24% 13.9%,8% 14.3%,'+front+'% 14.2%)';
+  topFlap.style.transformOrigin=front+'% 14.2%';
+  topFlap.style.transform='perspective(900px) rotateY('+(-smooth*13)+'deg) rotateX('+(-smooth*7)+'deg) rotateZ('+(smooth*1.5)+'deg) translateY('+(-smooth*8)+'px) scaleY('+(1-smooth*.02)+')';
   topFlap.style.filter='brightness('+(1+smooth*.16)+') drop-shadow(0 '+(4+smooth*10)+'px '+(4+smooth*10)+'px #0009)';
   if(tearProgress>.04)wrap.classList.add('cutting');
  });
