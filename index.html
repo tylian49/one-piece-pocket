@@ -159,6 +159,41 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .home-screen #packStage .pack-card .pack-foil{overflow:visible!important}
 .home-screen #packStage .pack-card .pack-art{position:absolute!important;inset:0!important}
 
+
+/* Plateau interactif tactile */
+body.solo-battle #battleArena{max-width:1180px;margin:0 auto;color:#f4f8fc}
+body.solo-battle .battle-banner{background:linear-gradient(110deg,#0d3554,#17567a);color:#fff;border:1px solid #47728e}
+body.solo-battle .battle-panel{background:#102b43;border:1px solid #34546c;color:#f4f8fc}
+body.solo-battle .battle-stat{background:#1d4663;color:#fff}
+.battle-table{position:relative;display:grid;gap:12px;padding:14px;border:3px solid #b98b3e;border-radius:22px;background:linear-gradient(145deg,rgba(6,23,39,.88),rgba(12,48,70,.86)),url('https://raw.githubusercontent.com/tylian49/one-piece-pocket/main/6643CEE9-557A-452A-ACCD-D050F5D27927.png') center/cover;box-shadow:inset 0 0 0 2px #f4d28a55,0 16px 35px #0006}
+.battle-row-title{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.battle-lane{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-height:130px;padding:10px;border:1px dashed #d9e8f277;border-radius:14px;background:#061b2b88}
+.battle-lane.own{border-color:#e4bd67aa;background:#152f3dcc}
+.battle-slot{min-width:0;min-height:108px;border:1px dashed #d5e4ef55;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;color:#d4e4ef;font-size:11px;text-align:center}
+.battle-slot.drop-ready{background:#e2b85b33;border:2px dashed #f3cb70;box-shadow:0 0 0 3px #f3cb7022}
+.battle-slot .slot-empty{opacity:.55;padding:5px}
+.battle-piece{width:100%;height:100%;min-height:108px;border:1px solid #e6c77e;border-radius:9px;background:#102b43;color:white;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:grab;overflow:hidden}
+.battle-piece img{width:100%;height:78px;object-fit:contain;pointer-events:none}
+.battle-piece strong{font-size:10px;line-height:1.15;max-width:100%;overflow:hidden}
+.battle-piece small{font-size:9px;color:#f2d48f}
+.battle-leader-zone{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;padding:6px}
+.battle-leader-card{width:92px;min-height:116px;border:2px solid #e7c779;border-radius:10px;background:#102b43;padding:4px;text-align:center}
+.battle-leader-card img{width:100%;height:88px;object-fit:contain}
+.battle-leader-card strong{display:block;font-size:10px}
+.battle-middle{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;color:#fff}
+.don-token{border:2px solid #e4c16f;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;background:linear-gradient(145deg,#f6df9e,#b87925);color:#39270b;font-size:10px;font-weight:1000;box-shadow:0 3px 8px #0005}
+.battle-hand{display:flex;gap:10px;overflow-x:auto;padding:12px 4px 16px;scroll-snap-type:x mandatory}
+.battle-hand-card{flex:0 0 112px;min-height:164px;scroll-snap-align:center;border:2px solid #d5b66d;border-radius:12px;background:linear-gradient(150deg,#173b58,#091e31);color:#fff;padding:5px;display:flex;flex-direction:column;gap:4px;align-items:center;touch-action:none;user-select:none;cursor:grab;box-shadow:0 6px 12px #0005}
+.battle-hand-card img{width:100%;height:112px;object-fit:contain;pointer-events:none}
+.battle-hand-card strong{font-size:10px;line-height:1.15}
+.battle-hand-card small{font-size:10px;color:#f5d58b}
+.battle-hand-card.is-dragging{opacity:.35;transform:scale(.96)}
+.battle-drag-ghost{position:fixed;z-index:99999;pointer-events:none;width:108px;transform:translate(-50%,-55%) rotate(3deg) scale(1.05);filter:drop-shadow(0 12px 12px #0009)}
+.battle-drag-ghost img{width:100%;height:145px;object-fit:contain;border:2px solid #f0cd78;border-radius:10px;background:#102b43}
+.battle-hint{font-size:12px;color:#c4d6e5;text-align:center;margin:2px 0 8px}
+.battle-card-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:650px){.battle-table{padding:8px;gap:8px}.battle-lane{gap:4px;padding:5px;min-height:104px}.battle-slot{min-height:92px}.battle-piece{min-height:92px;padding:2px}.battle-piece img{height:60px}.battle-leader-card{width:74px;min-height:100px}.battle-leader-card img{height:72px}.battle-hand-card{flex-basis:100px;min-height:148px}.battle-hand-card img{height:96px}.battle-drag-ghost{width:96px}}
+
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
@@ -887,14 +922,53 @@ function launchSoloBattle(){
  $('battleSetup').classList.add('hidden');$('battleArena').classList.remove('hidden');renderBattle();
 }
 function renderBattle(){
- const enemy='<div class="battle-side"><h3>☠ Adversaire · Vie '+battleEnemyLife+'</h3><div class="battle-units">'+battleEnemyBoard.map(c=>'<div class="battle-unit"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance</small></div>').join('')+'</div></div>';
- const own='<div class="battle-side"><h3>🏴‍☠️ '+escapeBattle(battleLeader?.name||'Ton Leader')+' · Vie '+battleLife+'</h3><div class="battle-units">'+battleBoard.map((c,i)=>'<button class="battle-unit" '+(battleUnitAttacked[i]?'disabled':'')+' onclick="attackWithUnit('+i+')"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance · '+(battleUnitAttacked[i]?'attaqué':'attaquer')+'</small></button>').join('')+'</div></div>';
- $('battleArena').innerHTML='<div class="battle-banner"><h2>⚔ Combat en cours</h2><p>Tour '+battleTurn+' · '+(battleTurn%2?'À toi de jouer':'Tour adverse')+'</p></div><div class="battle-panel battle-row"><span class="battle-stat">DON!! disponibles : '+battleDon+'</span><span class="battle-stat">Main : '+battleHand.length+'</span><span class="battle-stat">Deck : '+battleDeck.length+'</span><button class="battle-action" onclick="exitBattle()">Quitter</button></div><div class="battle-board">'+enemy+own+'</div><div class="battle-panel"><h3>Ta main</h3><div class="battle-hand">'+battleHand.map((c,i)=>'<button class="battle-mini" onclick="playBattleCard('+i+')"><strong>'+escapeBattle(c.name||c.id)+'</strong><small>Coût '+battleCost(c)+' · '+battlePower(c)+' puissance</small></button>').join('')+'</div></div><div class="battle-panel battle-row"><button class="battle-action primary" onclick="attackWithLeader()">Attaquer avec le Leader</button><button class="battle-action" onclick="endBattleTurn()">Terminer le tour</button></div><div class="battle-log">'+battleLog.map(escapeBattle).join('<br>')+'</div>';
+ const piece=(c,kind,index)=>'<button class="battle-piece" type="button" data-kind="'+kind+'" data-index="'+index+'" title="'+escapeBattle(c.name||c.id)+'"><img data-card-image="'+escapeBattle(c.id)+'" alt=""><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance</small></button>';
+ const lane=(items,kind)=>Array.from({length:5},(_,i)=>'<div class="battle-slot" data-drop-zone="'+kind+'" data-slot="'+i+'">'+(items[i]?piece(items[i],kind,i):'<span class="slot-empty">＋<br>Zone libre</span>')+'</div>').join('');
+ const leaderImg='<div class="battle-leader-zone"><div class="battle-leader-card"><img data-card-image="'+escapeBattle(battleLeader?.id||'')+'" alt=""><strong>'+escapeBattle(battleLeader?.name||'Leader')+'</strong></div><div><strong>☠ '+escapeBattle(battleLeader?.name||'Ton Leader')+'</strong><br><span>'+battleLife+' PV</span></div></div>';
+ const enemyLeader='<div class="battle-leader-zone"><div class="battle-leader-card"><div style="font-size:40px;padding:20px 0">☠</div><strong>Leader adverse</strong></div><div><strong>Adversaire</strong><br><span>'+battleEnemyLife+' PV</span></div></div>';
+ $('battleArena').innerHTML='<div class="battle-banner"><h2>⚔ Arène des pirates</h2><p>Tour '+battleTurn+' · '+(battleTurn%2?'À toi de jouer':'Tour adverse')+'</p></div><div class="battle-panel battle-row"><span class="battle-stat">DON!! : '+battleDon+'</span><span class="battle-stat">Main : '+battleHand.length+'</span><span class="battle-stat">Deck : '+battleDeck.length+'</span><button class="battle-action" onclick="exitBattle()">Quitter</button></div><div class="battle-table"><div class="battle-row-title"><span>Zone adverse</span><span>'+battleEnemyLife+' PV</span></div>'+enemyLeader+'<div class="battle-lane" data-drop-zone="enemy">'+lane(battleEnemyBoard,'enemy')+'</div><div class="battle-middle"><span>DON!!</span>'+Array.from({length:Math.min(10,battleDon)},()=>'<span class="don-token">DON</span>').join('')+'</div><div class="battle-row-title"><span>Ton équipage</span><span>'+battleLife+' PV</span></div><div class="battle-lane own" data-drop-zone="own">'+lane(battleBoard,'own')+'</div>'+leaderImg+'</div><div class="battle-panel"><h3>Ta main — glisse une carte sur ton terrain</h3><p class="battle-hint">Sur téléphone : maintiens une carte, déplace-la vers une case libre, puis relâche. Tu peux aussi toucher une carte pour la jouer.</p><div class="battle-hand">'+battleHand.map((c,i)=>'<button type="button" class="battle-hand-card" data-hand-index="'+i+'"><img data-card-image="'+escapeBattle(c.id)+'" alt=""><strong>'+escapeBattle(c.name||c.id)+'</strong><small>Coût '+battleCost(c)+' · '+battlePower(c)+'</small></button>').join('')+'</div><div class="battle-card-actions"><button class="battle-action primary" onclick="attackWithLeader()">Attaquer avec le Leader</button><button class="battle-action" onclick="endBattleTurn()">Terminer le tour</button></div></div><div class="battle-log">'+battleLog.map(escapeBattle).join('<br>')+'</div>';
+ document.querySelectorAll('#battleArena img[data-card-image]').forEach(img=>{const c=cards.find(x=>String(x.id)===img.dataset.cardImage);if(c)setCardImage(img,c)});
+ bindBattleBoardInteractions();
 }
 function escapeBattle(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function playBattleCard(i){
+let battleDragState=null;
+function bindBattleBoardInteractions(){
+ document.querySelectorAll('.battle-hand-card').forEach(el=>{
+  el.addEventListener('pointerdown',e=>{
+   if(battleTurn%2===0||battleBusy)return;
+   const i=Number(el.dataset.handIndex),c=battleHand[i];if(!c)return;
+   battleDragState={index:i,pointerId:e.pointerId,source:el,moved:false};
+   const ghost=document.createElement('div');ghost.className='battle-drag-ghost';
+   const img=document.createElement('img');img.alt='';setCardImage(img,c);ghost.append(img);document.body.append(ghost);
+   battleDragState.ghost=ghost;moveBattleGhost(e.clientX,e.clientY);el.classList.add('is-dragging');
+  });
+  el.addEventListener('click',()=>{if(!battleDragState)playBattleCard(Number(el.dataset.handIndex))});
+ });
+ document.addEventListener('pointermove',onBattleDragMove,{passive:false});
+ document.addEventListener('pointerup',onBattleDragEnd);
+ document.querySelectorAll('.battle-slot[data-drop-zone="own"]').forEach(slot=>{
+  slot.addEventListener('pointerenter',()=>slot.classList.add('drop-ready'));
+  slot.addEventListener('pointerleave',()=>slot.classList.remove('drop-ready'));
+ });
+}
+function moveBattleGhost(x,y){if(!battleDragState?.ghost)return;battleDragState.ghost.style.left=x+'px';battleDragState.ghost.style.top=y+'px'}
+function onBattleDragMove(e){
+ if(!battleDragState||e.pointerId!==battleDragState.pointerId)return;
+ battleDragState.moved=true;moveBattleGhost(e.clientX,e.clientY);e.preventDefault();
+ document.querySelectorAll('.battle-slot.drop-ready').forEach(x=>x.classList.remove('drop-ready'));
+ const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.battle-slot[data-drop-zone="own"]');
+ if(target)target.classList.add('drop-ready');
+}
+function onBattleDragEnd(e){
+ if(!battleDragState||e.pointerId!==battleDragState.pointerId)return;
+ const state=battleDragState;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.battle-slot[data-drop-zone="own"]');
+ state.ghost?.remove();state.source?.classList.remove('is-dragging');document.querySelectorAll('.battle-slot.drop-ready').forEach(x=>x.classList.remove('drop-ready'));battleDragState=null;
+ if(target&&state.moved){const slot=Number(target.dataset.slot);playBattleCard(state.index,slot)}
+}
+function playBattleCard(i,slot=null){
  if(battleTurn%2===0||battleBusy)return;const c=battleHand[i];if(!c)return;const cost=battleCost(c);if(cost>battleDon){battleLogAdd('Pas assez de DON!! pour jouer cette carte.');renderBattle();return}
- battleDon-=cost;battleHand.splice(i,1);battleBoard.push(c);battleLogAdd((c.name||c.id)+' rejoint ton équipage.');renderBattle();
+ if(battleBoard.length>=5){battleLogAdd('Ton terrain contient déjà 5 personnages.');renderBattle();return}
+ battleDon-=cost;battleHand.splice(i,1);if(slot!==null&&slot>=0&&slot<5&&!battleBoard[slot])battleBoard[slot]=c;else battleBoard.push(c);battleLogAdd((c.name||c.id)+' rejoint ton équipage.');renderBattle();
 }
 function attackWithLeader(){if(battleTurn%2===0||battleBusy||battleLeaderAttacked)return;battleLeaderAttacked=true;battleEnemyLife=Math.max(0,battleEnemyLife-1);battleLogAdd('Ton Leader attaque : 1 point de Vie adverse retiré.');checkBattleEnd();renderBattle()}
 function attackWithUnit(i){if(battleTurn%2===0||battleBusy||battleUnitAttacked[i])return;const c=battleBoard[i];if(!c)return;battleUnitAttacked[i]=true;battleEnemyLife=Math.max(0,battleEnemyLife-1);battleLogAdd((c.name||c.id)+' attaque : 1 Vie adverse retirée.');checkBattleEnd();renderBattle()}
