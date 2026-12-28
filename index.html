@@ -78,16 +78,16 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
 .modal.booster-screen .tear-wrap{width:min(88vw,440px);height:min(68dvh,590px);margin:0 auto;position:relative;touch-action:none;cursor:grab;}
 .modal.booster-screen .tear-image{width:100%;height:100%;object-fit:contain;display:block;margin:0;filter:drop-shadow(0 20px 28px #0009);pointer-events:none;}
 /* Déchirure souple : bord irrégulier, languette qui se plie avant de se relever. */
-.tear-cut-line{position:absolute;left:0;top:21%;width:0;height:3px;z-index:5;pointer-events:none;border-radius:0 100% 100% 0;background:linear-gradient(90deg,#8deaff,#fff,#8deaff);box-shadow:0 0 8px #69dfff,0 0 18px #69dfff;transition:width .04s linear;opacity:.95}
+.tear-cut-line{position:absolute;left:0;top:14.2%;width:0;height:3px;z-index:5;pointer-events:none;opacity:0}
 .tear-wrap.cutting{cursor:grabbing}
 .tear-wrap.cutting .tear-image{filter:brightness(1.08) drop-shadow(0 20px 28px #0009)}
-.tear-top-flap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;clip-path:polygon(0 0,100% 0,100% 19.5%,82% 21%,64% 19.5%,44% 22%,24% 19.5%,0 21%);transform-origin:0% 21%;filter:drop-shadow(0 5px 3px #0008);z-index:3;}
+.tear-top-flap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;opacity:0;clip-path:polygon(0 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,24% 13.9%,0 14.3%);transform-origin:100% 14.2%;filter:drop-shadow(0 5px 3px #0008);z-index:3;}
 .clean-opening .tear-image{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .25s ease;}
-.clean-opening.tearing-top .tear-image{clip-path:polygon(0 21%,24% 19.5%,44% 22%,64% 19.5%,82% 21%,100% 19.5%,100% 100%,0 100%);animation:packBodySettle 1.55s cubic-bezier(.2,.7,.2,1) forwards;}
+.clean-opening.tearing-top .tear-image{clip-path:polygon(0 14.3%,24% 13.9%,44% 14.6%,64% 13.9%,80% 14.5%,100% 13.7%,100% 100%,0 100%);animation:packBodySettle 1.55s cubic-bezier(.2,.7,.2,1) forwards;}
 .clean-opening.tearing-top .tear-top-flap{opacity:1;animation:topFoilOpen 1.55s cubic-bezier(.2,.7,.2,1) forwards;}
-.clean-opening:after{content:"";position:absolute;left:2%;right:2%;top:20.5%;height:4px;border-radius:50%;background:linear-gradient(90deg,transparent,#9eeaff,#fff,#9eeaff,transparent);opacity:0;filter:drop-shadow(0 0 8px #64dfff);pointer-events:none;z-index:4;}
+.clean-opening:after{content:"";position:absolute;left:2%;right:2%;top:14.2%;height:4px;border-radius:50%;background:linear-gradient(90deg,transparent,#9eeaff,#fff,#9eeaff,transparent);opacity:0;filter:drop-shadow(0 0 8px #64dfff);pointer-events:none;z-index:4;}
 .clean-opening.tearing-top:after{animation:blueSeamGlow 1.55s ease-out forwards;}
-@keyframes topFoilOpen{0%{transform:perspective(850px) rotateY(var(--fold-angle,0deg)) rotateX(-7deg) rotateZ(0) translateY(0) skewX(0);opacity:1;filter:brightness(1);clip-path:polygon(0 0,100% 0,100% 19.5%,82% 21%,64% 19.5%,44% 22%,24% 19.5%,0 21%)}18%{transform:perspective(750px) rotateX(-7deg) rotateY(-5deg) rotateZ(-1.5deg) translateY(-3px) skewX(-1deg);filter:brightness(1.3) drop-shadow(0 8px 8px #0009)}45%{transform:perspective(750px) rotateX(-34deg) rotateY(-12deg) rotateZ(2deg) translateY(-16px) skewX(2deg);opacity:1}72%{transform:perspective(750px) rotateX(-68deg) rotateY(-24deg) rotateZ(-2deg) translateY(-43px) skewX(-1deg);opacity:.95}100%{transform:perspective(850px) rotateY(-112deg) rotateX(-18deg) rotateZ(-4deg) translateY(-22px) skewX(-2deg);opacity:0}}
+@keyframes topFoilOpen{0%{transform:perspective(900px) rotateX(-17deg) rotateZ(1.8deg) translateY(-12px) scaleY(.975);opacity:1;filter:brightness(1.1) drop-shadow(0 8px 8px #0009)}22%{transform:perspective(900px) rotateX(-27deg) rotateZ(2.5deg) translateY(-18px) scaleY(.96);filter:brightness(1.16) drop-shadow(0 12px 12px #0009)}58%{transform:perspective(900px) rotateX(-52deg) rotateZ(-1deg) translateY(-35px) scaleY(.93);opacity:.92}100%{transform:perspective(900px) rotateX(-76deg) rotateZ(-3deg) translateY(-58px) scaleY(.9);opacity:0}}
 @keyframes packBodySettle{0%{transform:translateY(0) scale(1);opacity:1}20%{transform:translateY(2px) scale(1.004);opacity:1}55%{transform:translateY(5px) scale(.998);opacity:1}100%{transform:translateY(9px) scale(.99);opacity:1}}
 @keyframes blueSeamGlow{0%,10%{opacity:0;transform:scaleX(.2)}30%{opacity:1;transform:scaleX(1)}65%{opacity:.55}100%{opacity:0;transform:scaleX(1)}}
 
@@ -798,35 +798,35 @@ function openBoosterPreview(packId){
  };
  wrap.addEventListener('pointerdown',e=>{
   if(done)return;
-  const rect=wrap.getBoundingClientRect(),localY=e.clientY-rect.top;
-  /* Zone tactile très fine, exactement sur la soudure du haut du booster (environ 21%). */
-  if(Math.abs(localY/rect.height-.21)>.018)return;
+  const rect=wrap.getBoundingClientRect(),localY=e.clientY-rect.top,localX=e.clientX-rect.left;
+  /* La vraie soudure bleue est à environ 14,2% de la hauteur ; départ à droite. */
+  if(Math.abs(localY/rect.height-.142)>.025||localX/rect.width<.72)return;
   startX=e.clientX;startY=e.clientY;dragging=true;tearProgress=0;
   wrap.classList.add('cutting');
   cutLine.style.width='0%';
   topFlap.style.opacity='1';
-  topFlap.style.setProperty('--fold-angle','0deg');
+  topFlap.style.clipPath='polygon(72% 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,24% 13.9%,0 14.3%,0 0)';
+  topFlap.style.transformOrigin='100% 14.2%';
   try{wrap.setPointerCapture(e.pointerId)}catch{}
  });
  wrap.addEventListener('pointermove',e=>{
   if(!dragging||done)return;
-  const rect=wrap.getBoundingClientRect(),dx=Math.max(0,e.clientX-startX);
-  tearProgress=Math.min(1,dx/(rect.width*.92));
-  cutLine.style.width=(tearProgress*100)+'%';
-  cutLine.style.left='0';
-  /* Le pli se forme au fur et à mesure, en partant du bord gauche vers la droite. */
-  topFlap.style.setProperty('--fold-angle',(-tearProgress*42)+'deg');
-  topFlap.style.transform='perspective(850px) rotateY('+(-tearProgress*42)+'deg) rotateX('+(-tearProgress*7)+'deg)';
-  topFlap.style.filter='brightness('+(1+tearProgress*.22)+') drop-shadow(0 5px 5px #0009)';
-  if(tearProgress>.08)wrap.classList.add('cutting');
+  const rect=wrap.getBoundingClientRect();
+  tearProgress=Math.max(0,Math.min(1,(startX-e.clientX)/(rect.width*.72)));
+  const front=100*(1-tearProgress);
+  const smooth=tearProgress*tearProgress*(3-2*tearProgress);
+  topFlap.style.clipPath='polygon('+front+'% 0,100% 0,100% 13.7%,80% 14.5%,64% 13.9%,44% 14.6%,24% 13.9%,0 14.3%,'+front+'% 14.2%)';
+  topFlap.style.transform='perspective(900px) rotateX('+(-smooth*17)+'deg) rotateZ('+(smooth*1.8)+'deg) translateY('+(-smooth*12)+'px) scaleY('+(1-smooth*.025)+')';
+  topFlap.style.filter='brightness('+(1+smooth*.10)+') drop-shadow(0 '+(3+smooth*9)+'px '+(3+smooth*9)+'px #0009)';
+  if(tearProgress>.04)wrap.classList.add('cutting');
  });
  wrap.addEventListener('pointerup',()=>{
   if(!dragging||done)return;
   dragging=false;startX=null;startY=null;wrap.classList.remove('cutting');
   if(tearProgress>=.72)finishTear();
-  else{cutLine.style.width='0%';tearProgress=0;topFlap.style.opacity='0';topFlap.style.transform='';}
+  else{cutLine.style.width='0%';tearProgress=0;topFlap.style.opacity='0';topFlap.style.transform='';topFlap.style.clipPath='';}
  });
- wrap.addEventListener('pointercancel',()=>{dragging=false;startX=null;startY=null;wrap.classList.remove('cutting');cutLine.style.width='0%';topFlap.style.opacity='0';topFlap.style.transform='';});
+ wrap.addEventListener('pointercancel',()=>{dragging=false;startX=null;startY=null;wrap.classList.remove('cutting');cutLine.style.width='0%';topFlap.style.opacity='0';topFlap.style.transform='';topFlap.style.clipPath='';});
  preview.append(wrap);
  $('modalContent').append(preview);
  $('modal').classList.add('booster-screen');
