@@ -369,6 +369,45 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
  .home-screen .pack-card{width:min(82vw,360px)!important;height:94%!important}
 }
 
+
+/* Carrousel 3D sobre : trois sachets visibles, sans cadres */
+.home-screen .pack-picker{
+ background:transparent!important;box-shadow:none!important;border:0!important;
+ overflow:hidden!important;padding:8px 0 12px!important;
+}
+.home-screen .pack-stage{
+ position:relative!important;height:clamp(245px,60vw,390px)!important;
+ min-height:245px!important;perspective:1100px!important;overflow:hidden!important;
+}
+.home-screen .pack-card{
+ position:absolute!important;top:3%!important;width:29%!important;
+ height:92%!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;filter:none!important;transform-style:preserve-3d!important;
+ transition:transform .38s ease,opacity .38s ease!important;overflow:visible!important;
+}
+.home-screen .pack-foil{
+ position:absolute!important;inset:0!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;overflow:visible!important;transform:none!important;
+}
+.home-screen .pack-foil:before,.home-screen .pack-foil:after{content:none!important;display:none!important}
+.home-screen .pack-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ border:0!important;border-radius:0!important;clip-path:none!important;
+ background:transparent!important;box-shadow:none!important;
+ filter:drop-shadow(0 10px 8px #172b4038)!important;
+ transform:none!important;transition:none!important;animation:none!important;
+ -webkit-box-reflect:none!important;backface-visibility:hidden;
+}
+.home-screen .pack-card.selected .pack-art{filter:drop-shadow(0 13px 10px #172b4050)!important}
+.home-screen .pack-name{display:none!important}
+@media(max-width:520px){
+ .home-screen .pack-stage{height:clamp(230px,66vw,300px)!important}
+ .home-screen .pack-card{width:32%!important;height:92%!important}
+}
+
 </style>
 </head>
 <body>
@@ -420,12 +459,12 @@ function selectPack(index){
  if(!packChoices.length)return;
  selectedPackIndex=(index+packChoices.length)%packChoices.length;
  const stage=$('packStage');stage.replaceChildren();
- for(let offset=0;offset<=0;offset++){
-  const idx=selectedPackIndex;
-  const p=packChoices[idx],box=document.createElement('button');box.type='button';box.className='pack-card selected';
-  box.style.left='50%';
-  box.style.transform='translateX(-50%)';
-  box.style.opacity='1';box.style.zIndex='1';
+ for(let offset=-1;offset<=1;offset++){
+  const idx=(selectedPackIndex+offset+packChoices.length)%packChoices.length;
+  const p=packChoices[idx],box=document.createElement('button');box.type='button';box.className='pack-card'+(offset===0?' selected':'');
+  box.style.left=(50+offset*29)+'%';
+  box.style.transform='translateX(-50%) perspective(900px) rotateY('+(-offset*19)+'deg) scale('+(offset===0?1:.86)+')';
+  box.style.opacity=offset===0?'1':'.82';box.style.zIndex=offset===0?'3':'2';
   box.setAttribute('aria-label',(p.title_parts?.label||'Booster')+' '+(p.title_parts?.title||''));
   const foil=document.createElement('div');foil.className='pack-foil';
   const art=document.createElement('img');art.className='pack-art';art.alt='Booster '+(p.title_parts?.label||'One Piece');
