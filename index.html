@@ -194,6 +194,37 @@ body.solo-battle .battle-stat{background:#1d4663;color:#fff}
 .battle-card-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @media(max-width:650px){.battle-table{padding:8px;gap:8px}.battle-lane{gap:4px;padding:5px;min-height:104px}.battle-slot{min-height:92px}.battle-piece{min-height:92px;padding:2px}.battle-piece img{height:60px}.battle-leader-card{width:74px;min-height:100px}.battle-leader-card img{height:72px}.battle-hand-card{flex-basis:100px;min-height:148px}.battle-hand-card img{height:96px}.battle-drag-ghost{width:96px}}
 
+
+/* Utilisation du plateau fourni par le joueur : les cartes du jeu sont superposées aux cartes imprimées */
+.battle-table{position:relative;display:block;width:100%;aspect-ratio:2/1;min-height:0;padding:0;overflow:hidden;border:0;border-radius:0;background:url('https://raw.githubusercontent.com/tylian49/one-piece-pocket/main/6643CEE9-557A-452A-ACCD-D050F5D27927.png') center/100% 100% no-repeat;box-shadow:none}
+.battle-table .board-card{position:absolute;z-index:3;width:6.1%;height:17%;padding:0;border:1.5px solid #e6c77e;border-radius:5px;background:#102b43;overflow:hidden;box-shadow:0 3px 8px #0009;cursor:grab;touch-action:none}
+.battle-table .board-card img{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+.battle-table .board-card strong,.battle-table .board-card small{display:none}
+.battle-table .board-card.player-leader{left:46.8%;top:65.5%;width:6.1%;height:17.2%;z-index:5}
+.battle-table .board-card.enemy-leader{left:46.8%;top:7.8%;width:6.1%;height:17.2%;z-index:4}
+.battle-table .board-card.character{width:7.4%;height:19%;top:45.8%;z-index:6}
+.battle-table .board-card.character[data-slot="0"]{left:28.8%}
+.battle-table .board-card.character[data-slot="1"]{left:37.2%}
+.battle-table .board-card.character[data-slot="2"]{left:45.6%}
+.battle-table .board-card.character[data-slot="3"]{left:54%}
+.battle-table .board-card.character[data-slot="4"]{left:62.4%}
+.battle-table .board-card.hand-card{position:relative;flex:0 0 10.2%;width:10.2%;height:auto;aspect-ratio:0.68;border:1.5px solid #e4c16f;border-radius:5px;transform:rotate(var(--tilt,0deg));margin-left:-1.1%;z-index:4}
+.battle-table .board-card.hand-card:first-child{margin-left:0}
+.battle-table .board-card.hand-card img{object-fit:fill}
+.battle-table .board-hand{position:absolute;left:53.2%;top:72%;width:44%;height:26%;display:flex;align-items:flex-start;justify-content:center;z-index:8;overflow:visible}
+.battle-table .board-hand .board-card:nth-child(1){--tilt:-12deg}
+.battle-table .board-hand .board-card:nth-child(2){--tilt:-7deg}
+.battle-table .board-hand .board-card:nth-child(3){--tilt:-2deg}
+.battle-table .board-hand .board-card:nth-child(4){--tilt:5deg}
+.battle-table .board-hand .board-card:nth-child(5){--tilt:11deg}
+.battle-table .board-status{position:absolute;z-index:10;left:2%;top:2%;padding:4px 8px;border-radius:8px;background:#071a2ccc;color:#fff;font-size:clamp(9px,1vw,14px);font-weight:800}
+.battle-table .board-enemy-life{position:absolute;z-index:10;right:9%;top:3%;color:#fff;font-size:clamp(12px,1.3vw,20px);font-weight:900;text-shadow:0 2px 4px #000}
+.battle-table .board-player-life{position:absolute;z-index:10;left:7%;bottom:13%;color:#fff;font-size:clamp(12px,1.3vw,20px);font-weight:900;text-shadow:0 2px 4px #000}
+.battle-table .board-drop-zone{position:absolute;z-index:2;left:28%;top:44%;width:43%;height:22%;border:1px dashed transparent;border-radius:12px}
+.battle-table .board-drop-zone.drop-ready{border:3px dashed #ffe08a;background:#ffe08a33}
+.battle-table .board-enemy-drop{position:absolute;z-index:2;left:28%;top:23%;width:43%;height:20%;border:1px dashed transparent;border-radius:12px}
+@media(max-width:650px){.battle-table{width:100%;aspect-ratio:2/1}.battle-table .board-card.player-leader,.battle-table .board-card.enemy-leader{border-width:1px}.battle-table .board-card.character{height:18%}.battle-table .board-hand{top:73%;left:53%;width:45%}}
+
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
@@ -922,18 +953,18 @@ function launchSoloBattle(){
  $('battleSetup').classList.add('hidden');$('battleArena').classList.remove('hidden');renderBattle();
 }
 function renderBattle(){
- const piece=(c,kind,index)=>'<button class="battle-piece" type="button" data-kind="'+kind+'" data-index="'+index+'" '+(kind==='own'?'onclick="attackWithUnit('+index+')"':'')+' title="'+escapeBattle(c.name||c.id)+'"><img data-card-image="'+escapeBattle(c.id)+'" alt=""><strong>'+escapeBattle(c.name||c.id)+'</strong><small>'+battlePower(c)+' puissance · '+(kind==='own'?(battleUnitAttacked[index]?'déjà attaqué':'toucher pour attaquer'):'')+'</small></button>';
- const lane=(items,kind)=>Array.from({length:5},(_,i)=>'<div class="battle-slot" data-drop-zone="'+kind+'" data-slot="'+i+'">'+(items[i]?piece(items[i],kind,i):'<span class="slot-empty">＋<br>Zone libre</span>')+'</div>').join('');
- const leaderImg='<div class="battle-leader-zone"><div class="battle-leader-card"><img data-card-image="'+escapeBattle(battleLeader?.id||'')+'" alt=""><strong>'+escapeBattle(battleLeader?.name||'Leader')+'</strong></div><div><strong>☠ '+escapeBattle(battleLeader?.name||'Ton Leader')+'</strong><br><span>'+battleLife+' PV</span></div></div>';
- const enemyLeader='<div class="battle-leader-zone"><div class="battle-leader-card"><div style="font-size:40px;padding:20px 0">☠</div><strong>Leader adverse</strong></div><div><strong>Adversaire</strong><br><span>'+battleEnemyLife+' PV</span></div></div>';
- $('battleArena').innerHTML='<div class="battle-banner"><h2>⚔ Arène des pirates</h2><p>Tour '+battleTurn+' · '+(battleTurn%2?'À toi de jouer':'Tour adverse')+'</p></div><div class="battle-panel battle-row"><span class="battle-stat">DON!! : '+battleDon+'</span><span class="battle-stat">Main : '+battleHand.length+'</span><span class="battle-stat">Deck : '+battleDeck.length+'</span><button class="battle-action" onclick="exitBattle()">Quitter</button></div><div class="battle-table"><div class="battle-row-title"><span>Zone adverse</span><span>'+battleEnemyLife+' PV</span></div>'+enemyLeader+'<div class="battle-lane" data-drop-zone="enemy">'+lane(battleEnemyBoard,'enemy')+'</div><div class="battle-middle"><span>DON!!</span>'+Array.from({length:Math.min(10,battleDon)},()=>'<span class="don-token">DON</span>').join('')+'</div><div class="battle-row-title"><span>Ton équipage</span><span>'+battleLife+' PV</span></div><div class="battle-lane own" data-drop-zone="own">'+lane(battleBoard,'own')+'</div>'+leaderImg+'</div><div class="battle-panel"><h3>Ta main — glisse une carte sur ton terrain</h3><p class="battle-hint">Sur téléphone : maintiens une carte, déplace-la vers une case libre, puis relâche. Tu peux aussi toucher une carte pour la jouer.</p><div class="battle-hand">'+battleHand.map((c,i)=>'<button type="button" class="battle-hand-card" data-hand-index="'+i+'"><img data-card-image="'+escapeBattle(c.id)+'" alt=""><strong>'+escapeBattle(c.name||c.id)+'</strong><small>Coût '+battleCost(c)+' · '+battlePower(c)+'</small></button>').join('')+'</div><div class="battle-card-actions"><button class="battle-action primary" onclick="attackWithLeader()">Attaquer avec le Leader</button><button class="battle-action" onclick="endBattleTurn()">Terminer le tour</button></div></div><div class="battle-log">'+battleLog.map(escapeBattle).join('<br>')+'</div>';
+ const boardCard=(c,cls,slot)=>'<button type="button" class="board-card '+cls+'" '+(slot!==undefined?'data-slot="'+slot+'"':'')+' data-card-id="'+escapeBattle(c.id)+'" title="'+escapeBattle(c.name||c.id)+'"><img data-card-image="'+escapeBattle(c.id)+'" alt="'+escapeBattle(c.name||c.id)+'"></button>';
+ const enemyLeaderCard=cards.find(c=>String(c.rarity).toLowerCase()==='leader')||battleLeader;
+ const placed=battleBoard.map((c,i)=>boardCard(c,'character',''+i)).join('');
+ const hand=battleHand.map((c,i)=>'<button type="button" class="board-card hand-card" data-hand-index="'+i+'" title="'+escapeBattle(c.name||c.id)+'"><img data-card-image="'+escapeBattle(c.id)+'" alt="'+escapeBattle(c.name||c.id)+'"></button>').join('');
+ $('battleArena').innerHTML='<div class="battle-banner"><h2>⚔ Combat en cours</h2><p>Tour '+battleTurn+' · '+(battleTurn%2?'À toi de jouer':'Tour adverse')+'</p></div><div class="battle-panel battle-row"><span class="battle-stat">DON!! : '+battleDon+'</span><span class="battle-stat">Main : '+battleHand.length+'</span><span class="battle-stat">Deck : '+battleDeck.length+'</span><button class="battle-action" onclick="exitBattle()">Quitter</button></div><div class="battle-table"><div class="board-status">TOUR '+battleTurn+' · DON!! '+battleDon+'</div><div class="board-enemy-life">☠ '+battleEnemyLife+' PV</div><div class="board-player-life">🏴‍☠️ '+battleLife+' PV</div><div class="board-enemy-drop" aria-label="Zone adverse"></div><div class="board-drop-zone" data-drop-zone="own" aria-label="Déposer un personnage ici"></div>'+boardCard(enemyLeaderCard,'enemy-leader')+boardCard(battleLeader,'player-leader')+placed+'<div class="board-hand">'+hand+'</div></div><div class="battle-panel"><p class="battle-hint">Glisse une carte de ta main sur la zone Personnages au centre du plateau. Touche une carte posée pour attaquer.</p><div class="battle-card-actions"><button class="battle-action primary" onclick="attackWithLeader()">Attaquer avec le Leader</button><button class="battle-action" onclick="endBattleTurn()">Terminer le tour</button></div></div><div class="battle-log">'+battleLog.map(escapeBattle).join('<br>')+'</div>';
  document.querySelectorAll('#battleArena img[data-card-image]').forEach(img=>{const c=cards.find(x=>String(x.id)===img.dataset.cardImage);if(c)setCardImage(img,c)});
  bindBattleBoardInteractions();
 }
 function escapeBattle(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 let battleDragState=null;
 function bindBattleBoardInteractions(){
- document.querySelectorAll('.battle-hand-card').forEach(el=>{
+ document.querySelectorAll('.board-card.hand-card').forEach(el=>{
   el.addEventListener('pointerdown',e=>{
    if(battleTurn%2===0||battleBusy)return;
    const i=Number(el.dataset.handIndex),c=battleHand[i];if(!c)return;
@@ -942,13 +973,14 @@ function bindBattleBoardInteractions(){
    const img=document.createElement('img');img.alt='';setCardImage(img,c);ghost.append(img);document.body.append(ghost);
    battleDragState.ghost=ghost;moveBattleGhost(e.clientX,e.clientY);el.classList.add('is-dragging');
   });
-  el.addEventListener('click',()=>{if(!battleDragState)playBattleCard(Number(el.dataset.handIndex))});
+  el.addEventListener('click',()=>{if(window._battleJustDragged){window._battleJustDragged=false;return}playBattleCard(Number(el.dataset.handIndex))});
  });
+ document.querySelectorAll('.board-drop-zone').forEach(zone=>{
+  zone.addEventListener('pointerenter',()=>zone.classList.add('drop-ready'));
+  zone.addEventListener('pointerleave',()=>zone.classList.remove('drop-ready'));
+ });
+ document.querySelectorAll('.board-card.character').forEach(el=>el.addEventListener('click',()=>attackWithUnit(Number(el.dataset.slot))));
  if(!window._battleDragListeners){document.addEventListener('pointermove',onBattleDragMove,{passive:false});document.addEventListener('pointerup',onBattleDragEnd);window._battleDragListeners=true;}
- document.querySelectorAll('.battle-slot[data-drop-zone="own"]').forEach(slot=>{
-  slot.addEventListener('pointerenter',()=>slot.classList.add('drop-ready'));
-  slot.addEventListener('pointerleave',()=>slot.classList.remove('drop-ready'));
- });
 }
 function moveBattleGhost(x,y){if(!battleDragState?.ghost)return;battleDragState.ghost.style.left=x+'px';battleDragState.ghost.style.top=y+'px'}
 function onBattleDragMove(e){
@@ -960,9 +992,9 @@ function onBattleDragMove(e){
 }
 function onBattleDragEnd(e){
  if(!battleDragState||e.pointerId!==battleDragState.pointerId)return;
- const state=battleDragState;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.battle-slot[data-drop-zone="own"]');
- state.ghost?.remove();state.source?.classList.remove('is-dragging');document.querySelectorAll('.battle-slot.drop-ready').forEach(x=>x.classList.remove('drop-ready'));battleDragState=null;
- if(target&&state.moved){const slot=Number(target.dataset.slot);playBattleCard(state.index,slot)}
+ const state=battleDragState;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.board-drop-zone[data-drop-zone="own"]');
+ state.ghost?.remove();state.source?.classList.remove('is-dragging');document.querySelectorAll('.board-drop-zone.drop-ready').forEach(x=>x.classList.remove('drop-ready'));battleDragState=null;
+ if(target&&state.moved){window._battleJustDragged=true;playBattleCard(state.index)}
 }
 function playBattleCard(i,slot=null){
  if(battleTurn%2===0||battleBusy)return;const c=battleHand[i];if(!c)return;const cost=battleCost(c);if(cost>battleDon){battleLogAdd('Pas assez de DON!! pour jouer cette carte.');renderBattle();return}
