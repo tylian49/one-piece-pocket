@@ -574,8 +574,8 @@ function selectPack(index){
   const distance=Math.abs(offset),x=offset*118,scale=offset===0?1:distance===1?.78:.58;
   /* Ancrage fixe au centre : chaque position est calculée depuis le milieu du carrousel. */
   box.style.setProperty('left','50%','important');
-  box.style.setProperty('margin-left','-80px','important');
-  box.style.setProperty('transform','translateX('+x+'px) scale('+scale+') rotateY('+(offset*-24)+'deg)','important');
+  box.style.setProperty('margin-left','0','important');
+  box.style.setProperty('transform','translateX(calc(-50% + '+x+'px)) scale('+scale+') rotateY('+(offset*-24)+'deg)','important');
   box.style.setProperty('opacity',distance>1?'.38':distance===1?'.72':'1','important');
   box.style.setProperty('z-index',String(10-distance),'important');
   box.setAttribute('aria-label',(p.title_parts?.label||'Booster')+' '+(p.title_parts?.title||''));
