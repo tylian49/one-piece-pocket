@@ -104,6 +104,31 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
  }
 }
 
+
+
+/* FIX définitif : le survol ne doit jamais déplacer les boosters.
+   Seuls les contrôles du carrousel et le glissement déplacent la sélection. */
+.home-screen .pack-card,
+.home-screen .pack-card:hover,
+.home-screen .pack-card:focus,
+.home-screen .pack-card:focus-visible,
+.home-screen .pack-card:active{
+ transform:var(--carousel-position,none)!important;
+ transition:opacity .35s ease!important;
+}
+.home-screen .pack-card:hover .pack-art,
+.home-screen .pack-card:focus .pack-art,
+.home-screen .pack-card:focus-visible .pack-art,
+.home-screen .pack-card:active .pack-art,
+.home-screen .pack-card.selected:hover .pack-art{
+ transform:none!important;
+ animation:none!important;
+ filter:drop-shadow(0 10px 8px #172b4038)!important;
+}
+.home-screen .pack-card:hover .pack-foil,
+.home-screen .pack-card:focus .pack-foil,
+.home-screen .pack-card:focus-visible .pack-foil{transform:none!important}
+
 </style><style>
 .home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .home-tile{min-height:170px;border:1px solid #e1eaf1;border-radius:20px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #173c5712;color:#435a70;cursor:pointer}
