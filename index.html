@@ -209,6 +209,33 @@ main{max-width:980px;margin:0 auto;padding:14px}.hero{background:linear-gradient
  .home-screen .pack-card{height:clamp(155px,45vw,205px)!important}
 }
 
+
+/* Animation douce des sachets, sans rotation ni encadrement */
+.home-screen .pack-card{cursor:pointer!important}
+.home-screen .pack-art{
+ animation:boosterFloat 3.2s ease-in-out infinite!important;
+ transform:none!important;
+ transform-origin:center bottom;
+ will-change:transform,filter;
+}
+.home-screen .pack-card:nth-child(2) .pack-art{animation-delay:.25s!important}
+.home-screen .pack-card:nth-child(3) .pack-art{animation-delay:.5s!important}
+.home-screen .pack-card:nth-child(4) .pack-art{animation-delay:.75s!important}
+.home-screen .pack-card:nth-child(5) .pack-art{animation-delay:1s!important}
+@keyframes boosterFloat{
+ 0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 5px 5px #20364a20)}
+ 50%{transform:translateY(-7px) scale(1.015);filter:drop-shadow(0 12px 8px #20364a35)}
+}
+.home-screen .pack-card:hover .pack-art,
+.home-screen .pack-card:focus-visible .pack-art{
+ animation-play-state:paused!important;
+ transform:translateY(-11px) scale(1.045)!important;
+ filter:drop-shadow(0 15px 9px #20364a45)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .home-screen .pack-art{animation:none!important;will-change:auto}
+}
+
 </style>
 </head>
 <body>
@@ -274,7 +301,7 @@ function selectPack(index){
   art.onerror=tryPackCover;if(covers.length)tryPackCover();else if(sample)setCardImage(art,sample);else art.style.visibility='hidden';
   const name=document.createElement('div');name.className='pack-name';name.textContent=p.title_parts?.label||p.raw_title||'BOOSTER';
   foil.append(art,name);box.append(foil);
-  box.onclick=()=>{if(offset!==0)selectPack(idx)};
+  box.onclick=()=>openBoosterPreview(String(p.id));
   stage.append(box);
  }
  $('packCount').textContent='';
